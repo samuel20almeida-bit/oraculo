@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getModality } from "@/core/modalities";
 import { getDb } from "@/server/db";
-import { fetchOfficial } from "@/server/official";
+import { probeOfficial } from "@/server/official";
 
 export const dynamic = "force-dynamic";
 
-let officialCache: { at: number; ok: boolean } | null = null;
+let officialCache: { at: number; probe: Awaited<ReturnType<typeof probeOfficial>> } | null = null;
 
 /** Diagnóstico público, sem dados sensíveis: banco e alcance da API do operador. */
 export async function GET() {
@@ -20,10 +20,9 @@ export async function GET() {
     out.database = { ok: false, code: err.code ?? null, hint: String(err.message ?? "").replace(/postgres(ql)?:\/\/\S+/g, "[url]").slice(0, 160) };
   }
   if (!officialCache || Date.now() - officialCache.at > 600_000) {
-    const r = await fetchOfficial(getModality("mega-sena"));
-    officialCache = { at: Date.now(), ok: !!r?.nextContestNumber };
+    officialCache = { at: Date.now(), probe: await probeOfficial(getModality("mega-sena")) };
   }
-  out.officialApi = { ok: officialCache.ok };
+  out.officialApi = { ok: officialCache.probe.parsed, ...officialCache.probe };
   const healthy = (out.database as { ok: boolean }).ok;
   return NextResponse.json(out, { status: healthy ? 200 : 503 });
 }

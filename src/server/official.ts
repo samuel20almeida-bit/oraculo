@@ -72,3 +72,16 @@ export async function fetchOfficial(m: Modality, contestNumber?: number): Promis
     return null;
   }
 }
+
+/** Diagnóstico: código HTTP (ou erro de rede) da API do operador, sem interpretar o corpo. */
+export async function probeOfficial(m: Modality): Promise<{ status: number | null; error: string | null; parsed: boolean }> {
+  if (!m.officialApiSlug) return { status: null, error: "sem API", parsed: false };
+  try {
+    const res = await fetch(`${BASE}/${m.officialApiSlug}/`, { signal: AbortSignal.timeout(6000), headers: { accept: "application/json" }, cache: "no-store" });
+    const data = res.ok ? ((await res.json().catch(() => null)) as Record<string, unknown> | null) : null;
+    return { status: res.status, error: null, parsed: !!(data && parseOfficial(m, data)?.nextContestNumber) };
+  } catch (e) {
+    const err = e as Error & { cause?: { code?: string } };
+    return { status: null, error: err.cause?.code ?? err.name, parsed: false };
+  }
+}
