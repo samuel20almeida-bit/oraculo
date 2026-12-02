@@ -1,6 +1,6 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 5:26 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 6:03 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
@@ -92,11 +92,17 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.
 - Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.
 
-## A democratização · 4:28 – 5:05
+## A democratização · 4:28 – 5:43
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
 - O Oráculo nasceu dessa mesma visão: tornar uma experiência tecnológica complexa acessível a pessoas comuns.
+- E o que você recebe ao entrar?
+- Acesso completo ao Oráculo, em cinco modalidades: Mega-Sena, Lotofácil, Quina, Dupla Sena e Lotomania.
+- O Laboratório: probabilidades, comparador de simulações e a metodologia por trás de cada combinação.
+- O histórico de todas as suas consultas, salvo e organizado.
+- E o controle de orçamento, para você decidir quanto investir, e parar quando quiser.
+- Tudo no seu celular. Com acesso imediato.
 - Para grandes instituições, desenvolver sistemas de inteligência artificial custa milhões.
 - Para você, o acesso foi estabelecido em um único valor.
 - Não são milhões.
@@ -104,8 +110,10 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Nem centenas.
 - Quarenta e nove reais e noventa centavos.
 - Menos do que um jantar para dois.
+- E você ainda tem sete dias para experimentar.
+- Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.
 
-## A escolha · 5:05 – 5:26
+## A escolha · 5:43 – 6:03
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -128,7 +136,9 @@ Mudanças feitas com o método da skill `hormozi-vsl`:
 5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.
 6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
 7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada "não são milhões, não são milhares, nem centenas", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço "de/por" inventado.
-8. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
+8. **Oferta empilhada antes do preço.** "O que você recebe ao entrar": as cinco modalidades, o Laboratório, o histórico e o controle de orçamento, cada um com ícone, mais "no seu celular, acesso imediato".
+9. **Garantia de 7 dias depois do preço**, para tirar o risco da decisão logo antes da escolha das pílulas.
+10. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
 
 ## Versão de cena: o que saiu e o que ficou
 

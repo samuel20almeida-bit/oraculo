@@ -426,7 +426,7 @@
    "id": "a7",
    "title": "A democratização",
    "start": 268.15,
-   "dur": 37.82,
+   "dur": 74.99,
    "lines": [
     {
      "id": "m1",
@@ -447,53 +447,101 @@
      "e": 15.754
     },
     {
+     "id": "o1",
+     "text": "E o que você recebe ao entrar?",
+     "s": 16.454,
+     "e": 18.331
+    },
+    {
+     "id": "o2",
+     "text": "Acesso completo ao Oráculo, em cinco modalidades: Mega-Sena, Lotofácil, Quina, Dupla Sena e Lotomania.",
+     "s": 18.831,
+     "e": 25.095
+    },
+    {
+     "id": "o3",
+     "text": "O Laboratório: probabilidades, comparador de simulações e a metodologia por trás de cada combinação.",
+     "s": 25.495,
+     "e": 31.799
+    },
+    {
+     "id": "o4",
+     "text": "O histórico de todas as suas consultas, salvo e organizado.",
+     "s": 32.199,
+     "e": 35.78
+    },
+    {
+     "id": "o5",
+     "text": "E o controle de orçamento, para você decidir quanto investir, e parar quando quiser.",
+     "s": 36.18,
+     "e": 41.092
+    },
+    {
+     "id": "o6",
+     "text": "Tudo no seu celular. Com acesso imediato.",
+     "s": 41.492,
+     "e": 44.131
+    },
+    {
      "id": "m4",
      "text": "Para grandes instituições, desenvolver sistemas de inteligência artificial custa milhões.",
-     "s": 16.254,
-     "e": 21.787
+     "s": 44.931,
+     "e": 50.463
     },
     {
      "id": "m5",
      "text": "Para você, o acesso foi estabelecido em um único valor.",
-     "s": 22.387,
-     "e": 25.449
+     "s": 51.063,
+     "e": 54.125
     },
     {
      "id": "m6",
      "text": "Não são milhões.",
-     "s": 25.949,
-     "e": 27.204
+     "s": 54.625,
+     "e": 55.88
     },
     {
      "id": "m7",
      "text": "Não são milhares.",
-     "s": 27.504,
-     "e": 28.7
+     "s": 56.18,
+     "e": 57.376
     },
     {
      "id": "m8",
      "text": "Nem centenas.",
-     "s": 29.0,
-     "e": 30.219
+     "s": 57.676,
+     "e": 58.895
     },
     {
      "id": "m9",
      "text": "Quarenta e nove reais e noventa centavos.",
-     "s": 30.919,
-     "e": 33.735
+     "s": 59.595,
+     "e": 62.411
     },
     {
      "id": "m10",
      "text": "Menos do que um jantar para dois.",
-     "s": 34.335,
-     "e": 36.417
+     "s": 63.011,
+     "e": 65.094
+    },
+    {
+     "id": "g1",
+     "text": "E você ainda tem sete dias para experimentar.",
+     "s": 65.894,
+     "e": 68.787
+    },
+    {
+     "id": "g2",
+     "text": "Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.",
+     "s": 69.087,
+     "e": 73.686
     }
    ]
   },
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 305.97,
+   "start": 343.14,
    "dur": 20.33,
    "lines": [
     {
@@ -541,5 +589,5 @@
    ]
   }
  ],
- "total": 326.3
+ "total": 363.47
 }

@@ -384,7 +384,16 @@ def a6():
 def a7():
     s = Scene("a7"); S, E = s.S, s.E
     s.text_clip("m1", ["m1", "m2"], ["Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.", "*Mas a inteligência artificial começou a mudar isso.*"], ["t-md", "t-md"], end=S("m3") - 0.15)
-    s.text_clip("m3", ["m3"], ["O ORÁCULO nasceu dessa mesma visão: tornar uma experiência tecnológica complexa *acessível a pessoas comuns.*"], end=S("m4") - 0.15)
+    s.text_clip("m3", ["m3"], ["O ORÁCULO nasceu dessa mesma visão: tornar uma experiência tecnológica complexa *acessível a pessoas comuns.*"], end=S("o1") - 0.15)
+    t0 = S("o1") - 0.12; rows = ""
+    for k, ic, ttl, sub_ in [("o2", "simulacoes", "5 modalidades", "Mega-Sena · Lotofácil · Quina · Dupla Sena · Lotomania"),
+                             ("o3", "analise-estatistica", "Laboratório", "Probabilidades · comparador · metodologia"),
+                             ("o4", "historico", "Histórico completo", "Todas as consultas, salvas e organizadas"),
+                             ("o5", "controle-orcamento", "Controle de orçamento", "Você decide quanto investir")]:
+        rows += s.show(f'<img src="assets/icons/{ic}.svg" alt="" style="width:64px;height:64px;flex:none"><div style="flex:1"><div style="font-size:42px">{ttl}</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">{sub_}</div></div><div class="g" style="font-size:44px">✓</div>', S(k) + 0.1,
+                       style="display:flex;align-items:center;gap:30px;padding:34px 36px;border:1px solid #282828;border-radius:16px;background:#141414;width:690px;height:180px;text-align:left")
+    tag = s.show("No seu celular · acesso imediato", S("o6"), "chip", style="font-size:30px;border-color:#D9BC75;margin-top:10px")
+    s.clip("stack", t0, S("m4") - 0.15, f'<div class="ctr" style="gap:28px">{s.line("o1", "O que você recebe ao *entrar.*", "t-lg")}<div style="display:grid;grid-template-columns:690px 690px;gap:24px;margin-top:20px">{rows}</div>{tag}</div>')
     s.text_clip("m4", ["m4"], ["Para grandes instituições, desenvolver sistemas de inteligência artificial custa *milhões.*"], end=S("m5") - 0.15)
     t0 = S("m5") - 0.12; pr = s.uid("pr"); anc = ""
     for k, tx in [("m6", "Milhões"), ("m7", "Milhares"), ("m8", "Centenas")]:
@@ -394,9 +403,18 @@ def a7():
         s.fx(f"#{ln}", S(k) + 0.45, {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 1}, 0.3, "power2.out")
         s.to(f"#{w}", S(k) + 0.75, {"opacity": 0.3}, 0.3)
     s.fx(f"#{pr}", S("m9") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
-    s.clip("price", t0, s.D, f'<div class="glow" style="top:300px"></div><div class="ctr" style="gap:30px">{s.line("m5", "Para você, o acesso foi estabelecido em *um único valor.*", "t-md")}<div style="display:flex;gap:70px">{anc}</div>'
-           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 49<span style="font-size:120px">,90</span></div>{s.show("Acesso à experiência ORÁCULO", S("m9") + 0.6, "src")}{s.line("m10", "Menos do que um jantar para dois.", "t-md")}</div>')
+    s.clip("price", t0, S("g1") - 0.15, f'<div class="glow" style="top:300px"></div><div class="ctr" style="gap:30px">{s.line("m5", "Para você, o acesso foi estabelecido em *um único valor.*", "t-md")}<div style="display:flex;gap:70px">{anc}</div>'
+           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 49<span style="font-size:120px">,90</span></div>{s.show("Acesso à experiência ORÁCULO", S("m9") + 0.6, "src")}{s.line("m10", "Menos do que um jantar para dois.", "t-md")}</div>', fade_out=0.3)
+    guarantee(s)
     s.write()
+
+# a7: garantia (chamado no fim de a7)
+def guarantee(s):
+    S, E = s.S, s.E; t0 = S("g1") - 0.12; ring = s.uid("rg")
+    s.fx(f"#{ring}", t0 + 0.1, {"opacity": 0, "scale": 0.7, "rotation": -30}, {"opacity": 1, "scale": 1, "rotation": 0}, 0.8, "back.out(1.6)")
+    seal = (f'<div id="{ring}" class="o0" style="width:300px;height:300px;border-radius:50%;border:2px solid #D9BC75;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 80px -20px rgba(217,188,117,.7)">'
+            f'<div style="font-size:130px;line-height:1">7</div><div class="mono g" style="font-size:28px;letter-spacing:.24em">DIAS</div></div>')
+    s.clip("gar", t0, s.D, f'<div class="ctr">{seal}{s.line("g1", "Sete dias para *experimentar.*", "t-lg")}{s.line("g2", "Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.", "t-md")}</div>')
 
 # ---------------------------------------------------------------- a8: a escolha
 def a8():
