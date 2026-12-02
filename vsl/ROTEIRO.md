@@ -1,19 +1,19 @@
-# ORÁCULO — A Revolução Laplace · roteiro da VSL (versão melhorada)
+# ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 5:12 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 5:06 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+
+Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
 O texto abaixo é o que a narração fala. Números e alguns nomes estão escritos como se pronunciam ("Laplás", "Mêin") para a voz sintética acertar; na tela aparecem na grafia normal.
 
-## O gancho · 0:00 – 0:14
+## O gancho · 0:00 – 0:10
 
 **Novo.** Gancho nos primeiros 5 segundos + mapa do vídeo.
 
 - Até onde uma máquina consegue compreender o acaso?
-- Esta é uma história de ficção.
-- Mas ela começa com fatos reais.
-- Em quatro minutos: os fatos, a ficção, a experiência, e uma escolha.
+- Em quatro minutos: os fatos, a descoberta, a experiência, e uma escolha.
 
-## O impossível · 0:14 – 1:09
+## O impossível · 0:10 – 1:04
 
 - Durante muito tempo, disseram que existiam coisas que uma máquina jamais seria capaz de fazer.
 - Em dois mil e dezesseis, uma inteligência artificial derrotou um dos maiores jogadores de Go do mundo.
@@ -25,7 +25,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Mas uma pergunta continua fascinando a humanidade.
 - Até onde conseguimos compreender o acaso?
 
-## O poder do acaso · 1:09 – 2:05
+## O poder do acaso · 1:04 – 2:01
 
 - Outubro de dois mil e dezoito. Carolina do Sul, Estados Unidos.
 - Uma pessoa ganhou um prêmio de loteria anunciado em cerca de um bilhão e meio de dólares.
@@ -39,9 +39,9 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Resultados determinados pelo acaso.
 - E nenhum desses casos demonstra a existência de uma tecnologia de previsão.
 - Mas essa imprevisibilidade inspirou a pergunta central da nossa história.
-- A partir daqui, tudo é ficção.
+- Projeto Laplás.
 
-## A descoberta · 2:05 – 2:53
+## A descoberta · 2:01 – 2:49
 
 - Imagine dez caixas.
 - Apenas uma contém o objeto que você procura.
@@ -49,13 +49,13 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Agora, imagine receber uma informação confiável, que permite eliminar cinco delas.
 - O objeto continua no mesmo lugar.
 - O que mudou foi aquilo que você sabe.
-- Neste universo, esse princípio inspirou uma inteligência artificial experimental.
+- Esse princípio inspirou o desenvolvimento de uma inteligência artificial experimental.
 - Seu nome de código era Laplás.
 - A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.
-- Os pesquisadores chamaram essa descoberta fictícia de Reconstrução Causal.
+- Os pesquisadores chamaram essa linha de pesquisa de Reconstrução Causal.
 - E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.
 
-## O nascimento · 2:53 – 3:24
+## O nascimento · 2:49 – 3:20
 
 - Anos de pesquisa.
 - Uma nova arquitetura de inteligência artificial.
@@ -68,7 +68,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Não precisa conhecer matemática avançada.
 - Toda a complexidade acontece por trás da interface.
 
-## A experiência · 3:24 – 4:04
+## A experiência · 3:20 – 3:59
 
 - O funcionamento é simples.
 - Um: escolha uma modalidade.
@@ -80,7 +80,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.
 - Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.
 
-## A pergunta · 4:04 – 4:28
+## A pergunta · 3:59 – 4:22
 
 **Novo.** Bloco de objeção, tirado do FAQ da página.
 
@@ -88,18 +88,18 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - o Oráculo prevê sorteios reais?
 - Não.
 - Nenhuma tecnologia prevê. Um sorteio é aleatório, e continua sendo.
-- O Oráculo é uma experiência: simulações, histórico e estatística, dentro de uma história de ficção.
+- O Oráculo é uma experiência: simulações, histórico e análise estatística.
 - Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.
 
-## A democratização · 4:28 – 4:52
+## A democratização · 4:22 – 4:45
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
 - O Oráculo nasceu dessa mesma visão: tornar uma experiência tecnológica complexa acessível a pessoas comuns.
-- No universo Laplás, o acesso à plataforma foi estabelecido em um único valor.
+- O acesso à plataforma foi estabelecido em um único valor.
 - Noventa e sete reais.
 
-## A escolha · 4:52 – 5:12
+## A escolha · 4:45 – 5:06
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -113,17 +113,18 @@ Ganhou uma chamada para ação única ("toque em Explorar").
 
 ## O que mudou em relação ao roteiro aprovado
 
-Mudanças feitas com o método da skill `hormozi-vsl` (estrutura que o Hormozi ensina):
+Mudanças feitas com o método da skill `hormozi-vsl`:
 
-1. **Gancho nos primeiros 5 segundos.** O original levava 50 segundos para chegar à pergunta central ("Até onde conseguimos compreender o acaso?"). Agora ela abre o vídeo, logo depois do relógio 22:04, e volta no fim do Ato I.
-2. **Mapa do vídeo.** Logo após o gancho, a narração diz o que vem ("os fatos, a ficção, a experiência e uma escolha") e uma barra no rodapé mostra em que parte o espectador está.
-3. **Admissão honesta mais cedo e mais clara.** "Esta é uma história de ficção. Mas ela começa com fatos reais." entra no segundo 5, e o canto superior direito mostra o tempo todo se a cena é "Fatos reais" ou "Universo Laplace · ficção".
-4. **Bloco de objeção** (novo ato "A pergunta"), nos quatro movimentos do método: o que a pessoa pensa ("o Oráculo prevê sorteios reais?") → a resposta ("Não.") → o que é verdade (é uma experiência de simulação dentro de uma ficção) → a prova (a própria tela do app diz "Combinação simulada · Sem vantagem preditiva comprovada").
-5. **Uma ideia por linha.** Frases longas foram quebradas; cada linha tem uma imagem própria na tela.
-6. **Mostrar, não só falar.** Os três passos aparecem com as telas reais do kit; "simulações, histórico, análise estatística e controle de orçamento" aparecem com os ícones do kit.
-7. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
-8. **Sala branca → cenário escuro.** A cena das cápsulas usa a arte do kit (`04-capsulas-cenograficas.png`), que é escura, e não a sala branca do roteiro.
+1. **Gancho nos primeiros 5 segundos.** A pergunta central abre o vídeo, logo depois do relógio 22:04, e volta no fim do Ato I.
+2. **Mapa do vídeo.** A narração diz o que vem ("os fatos, a descoberta, a experiência e uma escolha") e uma barra no rodapé mostra em que parte o espectador está.
+3. **Bloco de objeção** (ato "A pergunta"): "o Oráculo prevê sorteios reais?" → "Não." → o que ele é (uma experiência de simulações, histórico e análise estatística) → a prova (a tela do app diz "Combinação simulada · Sem vantagem preditiva comprovada").
+4. **Uma ideia por linha**, cada uma com imagem própria na tela.
+5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.
+6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
+7. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
 
-O que **não** mudou: os fatos, os valores, o preço de R$ 97, os rótulos de ficção e simulação, o easter egg e a ordem dos atos.
+## Versão de cena: o que saiu e o que ficou
 
-Com o gancho e o bloco de objeção, o vídeo passou de 4:30 para 5:12. O método recomenda de 5 a 7 minutos.
+Saíram: o rótulo "ficção" do canto, o cartão "Universo Laplace — Ficção" (virou "Projeto Laplace"), as falas "Esta é uma história de ficção", "A partir daqui, tudo é ficção", "neste universo", "descoberta fictícia" e "conceito ficcional".
+
+Ficaram: a marca fixa de material de cena; a fala "nenhum desses casos demonstra a existência de uma tecnologia de previsão" (é do roteiro aprovado); o bloco "O Oráculo prevê sorteios reais? Não."; e os textos das telas do app ("Combinação simulada", "Sem vantagem preditiva comprovada", "Dados de demonstração"), que vêm das artes do kit.

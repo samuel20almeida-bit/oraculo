@@ -18,6 +18,7 @@ Precisa de Node 22+, ffmpeg, Python 3 e `pip install kokoro-onnx soundfile numpy
 python3 build/tts.py     # narração (edite as falas em build/roteiro.py)
 python3 build/build.py   # cenas (index.html e compositions/)
 python3 build/audio.py   # trilha e efeitos
+python3 build/roteiro_md.py  # atualiza o ROTEIRO.md
 npx hyperframes check    # confere
 npx hyperframes render --quality looks -o renders/oraculo-vsl.mp4
 ```

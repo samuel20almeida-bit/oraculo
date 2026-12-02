@@ -9,10 +9,8 @@ na tela fica em build.py.
 
 ATOS = [
  ("a0", "O gancho", [
-  ("h1", "Até onde uma máquina consegue compreender o acaso?", 0.55),
-  ("h2", "Esta é uma história de ficção.", 0.25),
-  ("h3", "Mas ela começa com fatos reais.", 0.5),
-  ("h4", "Em quatro minutos: os fatos, a ficção, a experiência, e uma escolha.", 0.7),
+  ("h1", "Até onde uma máquina consegue compreender o acaso?", 0.7),
+  ("h4", "Em quatro minutos: os fatos, a descoberta, a experiência, e uma escolha.", 0.7),
  ]),
  ("a1", "O impossível", [
   ("i1", "Durante muito tempo, disseram que existiam coisas que uma máquina jamais seria capaz de fazer.", 0.5),
@@ -37,8 +35,8 @@ ATOS = [
   ("p9", "Pessoas reais.", 0.2),
   ("p10", "Resultados determinados pelo acaso.", 0.55),
   ("p11", "E nenhum desses casos demonstra a existência de uma tecnologia de previsão.", 0.6),
-  ("p12", "Mas essa imprevisibilidade inspirou a pergunta central da nossa história.", 0.6),
-  ("p13", "A partir daqui, tudo é ficção.", 1.0),
+  ("p12", "Mas essa imprevisibilidade inspirou a pergunta central da nossa história.", 0.7),
+  ("p13", "Projeto Laplás.", 1.4),
  ]),
  ("a3", "A descoberta", [
   ("d1", "Imagine dez caixas.", 0.35),
@@ -47,10 +45,10 @@ ATOS = [
   ("d4", "Agora, imagine receber uma informação confiável, que permite eliminar cinco delas.", 0.5),
   ("d5", "O objeto continua no mesmo lugar.", 0.3),
   ("d6", "O que mudou foi aquilo que você sabe.", 0.8),
-  ("d7", "Neste universo, esse princípio inspirou uma inteligência artificial experimental.", 0.4),
+  ("d7", "Esse princípio inspirou o desenvolvimento de uma inteligência artificial experimental.", 0.4),
   ("d8", "Seu nome de código era Laplás.", 0.6),
   ("d9", "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.", 0.5),
-  ("d10", "Os pesquisadores chamaram essa descoberta fictícia de Reconstrução Causal.", 0.5),
+  ("d10", "Os pesquisadores chamaram essa linha de pesquisa de Reconstrução Causal.", 0.5),
   ("d11", "E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.", 0.9),
  ]),
  ("a4", "O nascimento", [
@@ -81,14 +79,14 @@ ATOS = [
   ("q2", "o Oráculo prevê sorteios reais?", 0.6),
   ("q3", "Não.", 0.6),
   ("q4", "Nenhuma tecnologia prevê. Um sorteio é aleatório, e continua sendo.", 0.45),
-  ("q5", "O Oráculo é uma experiência: simulações, histórico e estatística, dentro de uma história de ficção.", 0.45),
+  ("q5", "O Oráculo é uma experiência: simulações, histórico e análise estatística.", 0.45),
   ("q6", "Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.", 0.9),
  ]),
  ("a7", "A democratização", [
   ("m1", "Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.", 0.35),
   ("m2", "Mas a inteligência artificial começou a mudar isso.", 0.45),
   ("m3", "O Oráculo nasceu dessa mesma visão: tornar uma experiência tecnológica complexa acessível a pessoas comuns.", 0.5),
-  ("m4", "No universo Laplás, o acesso à plataforma foi estabelecido em um único valor.", 0.5),
+  ("m4", "O acesso à plataforma foi estabelecido em um único valor.", 0.5),
   ("m5", "Noventa e sete reais.", 1.3),
  ]),
  ("a8", "A escolha", [

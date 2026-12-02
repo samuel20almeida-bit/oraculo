@@ -4,7 +4,7 @@
    "id": "a0",
    "title": "O gancho",
    "start": 0.0,
-   "dur": 14.65,
+   "dur": 10.26,
    "lines": [
     {
      "id": "h1",
@@ -13,29 +13,17 @@
      "e": 4.665
     },
     {
-     "id": "h2",
-     "text": "Esta é uma história de ficção.",
-     "s": 5.215,
-     "e": 7.019
-    },
-    {
-     "id": "h3",
-     "text": "Mas ela começa com fatos reais.",
-     "s": 7.269,
-     "e": 9.449
-    },
-    {
      "id": "h4",
-     "text": "Em quatro minutos: os fatos, a ficção, a experiência, e uma escolha.",
-     "s": 9.949,
-     "e": 13.948
+     "text": "Em quatro minutos: os fatos, a descoberta, a experiência, e uma escolha.",
+     "s": 5.365,
+     "e": 9.562
     }
    ]
   },
   {
    "id": "a1",
    "title": "O impossível",
-   "start": 14.65,
+   "start": 10.26,
    "dur": 54.71,
    "lines": [
     {
@@ -97,8 +85,8 @@
   {
    "id": "a2",
    "title": "O poder do acaso",
-   "start": 69.36,
-   "dur": 56.27,
+   "start": 64.97,
+   "dur": 56.18,
    "lines": [
     {
      "id": "p1",
@@ -174,17 +162,17 @@
     },
     {
      "id": "p13",
-     "text": "A partir daqui, tudo é ficção.",
-     "s": 53.414,
-     "e": 55.265
+     "text": "Projeto Laplás.",
+     "s": 53.514,
+     "e": 54.784
     }
    ]
   },
   {
    "id": "a3",
    "title": "A descoberta",
-   "start": 125.63,
-   "dur": 47.91,
+   "start": 121.15,
+   "dur": 48.15,
    "lines": [
     {
      "id": "d1",
@@ -224,40 +212,40 @@
     },
     {
      "id": "d7",
-     "text": "Neste universo, esse princípio inspirou uma inteligência artificial experimental.",
+     "text": "Esse princípio inspirou o desenvolvimento de uma inteligência artificial experimental.",
      "s": 20.53,
-     "e": 25.242
+     "e": 25.695
     },
     {
      "id": "d8",
      "text": "Seu nome de código era Laplás.",
-     "s": 25.642,
-     "e": 27.875
+     "s": 26.095,
+     "e": 28.327
     },
     {
      "id": "d9",
      "text": "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.",
-     "s": 28.474,
-     "e": 37.128
+     "s": 28.927,
+     "e": 37.581
     },
     {
      "id": "d10",
-     "text": "Os pesquisadores chamaram essa descoberta fictícia de Reconstrução Causal.",
-     "s": 37.628,
-     "e": 42.009
+     "text": "Os pesquisadores chamaram essa linha de pesquisa de Reconstrução Causal.",
+     "s": 38.081,
+     "e": 42.245
     },
     {
      "id": "d11",
      "text": "E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.",
-     "s": 42.509,
-     "e": 47.011
+     "s": 42.745,
+     "e": 47.247
     }
    ]
   },
   {
    "id": "a4",
    "title": "O nascimento",
-   "start": 173.54,
+   "start": 169.3,
    "dur": 31.32,
    "lines": [
     {
@@ -325,7 +313,7 @@
   {
    "id": "a5",
    "title": "A experiência",
-   "start": 204.86,
+   "start": 200.62,
    "dur": 39.28,
    "lines": [
     {
@@ -387,8 +375,8 @@
   {
    "id": "a6",
    "title": "A pergunta",
-   "start": 244.14,
-   "dur": 24.16,
+   "start": 239.9,
+   "dur": 22.78,
    "lines": [
     {
      "id": "q1",
@@ -416,23 +404,23 @@
     },
     {
      "id": "q5",
-     "text": "O Oráculo é uma experiência: simulações, histórico e estatística, dentro de uma história de ficção.",
+     "text": "O Oráculo é uma experiência: simulações, histórico e análise estatística.",
      "s": 11.498,
-     "e": 17.422
+     "e": 16.043
     },
     {
      "id": "q6",
      "text": "Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.",
-     "s": 17.872,
-     "e": 23.255
+     "s": 16.493,
+     "e": 21.876
     }
    ]
   },
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 268.3,
-   "dur": 24.25,
+   "start": 262.68,
+   "dur": 23.13,
    "lines": [
     {
      "id": "m1",
@@ -454,22 +442,22 @@
     },
     {
      "id": "m4",
-     "text": "No universo Laplás, o acesso à plataforma foi estabelecido em um único valor.",
+     "text": "O acesso à plataforma foi estabelecido em um único valor.",
      "s": 16.254,
-     "e": 20.751
+     "e": 19.624
     },
     {
      "id": "m5",
      "text": "Noventa e sete reais.",
-     "s": 21.251,
-     "e": 22.953
+     "s": 20.124,
+     "e": 21.826
     }
    ]
   },
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 292.55,
+   "start": 285.81,
    "dur": 20.33,
    "lines": [
     {
@@ -517,5 +505,5 @@
    ]
   }
  ],
- "total": 312.88
+ "total": 306.14
 }

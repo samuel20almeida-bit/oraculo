@@ -111,10 +111,9 @@ def a0():
     i = s.uid()
     s.clip("clock", 0, s.S("h1") - 0.1, f'<div class="ctr"><div id="{i}" class="mono" style="font-size:120px;letter-spacing:.08em;color:#F4F2EA">22<span id="{i}c">:</span>04</div></div>', fade_in=0)
     s.fx(f"#{i}c", 0.55, {"opacity": 1}, {"opacity": 0.15}, 0.3); s.to(f"#{i}c", 0.95, {"opacity": 1}, 0.2)
-    s.text_clip("q", ["h1"], ["Até onde uma máquina consegue compreender o *acaso?*"], "t-xl", end=s.S("h2") - 0.15)
-    s.text_clip("f", ["h2", "h3"], ["Esta é uma história de *ficção.*", "Mas ela começa com *fatos reais.*"], ["t-lg", "t-lg"], end=s.S("h4") - 0.15)
+    s.text_clip("q", ["h1"], ["Até onde uma máquina consegue compreender o *acaso?*"], "t-xl", end=s.S("h4") - 0.15)
     t0, t1 = s.S("h4"), s.E("h4"); d = t1 - t0
-    names = ["Os fatos", "A ficção", "A experiência", "A escolha"]; cues = [0.28, 0.47, 0.63, 0.86]
+    names = ["Os fatos", "A descoberta", "A experiência", "A escolha"]; cues = [0.28, 0.47, 0.63, 0.86]
     chips = []
     for n, (nm, c) in enumerate(zip(names, cues)):
         chips.append(s.show(f'<span class="mono" style="color:#D9BC75;font-size:28px;letter-spacing:.2em">0{n+1}</span><div style="font-size:50px;margin-top:14px">{nm}</div>', t0 + d * c - 0.1, style="width:350px;flex:none;text-align:left;border-top:1px solid #8D6A29;padding-top:22px"))
@@ -238,7 +237,7 @@ def a2():
     s.text_clip("p12", ["p12"], ["Mas essa imprevisibilidade inspirou a pergunta central da nossa história."], "t-md", end=S("p13") - 0.3)
     t = S("p13") - 0.25; r = s.uid("r")
     s.fx(f"#{r}", t + 0.2, {"scaleX": 0}, {"scaleX": 1}, 0.9, "power3.inOut")
-    inner = f'<div class="ctr">{s.show("Universo Laplace", t + 0.1, "", style="font-size:92px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em")}<div id="{r}" class="rule" style="width:520px"></div>{s.show("Ficção", t + 0.5, "k", style="font-size:40px;letter-spacing:.6em;padding-left:.6em")}{s.show("A partir daqui, tudo é ficção.", t + 0.9, "t-sm")}</div>'
+    inner = f'<div class="ctr">{s.show("Projeto", t + 0.1, "k", style="font-size:40px;letter-spacing:.6em;padding-left:.6em")}<div id="{r}" class="rule" style="width:520px"></div>{s.show("Laplace", t + 0.4, "", style="font-size:120px;letter-spacing:.4em;text-transform:uppercase;padding-left:.4em")}</div>'
     s.clip("fic", t, s.D, f'<div class="glow"></div>{inner}', fade_out=0.45)
     s.write()
 
@@ -286,13 +285,13 @@ def a3():
     kk = s.uid("kk"); s.fx(f"#{kk}", S("d8"), {"opacity": 0}, {"opacity": 1}, 0.4); s.to(f"#{kk}", S("d9") - 0.2, {"opacity": 0}, 0.3)
     inner = (f'<div class="fill" data-layout-allow-overflow><img id="{im}" class="bg" src="assets/img/01-nucleo-laplace-capa-vsl.png" alt=""></div>'
              f'<div class="fill" style="background:linear-gradient(180deg,rgba(5,5,5,.72) 0%,rgba(5,5,5,0) 28%,rgba(5,5,5,0) 55%,rgba(5,5,5,.9) 76%,rgba(5,5,5,.96) 100%)"></div>'
-             + cap(s, "d7", "Neste universo, esse princípio inspirou uma *inteligência artificial experimental.*", S("d8"), top=812)
+             + cap(s, "d7", "Esse princípio inspirou o desenvolvimento de uma *inteligência artificial experimental.*", S("d8"), top=812)
              + f'<div id="{kk}" class="k o0" style="position:absolute;left:0;right:0;top:400px;text-align:center">Nome de código</div>'
              + f'<div id="{name}" class="o0" style="position:absolute;left:0;right:0;top:455px;text-align:center;font-size:130px;letter-spacing:.5em;padding-left:.5em">LAPLACE</div>'
              + cap(s, "d9", "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.", t1 + 0.4, top=800, cls="t-cap"))
     s.clip("orb", t0, t1, inner)
-    s.text_clip("rc", ["d10"], ["Reconstrução *Causal*"], "t-xl", kicker="Descoberta fictícia", end=S("d11") - 0.15,
-                extra=s.show("Foi assim que os pesquisadores a chamaram.", S("d10") + 1.4, "t-sm"))
+    s.text_clip("rc", ["d10"], ["Reconstrução *Causal*"], "t-xl", kicker="Projeto Laplace", end=S("d11") - 0.15,
+                extra=s.show("O nome que os pesquisadores deram à linha de pesquisa.", S("d10") + 1.4, "t-sm"))
     s.text_clip("d11", ["d11"], ["E decidiram transformá-la em algo que *qualquer pessoa* pudesse experimentar."], end=s.D)
     s.write()
 
@@ -370,7 +369,7 @@ def a6():
     s.fx(f"#{i}", S("q3") - 0.05, {"opacity": 0, "scale": 1.5, "filter": "blur(20px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.35, "power4.out")
     s.clip("no", S("q3") - 0.15, S("q4") - 0.15, f'<div class="ctr"><div id="{i}" class="o0" style="font-size:300px;line-height:1;letter-spacing:-0.03em">Não.</div></div>', fade_in=0.1)
     s.text_clip("q4", ["q4"], ["Nenhuma tecnologia prevê. Um sorteio é aleatório, *e continua sendo.*"], end=S("q5") - 0.15)
-    s.text_clip("q5", ["q5"], ["O ORÁCULO é uma *experiência:* simulações, histórico e estatística, dentro de uma história de ficção."], end=S("q6") - 0.15)
+    s.text_clip("q5", ["q5"], ["O ORÁCULO é uma *experiência:* simulações, histórico e análise estatística."], end=S("q6") - 0.15)
     t0 = S("q6") - 0.12; d = E("q6") - S("q6"); ph = s.uid("ph")
     s.fx(f"#{ph}", t0, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.6, "power3.out")
     s.clip("proof", t0, s.D, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:36px;align-items:flex-start">{s.words("Por isso, a própria tela avisa:", S("q6"), S("q6") + d * 0.3, "t-lg")}'
@@ -385,8 +384,8 @@ def a7():
     s.text_clip("m3", ["m3"], ["O ORÁCULO nasceu dessa mesma visão: tornar uma experiência tecnológica complexa *acessível a pessoas comuns.*"], end=S("m4") - 0.15)
     t0 = S("m4") - 0.12; pr = s.uid("pr")
     s.fx(f"#{pr}", S("m5") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
-    s.clip("price", t0, s.D, f'<div class="glow"></div><div class="ctr">{s.show("No universo Laplace", t0 + 0.05, "k")}{s.line("m4", "O acesso foi estabelecido em um único valor.", "t-md")}'
-           f'<div id="{pr}" class="o0" style="font-size:240px;line-height:1;letter-spacing:-0.03em">R$ 97</div>{s.show("Acesso à experiência ORÁCULO · conceito ficcional", S("m5") + 0.6, "src")}</div>')
+    s.clip("price", t0, s.D, f'<div class="glow"></div><div class="ctr">{s.line("m4", "O acesso à plataforma foi estabelecido em um único valor.", "t-md")}'
+           f'<div id="{pr}" class="o0" style="font-size:240px;line-height:1;letter-spacing:-0.03em">R$ 97</div>{s.show("Acesso à experiência ORÁCULO", S("m5") + 0.6, "src")}</div>')
     s.write()
 
 # ---------------------------------------------------------------- a8: a escolha
@@ -423,7 +422,7 @@ def abs_t(aid, key=None, edge="s"):
 
 def hud():
     t_in = abs_t("a0", "h1"); t_fic = abs_t("a2", "p13"); t_out = abs_t("a8", "c6") - 0.6
-    ch = [("Os fatos", abs_t("a1"), abs_t("a3")), ("A ficção", abs_t("a3"), abs_t("a5")), ("A experiência", abs_t("a5"), abs_t("a7")), ("A escolha", abs_t("a7"), t_out)]
+    ch = [("Os fatos", abs_t("a1"), abs_t("a3")), ("A descoberta", abs_t("a3"), abs_t("a5")), ("A experiência", abs_t("a5"), abs_t("a7")), ("A escolha", abs_t("a7"), t_out)]
     js = []; segs = ""
     for n, (nm, a, b) in enumerate(ch):
         segs += f'<div style="flex:1"><div style="height:2px;background:#282828;position:relative"><div id="hud-f{n}" style="position:absolute;inset:0;background:#D9BC75"></div></div><div id="hud-l{n}" class="mono" style="font-size:18px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#A1A1A1">0{n+1} · {nm}</div></div>'
@@ -437,17 +436,14 @@ def hud():
   <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
     <div id="hud-all" class="clip blk" data-start="{t_in:.2f}" data-duration="{t_out-t_in:.2f}" data-track-index="1" data-layout-ignore><div class="w" id="hud-w">
       <img src="assets/logos/oraculo-horizontal-escuro.svg" alt="" style="position:absolute;left:96px;top:54px;height:40px;width:auto">
-      <div id="hud-a" class="mono" style="{lab};color:#A1A1A1">Fatos reais · registro documental</div>
-      <div id="hud-b" class="mono o0" style="{lab};color:#D9BC75">Universo Laplace · ficção</div>
       <div style="position:absolute;left:96px;right:96px;top:996px;display:flex;gap:18px">{segs}</div>
     </div></div>
+    <div id="hud-mark" class="clip blk" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="2" data-layout-ignore><div class="mono" style="{lab};color:#A1A1A1">Material de cena · filme “A Revolução Laplace”</div></div>
   </div>
   <script>
     (function(){{
     const tl = gsap.timeline({{ paused: true }});
     tl.fromTo("#hud-w",{{opacity:0}},{{opacity:1,duration:0.6}},{t_in:.2f});
-    tl.to("#hud-a",{{opacity:0,duration:0.5}},{t_fic:.2f});
-    tl.fromTo("#hud-b",{{opacity:0}},{{opacity:1,duration:0.5}},{t_fic+0.3:.2f});
     {chr(10).join("    " + j for j in js)}
     tl.to("#hud-w",{{opacity:0,duration:0.4}},{t_out-0.45:.2f});
     tl.set({{}}, {{}}, {TOTAL});
