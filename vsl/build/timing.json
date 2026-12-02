@@ -1,0 +1,521 @@
+{
+ "acts": [
+  {
+   "id": "a0",
+   "title": "O gancho",
+   "start": 0.0,
+   "dur": 14.65,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Até onde uma máquina consegue compreender o acaso?",
+     "s": 1.7,
+     "e": 4.665
+    },
+    {
+     "id": "h2",
+     "text": "Esta é uma história de ficção.",
+     "s": 5.215,
+     "e": 7.019
+    },
+    {
+     "id": "h3",
+     "text": "Mas ela começa com fatos reais.",
+     "s": 7.269,
+     "e": 9.449
+    },
+    {
+     "id": "h4",
+     "text": "Em quatro minutos: os fatos, a ficção, a experiência, e uma escolha.",
+     "s": 9.949,
+     "e": 13.948
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "title": "O impossível",
+   "start": 14.65,
+   "dur": 54.71,
+   "lines": [
+    {
+     "id": "i1",
+     "text": "Durante muito tempo, disseram que existiam coisas que uma máquina jamais seria capaz de fazer.",
+     "s": 0.35,
+     "e": 5.856
+    },
+    {
+     "id": "i2",
+     "text": "Em dois mil e dezesseis, uma inteligência artificial derrotou um dos maiores jogadores de Go do mundo.",
+     "s": 6.356,
+     "e": 12.294
+    },
+    {
+     "id": "i3",
+     "text": "Um feito que muitos consideravam distante daquela época.",
+     "s": 12.544,
+     "e": 15.909
+    },
+    {
+     "id": "i4",
+     "text": "Em dois mil e vinte e dois, outra inteligência artificial encontrou soluções mais eficientes para cálculos estudados havia décadas.",
+     "s": 16.409,
+     "e": 24.688
+    },
+    {
+     "id": "i5",
+     "text": "Em dois mil e vinte e três, uma inteligência artificial passou a produzir previsões do tempo de dez dias, em menos de um minuto.",
+     "s": 25.188,
+     "e": 32.957
+    },
+    {
+     "id": "i6",
+     "text": "Em dois mil e vinte e quatro, pesquisadores receberam o Nobel de Química, por avanços com inteligência artificial em um desafio de cerca de cinquenta anos.",
+     "s": 33.457,
+     "e": 42.786
+    },
+    {
+     "id": "i7",
+     "text": "A inteligência artificial mudou a nossa compreensão do que é possível.",
+     "s": 43.386,
+     "e": 47.399
+    },
+    {
+     "id": "i8",
+     "text": "Mas uma pergunta continua fascinando a humanidade.",
+     "s": 47.849,
+     "e": 50.893
+    },
+    {
+     "id": "i9",
+     "text": "Até onde conseguimos compreender o acaso?",
+     "s": 51.243,
+     "e": 53.811
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "title": "O poder do acaso",
+   "start": 69.36,
+   "dur": 56.27,
+   "lines": [
+    {
+     "id": "p1",
+     "text": "Outubro de dois mil e dezoito. Carolina do Sul, Estados Unidos.",
+     "s": 0.35,
+     "e": 4.246
+    },
+    {
+     "id": "p2",
+     "text": "Uma pessoa ganhou um prêmio de loteria anunciado em cerca de um bilhão e meio de dólares.",
+     "s": 4.546,
+     "e": 9.786
+    },
+    {
+     "id": "p3",
+     "text": "Escolheu permanecer anônima. Seu bilhete havia sido gerado aleatoriamente.",
+     "s": 10.136,
+     "e": 14.706
+    },
+    {
+     "id": "p4",
+     "text": "Em dois mil e vinte e três, no estado do Mêin, outra pessoa ganhou cerca de um bilhão, trezentos e cinquenta milhões de dólares.",
+     "s": 15.306,
+     "e": 22.614
+    },
+    {
+     "id": "p5",
+     "text": "E também preservou sua identidade.",
+     "s": 22.914,
+     "e": 25.298
+    },
+    {
+     "id": "p6",
+     "text": "No Brasil, na Mega da Virada de dois mil e vinte e quatro, oito apostas dividiram mais de seiscentos e trinta e cinco milhões de reais.",
+     "s": 25.898,
+     "e": 33.839
+    },
+    {
+     "id": "p7",
+     "text": "Duas delas foram registradas em Curitiba.",
+     "s": 34.139,
+     "e": 36.657
+    },
+    {
+     "id": "p8",
+     "text": "Acontecimentos reais.",
+     "s": 37.257,
+     "e": 38.921
+    },
+    {
+     "id": "p9",
+     "text": "Pessoas reais.",
+     "s": 39.12,
+     "e": 40.272
+    },
+    {
+     "id": "p10",
+     "text": "Resultados determinados pelo acaso.",
+     "s": 40.472,
+     "e": 42.818
+    },
+    {
+     "id": "p11",
+     "text": "E nenhum desses casos demonstra a existência de uma tecnologia de previsão.",
+     "s": 43.367,
+     "e": 47.849
+    },
+    {
+     "id": "p12",
+     "text": "Mas essa imprevisibilidade inspirou a pergunta central da nossa história.",
+     "s": 48.449,
+     "e": 52.814
+    },
+    {
+     "id": "p13",
+     "text": "A partir daqui, tudo é ficção.",
+     "s": 53.414,
+     "e": 55.265
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "title": "A descoberta",
+   "start": 125.63,
+   "dur": 47.91,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Imagine dez caixas.",
+     "s": 0.35,
+     "e": 1.812
+    },
+    {
+     "id": "d2",
+     "text": "Apenas uma contém o objeto que você procura.",
+     "s": 2.162,
+     "e": 4.939
+    },
+    {
+     "id": "d3",
+     "text": "Sem nenhuma informação, todas parecem igualmente possíveis.",
+     "s": 5.339,
+     "e": 9.084
+    },
+    {
+     "id": "d4",
+     "text": "Agora, imagine receber uma informação confiável, que permite eliminar cinco delas.",
+     "s": 9.584,
+     "e": 14.564
+    },
+    {
+     "id": "d5",
+     "text": "O objeto continua no mesmo lugar.",
+     "s": 15.064,
+     "e": 17.215
+    },
+    {
+     "id": "d6",
+     "text": "O que mudou foi aquilo que você sabe.",
+     "s": 17.515,
+     "e": 19.73
+    },
+    {
+     "id": "d7",
+     "text": "Neste universo, esse princípio inspirou uma inteligência artificial experimental.",
+     "s": 20.53,
+     "e": 25.242
+    },
+    {
+     "id": "d8",
+     "text": "Seu nome de código era Laplás.",
+     "s": 25.642,
+     "e": 27.875
+    },
+    {
+     "id": "d9",
+     "text": "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.",
+     "s": 28.474,
+     "e": 37.128
+    },
+    {
+     "id": "d10",
+     "text": "Os pesquisadores chamaram essa descoberta fictícia de Reconstrução Causal.",
+     "s": 37.628,
+     "e": 42.009
+    },
+    {
+     "id": "d11",
+     "text": "E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.",
+     "s": 42.509,
+     "e": 47.011
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "title": "O nascimento",
+   "start": 173.54,
+   "dur": 31.32,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Anos de pesquisa.",
+     "s": 0.35,
+     "e": 1.628
+    },
+    {
+     "id": "n2",
+     "text": "Uma nova arquitetura de inteligência artificial.",
+     "s": 1.928,
+     "e": 4.956
+    },
+    {
+     "id": "n3",
+     "text": "Diferentes sistemas, trabalhando em conjunto.",
+     "s": 5.256,
+     "e": 8.029
+    },
+    {
+     "id": "n4",
+     "text": "Tudo reunido em uma única interface.",
+     "s": 8.329,
+     "e": 10.685
+    },
+    {
+     "id": "n5",
+     "text": "Apresentamos:",
+     "s": 11.285,
+     "e": 12.542
+    },
+    {
+     "id": "n6",
+     "text": "Oráculo.",
+     "s": 13.242,
+     "e": 14.07
+    },
+    {
+     "id": "n7",
+     "text": "Uma experiência digital, criada para explorar os limites da previsão em ambientes simulados.",
+     "s": 15.17,
+     "e": 20.815
+    },
+    {
+     "id": "n8",
+     "text": "Você não precisa entender programação.",
+     "s": 21.315,
+     "e": 23.957
+    },
+    {
+     "id": "n9",
+     "text": "Não precisa conhecer matemática avançada.",
+     "s": 24.207,
+     "e": 26.957
+    },
+    {
+     "id": "n10",
+     "text": "Toda a complexidade acontece por trás da interface.",
+     "s": 27.257,
+     "e": 30.421
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "title": "A experiência",
+   "start": 204.86,
+   "dur": 39.28,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "O funcionamento é simples.",
+     "s": 0.35,
+     "e": 2.175
+    },
+    {
+     "id": "e2",
+     "text": "Um: escolha uma modalidade.",
+     "s": 2.575,
+     "e": 4.275
+    },
+    {
+     "id": "e3",
+     "text": "Dois: configure a sua simulação.",
+     "s": 4.725,
+     "e": 6.683
+    },
+    {
+     "id": "e4",
+     "text": "Três: inicie o Protocolo Laplás.",
+     "s": 7.133,
+     "e": 9.211
+    },
+    {
+     "id": "e5",
+     "text": "A esfera se abre. E surge a combinação simulada.",
+     "s": 12.811,
+     "e": 15.706
+    },
+    {
+     "id": "e6",
+     "text": "Cada combinação fica registrada no seu histórico.",
+     "s": 18.106,
+     "e": 21.128
+    },
+    {
+     "id": "e7",
+     "text": "Ali, você acompanha os resultados dos experimentos, e explora as suas probabilidades.",
+     "s": 21.428,
+     "e": 26.446
+    },
+    {
+     "id": "e8",
+     "text": "Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.",
+     "s": 26.946,
+     "e": 32.262
+    },
+    {
+     "id": "e9",
+     "text": "Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.",
+     "s": 33.462,
+     "e": 38.382
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "title": "A pergunta",
+   "start": 244.14,
+   "dur": 24.16,
+   "lines": [
+    {
+     "id": "q1",
+     "text": "E a pergunta que todo mundo faz:",
+     "s": 0.35,
+     "e": 2.497
+    },
+    {
+     "id": "q2",
+     "text": "o Oráculo prevê sorteios reais?",
+     "s": 2.797,
+     "e": 4.963
+    },
+    {
+     "id": "q3",
+     "text": "Não.",
+     "s": 5.563,
+     "e": 6.305
+    },
+    {
+     "id": "q4",
+     "text": "Nenhuma tecnologia prevê. Um sorteio é aleatório, e continua sendo.",
+     "s": 6.905,
+     "e": 11.048
+    },
+    {
+     "id": "q5",
+     "text": "O Oráculo é uma experiência: simulações, histórico e estatística, dentro de uma história de ficção.",
+     "s": 11.498,
+     "e": 17.422
+    },
+    {
+     "id": "q6",
+     "text": "Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.",
+     "s": 17.872,
+     "e": 23.255
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "title": "A democratização",
+   "start": 268.3,
+   "dur": 24.25,
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.",
+     "s": 0.35,
+     "e": 5.47
+    },
+    {
+     "id": "m2",
+     "text": "Mas a inteligência artificial começou a mudar isso.",
+     "s": 5.82,
+     "e": 8.877
+    },
+    {
+     "id": "m3",
+     "text": "O Oráculo nasceu dessa mesma visão: tornar uma experiência tecnológica complexa acessível a pessoas comuns.",
+     "s": 9.327,
+     "e": 15.754
+    },
+    {
+     "id": "m4",
+     "text": "No universo Laplás, o acesso à plataforma foi estabelecido em um único valor.",
+     "s": 16.254,
+     "e": 20.751
+    },
+    {
+     "id": "m5",
+     "text": "Noventa e sete reais.",
+     "s": 21.251,
+     "e": 22.953
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "title": "A escolha",
+   "start": 292.55,
+   "dur": 20.33,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Agora, você tem duas escolhas.",
+     "s": 0.35,
+     "e": 2.428
+    },
+    {
+     "id": "c2",
+     "text": "A pílula azul encerra a sua experiência.",
+     "s": 2.928,
+     "e": 5.343
+    },
+    {
+     "id": "c3",
+     "text": "A pílula vermelha abre as portas do universo Laplás.",
+     "s": 5.843,
+     "e": 9.057
+    },
+    {
+     "id": "c4",
+     "text": "A decisão é sua.",
+     "s": 9.657,
+     "e": 10.966
+    },
+    {
+     "id": "c5",
+     "text": "Para entrar, toque em Explorar.",
+     "s": 11.466,
+     "e": 13.182
+    },
+    {
+     "id": "c6",
+     "text": "Oráculo.",
+     "s": 14.582,
+     "e": 15.41
+    },
+    {
+     "id": "c7",
+     "text": "Além dos limites do acaso.",
+     "s": 15.91,
+     "e": 17.734
+    }
+   ]
+  }
+ ],
+ "total": 312.88
+}

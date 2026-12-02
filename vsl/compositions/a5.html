@@ -1,0 +1,137 @@
+<template>
+  <style>
+@font-face{font-family:"DejaVu Sans Mono";src:url('assets/fonts/DejaVuSansMono.ttf') format('truetype');font-weight:400}
+#root{position:absolute;inset:0;background:#050505;color:#F4F2EA;font-family:"Open Sans",sans-serif;font-weight:300;overflow:hidden}
+.blk,.w,.fill{position:absolute;inset:0}
+.ctr{position:absolute;left:192px;right:192px;top:120px;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px}
+.t-xl{font-size:104px;line-height:1.12;letter-spacing:-0.02em;max-width:1500px}
+.t-lg{font-size:74px;line-height:1.2;letter-spacing:-0.015em;max-width:1440px}
+.t-md{font-size:52px;line-height:1.28;max-width:1320px}
+.t-sm{font-size:36px;line-height:1.3;color:#A1A1A1}
+.it{font-style:italic}
+.t-cap{font-size:42px;line-height:1.3;max-width:1400px}
+.wd{display:inline-block;opacity:0}
+.g{color:#D9BC75}
+.o0{opacity:0}
+.k{white-space:nowrap;font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.28em;text-transform:uppercase;color:#D9BC75}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-weight:400}
+.rule{width:120px;height:1px;background:#D9BC75}
+.chip{display:inline-block;white-space:nowrap;border:1px solid #8D6A29;border-radius:999px;padding:14px 30px;font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.1em;color:#F4F2EA;background:#141414}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.glow{position:absolute;left:460px;top:140px;width:1000px;height:800px;background:radial-gradient(closest-side,rgba(217,188,117,.20),rgba(217,188,117,0) 70%)}
+.fact{position:absolute;left:192px;top:150px;width:800px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.year{font-size:200px;line-height:1;color:#D9BC75;letter-spacing:-0.03em}
+.ftitle{font-size:50px;line-height:1.24}
+.fsub{font-size:34px;line-height:1.3;color:#A1A1A1}
+.src{font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.08em;color:#A1A1A1;text-transform:uppercase}
+.viz{position:absolute;left:1068px;top:210px;width:660px;height:660px}
+.amount{font-size:150px;line-height:1.05;letter-spacing:-0.03em}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.tela{-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 99%);mask-image:linear-gradient(180deg,#000 86%,transparent 99%)}
+</style>
+  <div id="root" data-composition-id="a5" data-width="1920" data-height="1080">
+    <div id="a5-steps" class="clip blk" data-start="0.05" data-duration="9.71" data-track-index="1"><div class="w" id="a5-steps-w"><div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:40px"><div id="a5-e17" class="o0 k" style="">Como funciona</div><p class="t-lg"><span id="a5-w18" class="wd">O</span> <span id="a5-w19" class="wd">funcionamento</span> <span id="a5-w20" class="wd">é</span> <span id="a5-w21" class="wd">simples.</span></p><div style="height:10px"></div><div style="display:flex;gap:30px;align-items:baseline"><div id="a5-e1" class="o0 mono g" style="font-size:32px;letter-spacing:.1em">01</div><p class="t-md"><span id="a5-w2" class="wd">Escolha</span> <span id="a5-w3" class="wd">uma</span> <span id="a5-w4" class="wd">modalidade.</span></p></div><div style="display:flex;gap:30px;align-items:baseline"><div id="a5-e5" class="o0 mono g" style="font-size:32px;letter-spacing:.1em">02</div><p class="t-md"><span id="a5-w6" class="wd">Configure</span> <span id="a5-w7" class="wd">sua</span> <span id="a5-w8" class="wd">simulação.</span></p></div><div style="display:flex;gap:30px;align-items:baseline"><div id="a5-e9" class="o0 mono g" style="font-size:32px;letter-spacing:.1em">03</div><p class="t-md"><span id="a5-w10" class="wd">Inicie</span> <span id="a5-w11" class="wd">o</span> <span id="a5-w12" class="wd g">Protocolo</span> <span id="a5-w13" class="wd g">Laplace.</span></p></div></div><div style="position:absolute;left:1240px;top:119px;width:446px;height:842px"><img id="a5-ph14" class="o0 tela" src="assets/img/tela-modalidades.png" alt="" style="position:absolute;left:0;top:0;width:446px;height:842px"><img id="a5-ph15" class="o0 tela" src="assets/img/tela-configurar.png" alt="" style="position:absolute;left:0;top:0;width:446px;height:842px"><img id="a5-ph16" class="o0 tela" src="assets/img/tela-sequencia.png" alt="" style="position:absolute;left:0;top:0;width:446px;height:842px"></div></div></div>
+    <div id="a5-term" class="clip blk" data-start="9.76" data-duration="2.90" data-track-index="1"><div class="w" id="a5-term-w"><div class="ctr" style="align-items:flex-start;left:480px;gap:44px"><div id="a5-e28" class="o0 k" style="">Protocolo Laplace · ambiente simulado</div><div style="display:flex;align-items:center;gap:26px"><span id="a5-t23" class="o0" style="width:16px;height:16px;border-radius:50%;background:#00C981"></span><span id="a5-t22" class="mono" style="font-size:46px;letter-spacing:.06em;white-space:nowrap"><span class="g">LAPLACE</span> — Inicializado</span></div><div style="display:flex;align-items:center;gap:26px"><span id="a5-t25" class="o0" style="width:16px;height:16px;border-radius:50%;background:#00C981"></span><span id="a5-t24" class="mono" style="font-size:46px;letter-spacing:.06em;white-space:nowrap"><span class="g">CHRONOS</span> — Simulação concluída</span></div><div style="display:flex;align-items:center;gap:26px"><span id="a5-t27" class="o0" style="width:16px;height:16px;border-radius:50%;background:#00C981"></span><span id="a5-t26" class="mono" style="font-size:46px;letter-spacing:.06em;white-space:nowrap"><span class="g">HORIZON</span> — Combinação gerada</span></div></div></div></div>
+    <div id="a5-combo" class="clip blk" data-start="12.66" data-duration="5.30" data-track-index="1"><div class="w" id="a5-combo-w"><div class="fill" data-layout-allow-overflow><img id="a5-im29" class="bg" src="assets/img/02-nucleo-laplace-em-camadas.png" alt=""></div><div class="ctr"><p class="t-md"><span id="a5-w36" class="wd">A</span> <span id="a5-w37" class="wd">esfera</span> <span id="a5-w38" class="wd">se</span> <span id="a5-w39" class="wd">abre.</span> <span id="a5-w40" class="wd">E</span> <span id="a5-w41" class="wd">surge</span> <span id="a5-w42" class="wd">a</span> <span id="a5-w43" class="wd g">combinação</span> <span id="a5-w44" class="wd g">simulada.</span></p><div style="display:flex;gap:26px;margin-top:20px"><div id="a5-n30" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">04</div><div id="a5-n31" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">11</div><div id="a5-n32" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">17</div><div id="a5-n33" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">28</div><div id="a5-n34" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">33</div><div id="a5-n35" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">52</div></div><div id="a5-e45" class="o0 src" style="">Sem vantagem preditiva comprovada · dados de demonstração</div></div></div></div>
+    <div id="a5-hist" class="clip blk" data-start="17.96" data-duration="8.84" data-track-index="1"><div class="w" id="a5-hist-w"><div class="ctr"><p class="t-lg"><span id="a5-w49" class="wd">Cada</span> <span id="a5-w50" class="wd">combinação,</span> <span id="a5-w51" class="wd g">um</span> <span id="a5-w52" class="wd g">registro.</span></p><div style="width:1240px;border:1px solid #8D6A29;border-radius:24px;background:#141414;padding:40px 56px 28px;text-align:left;box-shadow:0 30px 80px -40px rgba(217,188,117,.6)"><div style="font-size:34px;padding-bottom:26px">Histórico de simulações</div><div id="a5-e46" class="o0 " style="display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-top:1px solid #282828"><span style="font-size:28px;width:310px">Combinação simulada</span><span style="display:flex;gap:12px"><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">04</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">11</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">17</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">28</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">33</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">52</span></span><span style="font-size:28px;color:#A1A1A1;width:300px;text-align:right">25 de jan. de 2025</span></div><div id="a5-e47" class="o0 " style="display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-top:1px solid #282828"><span style="font-size:28px;width:310px">Combinação simulada</span><span style="display:flex;gap:12px"><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">07</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">12</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">19</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">26</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">41</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">49</span></span><span style="font-size:28px;color:#A1A1A1;width:300px;text-align:right">22 de jan. de 2025</span></div><div id="a5-e48" class="o0 " style="display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-top:1px solid #282828"><span style="font-size:28px;width:310px">Combinação simulada</span><span style="display:flex;gap:12px"><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">03</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">09</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">18</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">27</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">34</span><span class="mono" style="display:inline-block;width:64px;padding:12px 0;text-align:center;border:1px solid #3a3a3a;border-radius:10px;font-size:28px">60</span></span><span style="font-size:28px;color:#A1A1A1;width:300px;text-align:right">18 de jan. de 2025</span></div><div style="text-align:right;font-size:28px;color:#A1A1A1;padding-top:14px;border-top:1px solid #282828">Dados de demonstração</div></div><p class="t-sm"><span id="a5-w53" class="wd">Acompanhe</span> <span id="a5-w54" class="wd">os</span> <span id="a5-w55" class="wd">experimentos</span> <span id="a5-w56" class="wd">e</span> <span id="a5-w57" class="wd">explore</span> <span id="a5-w58" class="wd">as</span> <span id="a5-w59" class="wd">probabilidades.</span></p></div></div></div>
+    <div id="a5-feat" class="clip blk" data-start="26.80" data-duration="6.52" data-track-index="1"><div class="w" id="a5-feat-w"><div class="ctr"><div style="display:flex;gap:30px"><div id="a5-e60" class="o0 " style="width:330px;text-align:center"><img src="assets/icons/simulacoes.svg" alt="" style="width:110px;height:110px"><div style="font-size:36px;margin-top:26px">Simulações</div></div><div id="a5-e61" class="o0 " style="width:330px;text-align:center"><img src="assets/icons/historico.svg" alt="" style="width:110px;height:110px"><div style="font-size:36px;margin-top:26px">Histórico</div></div><div id="a5-e62" class="o0 " style="width:330px;text-align:center"><img src="assets/icons/analise-estatistica.svg" alt="" style="width:110px;height:110px"><div style="font-size:36px;margin-top:26px">Análise estatística</div></div><div id="a5-e63" class="o0 " style="width:330px;text-align:center"><img src="assets/icons/controle-orcamento.svg" alt="" style="width:110px;height:110px"><div style="font-size:36px;margin-top:26px">Controle de orçamento</div></div></div><div style="height:30px"></div><p class="t-lg"><span id="a5-w64" class="wd">Tudo</span> <span id="a5-w65" class="wd">em</span> <span id="a5-w66" class="wd">um</span> <span id="a5-w67" class="wd g">só</span> <span id="a5-w68" class="wd g">lugar.</span></p></div></div></div>
+    <div id="a5-e9" class="clip blk" data-start="33.34" data-duration="5.94" data-track-index="1"><div class="w" id="a5-e9-w"><div class="ctr"><p class="t-lg"><span id="a5-w69" class="wd">Uma</span> <span id="a5-w70" class="wd">tecnologia</span> <span id="a5-w71" class="wd">complexa,</span> <span id="a5-w72" class="wd">apresentada</span> <span id="a5-w73" class="wd">de</span> <span id="a5-w74" class="wd">maneira</span> <span id="a5-w75" class="wd g">surpreendentemente</span> <span id="a5-w76" class="wd g">simples.</span></p></div></div></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a5-e1",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},2.58);
+    tl.fromTo("#a5-w2",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},2.58);
+    tl.fromTo("#a5-w3",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},3.06);
+    tl.fromTo("#a5-w4",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},3.26);
+    tl.fromTo("#a5-e5",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},4.72);
+    tl.fromTo("#a5-w6",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},4.72);
+    tl.fromTo("#a5-w7",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},5.41);
+    tl.fromTo("#a5-w8",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},5.63);
+    tl.fromTo("#a5-e9",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},7.13);
+    tl.fromTo("#a5-w10",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},7.13);
+    tl.fromTo("#a5-w11",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},7.57);
+    tl.fromTo("#a5-w12",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},7.65);
+    tl.fromTo("#a5-w13",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},8.31);
+    tl.fromTo("#a5-ph14",{"opacity": 0, "y": 30},{"opacity": 1, "y": 0, "duration": 0.5, "ease": "power3.out"},2.53);
+    tl.to("#a5-ph14",{"opacity": 0, "duration": 0.4, "ease": "power2.out"},4.67);
+    tl.fromTo("#a5-ph15",{"opacity": 0, "y": 30},{"opacity": 1, "y": 0, "duration": 0.5, "ease": "power3.out"},4.67);
+    tl.to("#a5-ph15",{"opacity": 0, "duration": 0.4, "ease": "power2.out"},7.08);
+    tl.fromTo("#a5-ph16",{"opacity": 0, "y": 30},{"opacity": 1, "y": 0, "duration": 0.5, "ease": "power3.out"},7.08);
+    tl.fromTo("#a5-e17",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.35);
+    tl.fromTo("#a5-w18",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},0.35);
+    tl.fromTo("#a5-w19",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},0.42);
+    tl.fromTo("#a5-w20",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},1.29);
+    tl.fromTo("#a5-w21",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},1.36);
+    tl.fromTo("#a5-steps-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},0.05);
+    tl.to("#a5-steps-w",{opacity:0,duration:0.3,ease:"power2.in"},9.42);
+    tl.fromTo("#a5-t22",{"clipPath": "inset(0% 100% 0% 0%)"},{"clipPath": "inset(0% 0% 0% 0%)", "duration": 0.55, "ease": "steps(22)"},10.11);
+    tl.fromTo("#a5-t23",{"opacity": 0, "scale": 0.3},{"opacity": 1, "scale": 1, "duration": 0.2, "ease": "back.out(3)"},10.66);
+    tl.fromTo("#a5-t24",{"clipPath": "inset(0% 100% 0% 0%)"},{"clipPath": "inset(0% 0% 0% 0%)", "duration": 0.55, "ease": "steps(22)"},10.96);
+    tl.fromTo("#a5-t25",{"opacity": 0, "scale": 0.3},{"opacity": 1, "scale": 1, "duration": 0.2, "ease": "back.out(3)"},11.51);
+    tl.fromTo("#a5-t26",{"clipPath": "inset(0% 100% 0% 0%)"},{"clipPath": "inset(0% 0% 0% 0%)", "duration": 0.55, "ease": "steps(22)"},11.81);
+    tl.fromTo("#a5-t27",{"opacity": 0, "scale": 0.3},{"opacity": 1, "scale": 1, "duration": 0.2, "ease": "back.out(3)"},12.36);
+    tl.fromTo("#a5-e28",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},9.86);
+    tl.fromTo("#a5-term-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},9.76);
+    tl.to("#a5-term-w",{opacity:0,duration:0.3,ease:"power2.in"},12.32);
+    tl.fromTo("#a5-im29",{"scale": 1.0, "opacity": 0.3, "transformOrigin": "50% 50%"},{"scale": 1.12, "opacity": 0.1, "duration": 5.2950000000000035, "ease": "none"},12.66);
+    tl.fromTo("#a5-n30",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},15.21);
+    tl.fromTo("#a5-n31",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},15.51);
+    tl.fromTo("#a5-n32",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},15.81);
+    tl.fromTo("#a5-n33",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},16.11);
+    tl.fromTo("#a5-n34",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},16.41);
+    tl.fromTo("#a5-n35",{"opacity": 0, "y": 40, "scale": 0.8},{"opacity": 1, "y": 0, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"},16.71);
+    tl.fromTo("#a5-w36",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},12.81);
+    tl.fromTo("#a5-w37",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},12.87);
+    tl.fromTo("#a5-w38",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},13.24);
+    tl.fromTo("#a5-w39",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},13.36);
+    tl.fromTo("#a5-w40",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},13.67);
+    tl.fromTo("#a5-w41",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},13.73);
+    tl.fromTo("#a5-w42",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},14.04);
+    tl.fromTo("#a5-w43",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},14.10);
+    tl.fromTo("#a5-w44",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},14.72);
+    tl.fromTo("#a5-e45",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},16.91);
+    tl.fromTo("#a5-combo-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},12.66);
+    tl.to("#a5-combo-w",{opacity:0,duration:0.3,ease:"power2.in"},17.62);
+    tl.fromTo("#a5-e46",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},18.71);
+    tl.fromTo("#a5-e47",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},19.06);
+    tl.fromTo("#a5-e48",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},19.41);
+    tl.fromTo("#a5-w49",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.11);
+    tl.fromTo("#a5-w50",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.50);
+    tl.fromTo("#a5-w51",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.59);
+    tl.fromTo("#a5-w52",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.79);
+    tl.fromTo("#a5-w53",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},21.43);
+    tl.fromTo("#a5-w54",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},22.23);
+    tl.fromTo("#a5-w55",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},22.41);
+    tl.fromTo("#a5-w56",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},23.47);
+    tl.fromTo("#a5-w57",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},23.56);
+    tl.fromTo("#a5-w58",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},24.18);
+    tl.fromTo("#a5-w59",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},24.36);
+    tl.fromTo("#a5-hist-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},17.96);
+    tl.to("#a5-hist-w",{opacity:0,duration:0.3,ease:"power2.in"},26.46);
+    tl.fromTo("#a5-e60",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},26.95);
+    tl.fromTo("#a5-e61",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},27.85);
+    tl.fromTo("#a5-e62",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},28.59);
+    tl.fromTo("#a5-e63",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},29.71);
+    tl.fromTo("#a5-w64",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.09);
+    tl.fromTo("#a5-w65",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.34);
+    tl.fromTo("#a5-w66",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.47);
+    tl.fromTo("#a5-w67",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.59);
+    tl.fromTo("#a5-w68",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.71);
+    tl.fromTo("#a5-feat-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},26.80);
+    tl.to("#a5-feat-w",{opacity:0,duration:0.3,ease:"power2.in"},32.97);
+    tl.fromTo("#a5-w69",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},33.46);
+    tl.fromTo("#a5-w70",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},33.65);
+    tl.fromTo("#a5-w71",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},34.26);
+    tl.fromTo("#a5-w72",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},34.82);
+    tl.fromTo("#a5-w73",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},35.49);
+    tl.fromTo("#a5-w74",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},35.61);
+    tl.fromTo("#a5-w75",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},36.05);
+    tl.fromTo("#a5-w76",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},37.15);
+    tl.fromTo("#a5-e9-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},33.34);
+    tl.to("#a5-e9-w",{opacity:0,duration:0.3,ease:"power2.in"},38.94);
+    tl.set({}, {}, 39.28);
+    window.__timelines["a5"] = tl;
+    })();
+  </script>
+</template>

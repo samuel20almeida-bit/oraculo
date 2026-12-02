@@ -1,0 +1,8 @@
+node_modules/
+.hyperframes/
+render.log
+build/tts.log
+build/__pycache__/
+assets/voice/cache.json
+assets/audio/*.wav
+assets/voice/*.wav
