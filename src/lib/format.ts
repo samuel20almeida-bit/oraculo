@@ -22,13 +22,6 @@ export function epsilonLabel(e: number): string {
   return `10${sup}`;
 }
 
-export type Environment = "real" | "ficcional";
-
-export const ENV_COPY: Record<Environment, { name: string; kind: string; short: string }> = {
-  real: { name: "Mundo real", kind: "Combinação simulada", short: "Simulação" },
-  ficcional: { name: "Universo Laplace", kind: "Previsão ficcional", short: "Ficção" },
-};
-
 export async function api<T>(url: string, init?: { method?: string; body?: unknown }): Promise<T> {
   const res = await fetch(url, {
     method: init?.method ?? "GET",

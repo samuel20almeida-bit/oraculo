@@ -1,16 +1,36 @@
-# ORÁCULO — Além dos limites do acaso
+# ORÁCULO 2.0 — Além dos limites do acaso
 
-Plataforma experimental do **Projeto Laplace**: investiga os limites da previsibilidade de sorteios
-e gera combinações numéricas completas para concursos lotéricos, sempre identificadas pela sua natureza.
+Protótipo interativo do universo ficcional do **Projeto Laplace**: uma experiência de **simulação
+combinatória** com identidade cinematográfica. O usuário escolhe uma modalidade, assiste à Sequência
+Laplace e recebe uma combinação simulada, com a matemática real por trás.
 
-Feita para uso cinematográfico. **Não é um produto comercial e não alega capacidade preditiva no mundo real.**
+**Não prevê sorteios reais, não faz apostas, não processa pagamentos e não promete ganhos.**
+Os experimentos são fictícios; toda combinação tem exatamente a mesma chance.
 
-| Ambiente | O que entrega | Como |
-|---|---|---|
-| **Mundo real** (azul) | *Combinação simulada* | Amostragem aleatória uniforme (CSPRNG). Chance de acerto idêntica à do acaso. |
-| **Universo Laplace** (vermelho) | *Previsão ficcional* | "Reconstrução Causal": o estado inicial de um sorteio **simulado** (gêmeo digital caótico) é conhecido, então o resultado é calculável. Vale só dentro do simulador. |
+## A experiência
 
-Os dois ambientes nunca se misturam: a separação é imposta por tipos, por restrições `CHECK` no banco e por testes.
+Três áreas: **Início**, **Histórico** e **Minha conta**. O laboratório e os ajustes ficam dentro de Minha conta.
+
+1. **Início** — a esfera, as modalidades e uma ação: *Iniciar simulação*.
+2. **Sequência Laplace** — quatro estágios, cada um exibindo o resultado de uma operação que o servidor de fato executou:
+
+   | Estágio | Operação real | O que aparece (ex.: Mega-Sena) |
+   |---|---|---|
+   | I · LAPLACE | valida as regras do experimento | 6 números distintos de 01 a 60 |
+   | II · CHRONOS | calcula o espaço de possibilidades | C(60, 6) = 50.063.860 · 1 em 50.063.860 |
+   | III · HORIZON | gera a combinação por amostragem uniforme | sorteio sem reposição, gerador criptográfico |
+   | IV · VERITAS | valida matematicamente o resultado | quantidade, intervalo, unicidade · posição entre as C(n, k) |
+
+   A esfera reage a cada estágio (faixa de luz, órbitas, camadas, anel) e se abre na revelação.
+   *Revelar agora* pula para o resultado a qualquer momento.
+3. **Resultado** — "Simulação concluída.", a combinação (`04 · 11 · 17 · 28 · 33 · 52`), identificada como
+   *combinação simulada*, com *Salvar combinação* e *Ver probabilidades*.
+4. **Histórico** — modalidade, data e horário, identificador do experimento (`LPX-XXXX-XXXX`), combinação e
+   probabilidade teórica de cada registro; filtro de salvas.
+
+Opcionais, em Minha conta: Sequência Laplace, **reduzir movimento**, **som ambiente** (desligado por padrão)
+e **vibração**. `prefers-reduced-motion` do sistema também é respeitado. Não há recompensas aleatórias,
+contagens, sequências de dias nem estímulo a repetir.
 
 ## Como rodar
 
@@ -21,54 +41,30 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Sem configuração, o banco é um PostgreSQL embutido (PGlite) gravado em `.data/pglite`, e as migrações
-rodam sozinhas. Crie uma conta na tela inicial e faça uma consulta.
+Sem configuração, o banco é um PostgreSQL embutido (PGlite) em `.data/pglite`, com migrações automáticas.
 
-### Produção com Supabase / PostgreSQL
+### Produção (Vercel + Supabase)
 
-```bash
-cp .env.example .env.local      # preencha DATABASE_URL e ORACULO_UNIVERSE_SEED
-npm run db:migrate              # aplica supabase/migrations/*.sql
-npm run build && npm start
-```
-
-As mesmas migrações servem para o Supabase CLI (`supabase db push`). As tabelas têm RLS ligado sem
-políticas: só o backend (conexão direta) lê e grava.
+Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `npm run db:migrate`.
+`vercel.json` fixa a região `gru1`. `/api/health` informa região e estado do banco.
 
 ### Comandos
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 38 testes automatizados (núcleos + integração em PostgreSQL real em memória) |
-| `npm run e2e` | Fluxo completo no navegador, celular e desktop (precisa do app no ar e do Playwright) |
-| `npm run experiment -- [semente]` | Ambiente de experimentação em linha de comando, reproduzível |
+| `npm test` | 36 testes: combinatória exata, motor de simulação, Monte Carlo e integração em PostgreSQL real em memória |
+| `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
+| `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |
-
-## Telas
-
-Central de comando · Seleção da modalidade · Seleção do concurso · Consulta · Revelação das dezenas
-(Sequência Laplace) · Histórico · Laboratório estatístico · Controle de orçamento · Conta.
-
-A **Sequência Laplace** (inicialização → processamento → convergência → revelação) dura cerca de 5 s,
-pode ser pulada a qualquer momento ("Mostrar agora"), desligada na conta, e respeita
-`prefers-reduced-motion`. As linhas exibidas são as etapas reais do registro, já concluídas no servidor.
 
 ## Modalidades
 
-Mega-Sena, Lotofácil, Quina, Dupla Sena, Lotomania, +Milionária, Dia de Sorte, Powerball e EuroMillions.
-Cada uma é só um objeto de configuração em `src/core/modalities/registry.ts`; adicionar outra não toca
-em nenhum núcleo (há um teste que prova isso).
-
-Regras conferidas em 02/12/2026. Preços e calendário mudam por decisão do operador — confira em
-[loterias.caixa.gov.br](https://loterias.caixa.gov.br) antes de qualquer aposta.
-
-## Acesso pago
-
-Valor conceitual de R$ 97 exibido na conta. **Nenhuma cobrança existe no código** (`ACCESS.billingEnabled = false`,
-sem integração com meio de pagamento). Ligar isso exige termos comerciais, duração do acesso e autorização.
+Mega-Sena, Lotofácil, Quina, Dupla Sena, Lotomania, +Milionária, Dia de Sorte, Powerball e EuroMillions —
+usadas apenas como **regras** de simulação (quantos números, de qual intervalo). Cada uma é um objeto de
+configuração em `src/core/modalities/registry.ts`.
 
 ## Documentação
 
-- [Arquitetura dos núcleos](docs/ARQUITETURA.md)
+- [Arquitetura](docs/ARQUITETURA.md)
 - [Relatório de validação](docs/RELATORIO-DE-VALIDACAO.md)
 - [Limitações científicas](docs/LIMITACOES-CIENTIFICAS.md)

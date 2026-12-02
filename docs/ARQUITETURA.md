@@ -1,87 +1,71 @@
-# Arquitetura
+# Arquitetura — ORÁCULO 2.0
 
 ```
 src/
-  core/            núcleos — TypeScript puro, sem framework, testável isoladamente
-    modalities/    regras de cada loteria (configuração independente)
-    math/          RNG (CSPRNG e semeado) e estatística (hipergeométrica, χ², normal)
-    laplace/       01 · motor de causalidade
-    chronos/       02 · motor de simulação
-    athena/        03 · motor de descoberta
-    quantum/       04 · motor de inferência
-    horizon/       05 · motor de geração numérica
-    veritas/       06 · motor de validação
-    evolution/     07 · motor de experimentação contínua
-  server/          db (PGlite | pg), auth, serviços, API oficial, helpers HTTP
-  app/             Next.js App Router: telas e rotas /api
-  components/      Sequência Laplace, dezenas, gráficos, navegação
-supabase/migrations/   esquema PostgreSQL
-tests/             vitest (núcleos + integração)
-scripts/           migrate, experiment, e2e
+  core/                 TypeScript puro, sem framework
+    modalities/         regras de cada modalidade (configuração)
+    math/               combinatorics (C(n,k) em BigInt, posição lexicográfica), rng, stats
+    simulation/         motor: os quatro estágios e a probabilidade teórica
+    montecarlo/         laboratório Monte Carlo
+    laplace/ chronos/ athena/ quantum/ evolution/   experimentos avançados do laboratório
+  server/               db (PGlite | pg), auth, serviços, helpers HTTP
+  app/                  Next.js App Router: telas e rotas /api
+  components/           Sphere (esfera reativa), Dezenas, Charts, Nav, marca
+  lib/                  format, sensory (som sintetizado e vibração)
+supabase/migrations/    esquema PostgreSQL
+tests/  scripts/        vitest · migrate, experiment, e2e
 ```
 
-## Os sete núcleos
+## Motor matemático (`src/core/simulation`)
 
-| Núcleo | Responsabilidade | Implementação |
+`runSimulation(modalidade, rng)` executa quatro operações e devolve, para cada uma, o texto que a
+interface exibirá — derivado dos valores calculados, nunca escrito à mão na interface.
+
+| Estágio | Função | Cálculo |
 |---|---|---|
-| **01 LAPLACE** | Causa e efeito; peso das condições iniciais | Atrator de Lorenz integrado por RK4 (só + − × ÷, reproduzível bit a bit). Curva de divergência, expoente de Lyapunov (Benettin), horizonte `t* = ln(Δ/ε)/λ`. |
-| **02 CHRONOS** | Gêmeo digital e ensembles | Globo simulado: a cada 150 passos o estado escolhe a próxima bola. Estado inicial = SHA-256(semente do universo, modalidade, concurso). `reconstructState` mede o estado com erro ε; `ensembleForecast` roda 64 trajetórias perturbadas; `precisionSweep` mede acertos × ε. |
-| **03 ATHENA** | Hipóteses × acaso | Quatro testes (frequência, dependência serial, soma, sequências) com correção de Bonferroni. Veredito: *eliminada* ou *anomalia a replicar* — nunca "descoberta". |
-| **04 QUANTUM** | Modelos concorrentes | Uniforme, frequência, atraso, Bayes Dirichlet-multinomial. Backtest walk-forward (o modelo só vê o passado), z contra a hipergeométrica exata. Não seleciona nada por conta própria. |
-| **05 HORIZON** | Gera as dezenas | Real: Fisher–Yates com `crypto.randomInt`. Ficcional: trajetória central → variantes do ensemble → complemento uniforme (cada jogo rotulado com seu método). Valida quantidade, intervalo, unicidade; remove duplicatas. |
-| **06 VERITAS** | Registro e validação | Hash SHA-256 encadeado por usuário; barreira anti-vazamento; pontuação; comparação agregada com o acaso (Σ(h−μ)/√Σσ²). |
-| **07 EVOLUTION** | Versões e substituição | `model_versions` + `evaluations`. Promoção só com dados **oficiais**, n ≥ 300, p ajustado < 0,01 e 2 replicações sem falha — e mesmo assim apenas *recomendada* para revisão humana. |
+| I · LAPLACE | `validateModalityDefinition` | intervalos não vazios; 1 ≤ k ≤ n em cada grupo |
+| II · CHRONOS | `choose`, `modalityMath` | C(n, k) exato em BigInt; espaço total = produto dos grupos; probabilidade = Π C(k, s)/C(n, s), com *s* números sorteados |
+| III · HORIZON | `sampleWithoutReplacement` | Fisher–Yates parcial com `crypto.randomInt` (sem viés de módulo) |
+| IV · VERITAS | `validateGame`, `rankCombination` | quantidade, intervalo, unicidade; posição lexicográfica da combinação entre 1 e C(n, k) |
 
-## Fluxo de uma consulta (`consult` em `src/server/services.ts`)
+A probabilidade é guardada como fração exata (numerador/denominador), como "1 em N" e como número.
+`hitsDistribution` dá a chance de cada quantidade de acertos (hipergeométrica). Nenhum histórico de
+resultados entra na geração.
 
-1. Identifica o concurso (API do operador → registro local → número informado).
-2. Consolida os sorteios **anteriores** já apurados naquele ambiente.
-3. Executa o modelo em uso do ambiente (`uniforme-v1` ou `causal-lorenz-v1`).
-4. Gera as combinações. 5. Valida. 6. Elimina duplicatas.
-7. Sela o registro (hash encadeado, data/hora) **antes** do sorteio.
+## Sequência Laplace (`simulacao/[id]/Experience.tsx`)
 
-Cada etapa grava uma linha em `meta.pipeline`; é isso que a Sequência Laplace exibe.
+O servidor conclui e registra a simulação **antes** de a sequência começar; a sequência apresenta os
+quatro estágios já executados (1,6 s cada), depois "Simulação concluída." enquanto a esfera se abre, e
+então a combinação. Não há barra de progresso, percentual nem indicador de "precisão". `Sphere.tsx`
+recebe `stage` (1–6) e reage só com CSS: faixa de luz (I), órbitas e partículas (II), separação em
+camadas (III), anel (IV), abertura (5) e clarão (6).
 
-## Banco de dados
+## Persistência
 
-`users`, `sessions`, `contests`, `predictions`, `model_versions`, `evaluations` — ver
-`supabase/migrations/0001_init.sql`. Garantias impostas pelo próprio PostgreSQL:
+Tabela `simulations` (migração `0002`): `code` (identificador do experimento), `modality_id`,
+`created_at`, `combination`, `space`, fração e "1 em N" da probabilidade, `pools` (C(n, k) e posição),
+`stages`, `engine_version`, cadeia de hashes (`prev_hash`, `record_hash`) e `saved`.
 
-- `predictions` é imutável (gatilho): nada de `UPDATE` nas combinações nem `DELETE`; a apuração é gravada uma única vez.
-- `contests` apurado não aceita mais alterações.
-- `CHECK`: registro real ⇔ `simulacao`; ficcional ⇔ `previsao-ficcional`.
-- `UNIQUE (user_id, prev_hash)`: a cadeia não bifurca.
-
-O mesmo SQL roda em PGlite (desenvolvimento, testes) e em Supabase/PostgreSQL (`DATABASE_URL`).
+Um gatilho torna o registro imutável: só `saved` pode mudar; `DELETE` é recusado. As tabelas
+`contests` e `predictions` da versão 1 continuam no banco, sem uso.
 
 ## API
 
 | Rota | Método | Função |
 |---|---|---|
-| `/api/auth/register` · `login` · `logout` | POST | Sessão por cookie `httpOnly`; senha com scrypt; token guardado só como hash |
-| `/api/modalities` | GET | Regras das modalidades |
-| `/api/contests/next?modality=&environment=` | GET | Próximo concurso |
-| `/api/consultations` | POST · GET | Gera e registra · lista |
-| `/api/consultations/[id]` | GET | Um registro |
-| `/api/contests/[id]/resolve` | POST | Apura (simulador, API oficial ou resultado digitado) |
-| `/api/performance` | GET | Desempenho × acaso e verificação da cadeia |
-| `/api/lab` | POST | Experimentos do laboratório |
-| `/api/budget` · `/api/account` | GET/PUT | Orçamento · preferências |
+| `/api/auth/register` · `login` · `logout` | POST | sessão por cookie `httpOnly`; senha com scrypt |
+| `/api/simulations` | POST · GET | executa e registra uma simulação · lista (`?salvos=1`) |
+| `/api/simulations/[id]` | GET · PUT | um registro · marcar/desmarcar como salvo |
+| `/api/account` | PUT | nome e preferências (sequência, movimento, som, vibração) |
+| `/api/lab` | POST | Monte Carlo e experimentos avançados |
+| `/api/modalities` · `/api/health` | GET | regras · diagnóstico |
 
-Entradas validadas com zod; erros no formato `{ error: { message, code } }`; checagem de origem em
-toda escrita; limite de tentativas em login, cadastro e laboratório.
+Entradas validadas com zod; erros em `{ error: { message, code } }`; checagem de origem nas escritas;
+limite de requisições em login, cadastro, simulação e laboratório.
 
 ## Identidade visual
 
-Segue o **Brand Kit ORÁCULO 2.0** (Dark Tech Minimalism); os tokens estão em `src/app/globals.css`.
-
-| Item | Aplicação |
-|---|---|
-| Cores | Obsidiana `#050505` (fundo), grafite `#141414` (cartões), contorno `#282828`, marfim `#F4F2EA` (texto e ação principal), cinza `#A1A1A1`, ouro champanhe `#D9BC75` (marca, foco, contornos) |
-| Sinais | Verde `#00C981` só para confirmação; azul `#2594EF` e vermelho `#F0444C` só para os dois caminhos (mundo real / universo Laplace) e erros — sempre com rótulo |
-| Tipografia | Open Sans (títulos 300–400, corpo 400, botões 600); DejaVu Sans Mono para números, códigos e datas |
-| Marca | Arquivos do kit em `public/brand/` (extraídos do PDF em PNG); o lettering nunca é recriado com fonte |
-| Componentes | Ação principal em marfim, secundária com contorno em ouro, confirmação com rótulo + sinal; raio 16 px (cartão) e 12 px (botão); alvo de toque ≥ 44 px; transições de 180 ms |
-| Direção de arte | A esfera (`src/components/Sphere.tsx`, SVG) é a protagonista do início e da Sequência Laplace: núcleo intacto → órbitas → abertura em camadas → revelação |
-
-Sem barras de progresso falsas, sem indicador de "precisão", sem contagem regressiva, confete ou sequência de dias.
+Brand Kit ORÁCULO 2.0 (Dark Tech Minimalism), tokens em `src/app/globals.css`: fundo `#050505`,
+superfícies `#141414`, bordas `#282828`, ouro `#D9BC75`, texto `#F4F2EA` / `#A1A1A1`; verde só para
+confirmação. Open Sans nos textos, DejaVu Sans Mono em números e códigos. Marca em `public/brand/`
+(arquivos do kit). A esfera negra com luz dourada de recorte é desenhada em SVG.

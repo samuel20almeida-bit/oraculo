@@ -75,29 +75,68 @@ h1 { font-weight: 300; }
 }
 
 /* ── Esfera e Sequência Laplace ──────────────────────────────────── */
-@keyframes rim-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes rim-breathe { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
-@keyframes line-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes dezena-in { from { opacity: 0; transform: translateY(12px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes flare { 0% { opacity: 0; transform: scale(.3); } 40% { opacity: .85; } 100% { opacity: 0; transform: scale(3); } }
+@keyframes scan-sweep { from { transform: translateX(-190px); } to { transform: translateX(190px); } }
+@keyframes ring-pulse { 0% { transform: scale(.86); opacity: 0; } 30% { opacity: .9; } 100% { transform: scale(1.22); opacity: 0; } }
+@keyframes particle-drift { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(var(--dx), var(--dy)); opacity: .9; } }
+@keyframes flare { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: .9; } 100% { opacity: 0; transform: scale(3.4); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes number-in { from { opacity: 0; transform: translateY(14px) scale(.96); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.sphere-rim { animation: rim-breathe 3.6s ease-in-out infinite; }
-.sphere-orbit { transform-origin: 200px 200px; transition: opacity .6s, transform 1.1s cubic-bezier(.6, 0, .2, 1); }
-.sphere-orbit > g { transform-origin: 200px 200px; }
-.sphere-body, .sphere-shell { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1), opacity .7s; }
+.sphere { --lum: .8; }
+.sphere-halo { opacity: var(--lum); transition: opacity .9s ease; }
+.sphere:not([data-stage]) .sphere-halo, .sphere:not([data-stage]) .sphere-rimline { animation: rim-breathe 4.2s ease-in-out infinite; }
+.sphere-rimline { opacity: var(--lum); transition: opacity .9s ease; }
+.sphere-orbit, .sphere-orbit-extra { transform-origin: 200px 200px; transition: opacity .7s ease, transform 1.2s cubic-bezier(.6, 0, .2, 1); }
+.sphere-orbit > g, .sphere-orbit-extra > g { transform-origin: 200px 200px; }
+.sphere-orbit-extra { opacity: 0; }
+.sphere-body, .sphere-shell { transition: transform 1.3s cubic-bezier(.6, 0, .2, 1), opacity .8s ease; }
 .sphere-shell { opacity: 0; }
-.sphere-flare { transform-origin: center; transform-box: fill-box; opacity: 0; }
+.sphere-scan { opacity: 0; transition: opacity .5s ease; }
+.sphere-ring { transform-origin: 200px 200px; opacity: 0; }
+.sphere-flare { transform-origin: 200px 200px; opacity: 0; }
+.sphere-particle { animation: particle-drift 7s ease-in-out infinite; }
+.sphere-particles { opacity: .45; transition: opacity .8s ease; }
+.sphere-all { transform-origin: 200px 200px; transition: transform 1.2s cubic-bezier(.6, 0, .2, 1), opacity 1s ease; }
 
-[data-stage="1"] .sphere-orbit > g, [data-stage="2"] .sphere-orbit > g { animation: orbit-spin 9s linear infinite; }
-[data-stage="2"] .sphere-orbit, [data-stage="3"] .sphere-orbit { transform: scale(.42); opacity: .35; }
-[data-stage="2"] .sphere-body, [data-stage="3"] .sphere-body { transform: translateX(-26px); }
-[data-stage="2"] .sphere-shell, [data-stage="3"] .sphere-shell { opacity: 1; transform: translateX(var(--open)); }
-[data-stage="3"] .sphere-flare { animation: flare .9s ease-out forwards; }
+/* I — LAPLACE: uma faixa de luz percorre a esfera (validação das regras). */
+.sphere[data-stage="1"] { --lum: .55; }
+.sphere[data-stage="1"] .sphere-scan { opacity: 1; }
+.sphere[data-stage="1"] .sphere-scan rect { animation: scan-sweep 1.5s ease-in-out infinite; }
+/* II — CHRONOS: as órbitas se multiplicam (espaço de possibilidades). */
+.sphere[data-stage="2"] { --lum: .7; }
+.sphere[data-stage="2"] .sphere-orbit-extra, .sphere[data-stage="3"] .sphere-orbit-extra { opacity: 1; }
+.sphere[data-stage="2"] .sphere-orbit > g, .sphere[data-stage="3"] .sphere-orbit > g { animation: orbit-spin 8s linear infinite; }
+.sphere[data-stage="2"] .sphere-orbit-extra > g, .sphere[data-stage="3"] .sphere-orbit-extra > g { animation: orbit-spin var(--spin, 11s) linear infinite; }
+.sphere[data-stage="2"] .sphere-particles, .sphere[data-stage="3"] .sphere-particles, .sphere[data-stage="4"] .sphere-particles { opacity: 1; }
+/* III — HORIZON: a esfera começa a se abrir em camadas (geração). */
+.sphere[data-stage="3"] { --lum: .88; }
+.sphere[data-stage="3"] .sphere-body { transform: translateX(-9px); }
+.sphere[data-stage="3"] .sphere-shell { opacity: .8; transform: translateX(calc(var(--open) * .3)); }
+/* IV — VERITAS: as órbitas se recolhem e um anel confere o resultado. */
+.sphere[data-stage="4"] { --lum: 1; }
+.sphere[data-stage="4"] .sphere-body { transform: translateX(-9px); }
+.sphere[data-stage="4"] .sphere-shell { opacity: .8; transform: translateX(calc(var(--open) * .3)); }
+.sphere[data-stage="4"] .sphere-ring { animation: ring-pulse 1.4s ease-out infinite; }
+/* Conclusão: a esfera se abre por inteiro. */
+.sphere[data-stage="5"], .sphere[data-stage="6"] { --lum: 1; }
+.sphere[data-stage="5"] .sphere-orbit, .sphere[data-stage="6"] .sphere-orbit { transform: scale(.5); opacity: .3; }
+.sphere[data-stage="5"] .sphere-body, .sphere[data-stage="6"] .sphere-body { transform: translateX(-30px); }
+.sphere[data-stage="5"] .sphere-shell, .sphere[data-stage="6"] .sphere-shell { opacity: 1; transform: translateX(var(--open)); }
+/* Revelação: clarão e a esfera recua para dar lugar aos números. */
+.sphere[data-stage="6"] .sphere-flare { animation: flare 1.1s ease-out forwards; }
+.sphere[data-stage="6"] .sphere-all { transform: scale(.82); opacity: .55; }
 
-.seq-line { animation: line-in .3s ease-out both; }
-.dezena-in { animation: dezena-in .55s cubic-bezier(.2, .7, .2, 1) both; }
+.rise-in { animation: rise-in .3s ease-out both; }
+.number-in { animation: number-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.page-in { animation: page-in .22s ease-out both; }
+.combination-glow { text-shadow: 0 0 28px rgb(217 188 117 / .45), 0 0 2px rgb(217 188 117 / .3); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sphere-rim, .sphere-orbit > g, .seq-line, .dezena-in, .sphere-flare { animation: none !important; }
-  .sphere-orbit, .sphere-body, .sphere-shell { transition: none; }
+  .sphere *, .rise-in, .number-in, .page-in { animation: none !important; transition: none !important; }
 }
+/* Mesma redução quando o usuário a escolhe na conta. */
+[data-reduce-motion="true"] .sphere *, [data-reduce-motion="true"] .rise-in,
+[data-reduce-motion="true"] .number-in, [data-reduce-motion="true"] .page-in { animation: none !important; transition: none !important; }

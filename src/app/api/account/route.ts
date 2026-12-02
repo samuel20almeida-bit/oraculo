@@ -4,8 +4,10 @@ import { updateAccount } from "@/server/services";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(80).optional(),
-  defaultEnvironment: z.enum(["real", "ficcional"]).optional(),
   playSequence: z.boolean().optional(),
+  reduceMotion: z.boolean().optional(),
+  sound: z.boolean().optional(),
+  haptics: z.boolean().optional(),
 });
 
 export const PUT = handler({ schema }, async ({ db, user, body }) => {

@@ -14,12 +14,15 @@ export interface User {
   access_status: "demonstracao" | "ativo" | "expirado";
   default_environment: "real" | "ficcional";
   play_sequence: boolean;
+  reduce_motion: boolean;
+  sound: boolean;
+  haptics: boolean;
   monthly_budget_cents: number | null;
   budget_block: boolean;
   created_at: Date;
 }
 
-const USER_COLUMNS = `id, email, name, access_status, default_environment, play_sequence, monthly_budget_cents, budget_block, created_at`;
+const USER_COLUMNS = `id, email, name, access_status, default_environment, play_sequence, reduce_motion, sound, haptics, monthly_budget_cents, budget_block, created_at`;
 
 function scrypt(password: string, salt: Buffer): Promise<Buffer> {
   return new Promise((resolve, reject) =>

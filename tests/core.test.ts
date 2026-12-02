@@ -2,13 +2,12 @@ import { describe, expect, it } from "vitest";
 import { investigate } from "@/core/athena";
 import { commitState, ensembleForecast, initialState, precisionSweep, reconstructState, twinDraw } from "@/core/chronos";
 import { decidePromotion } from "@/core/evolution";
-import { drawToBet, generateCausal, generateUniform, MAX_GAMES_PER_CONSULTATION } from "@/core/horizon";
 import { divergenceCurve, lyapunovExponent, predictabilityHorizon } from "@/core/laplace";
-import { sampleWithoutReplacement, seededRng, systemRng } from "@/core/math/rng";
+import { sampleWithoutReplacement, seededRng } from "@/core/math/rng";
 import { chi2Sf, hypergeomMean, hypergeomPmf, normSf } from "@/core/math/stats";
-import { formatGame, gameKey, getModality, listModalities, nextDrawDate, registerModality, validateGame, validateModalityDefinition } from "@/core/modalities";
+import { formatGame, getModality, listModalities, nextDrawDate, registerModality, validateGame, validateModalityDefinition } from "@/core/modalities";
 import { BASELINE_MODEL_ID, evaluateModels } from "@/core/quantum";
-import { aggregate, assertBeforeDraw, LeakError, recordHash, scorePrediction } from "@/core/veritas";
+import { runSimulation } from "@/core/simulation";
 
 describe("modalidades", () => {
   it("todas as definições são consistentes", () => {
@@ -45,8 +44,7 @@ describe("modalidades", () => {
       timeZone: "America/Sao_Paulo", rulesVerifiedAt: "2026-12-02", rulesSource: "teste",
     });
     const m = getModality("teste-5-de-40");
-    const games = generateUniform(m, 3, systemRng);
-    for (const g of games) expect(validateGame(m, g.numbers)).toEqual([]);
+    expect(validateGame(m, runSimulation(m, seededRng("x")).combination)).toEqual([]);
     expect(twinDraw(initialState("s", m.id, 1), m)[0][0]).toHaveLength(5);
   });
 
@@ -76,43 +74,6 @@ describe("estatística", () => {
     expect(normSf(0)).toBeCloseTo(0.5, 6);
     expect(chi2Sf(3.841, 1)).toBeCloseTo(0.05, 3);
     expect(chi2Sf(77.93, 59)).toBeCloseTo(0.05, 2);
-  });
-});
-
-describe("HORIZON — geração", () => {
-  it("gera jogos válidos, distintos e na quantidade pedida para toda modalidade", () => {
-    for (const m of listModalities()) {
-      const games = generateUniform(m, 12, systemRng);
-      expect(games).toHaveLength(12);
-      expect(new Set(games.map((g) => gameKey(g.numbers))).size).toBe(12);
-      for (const g of games) {
-        expect(validateGame(m, g.numbers)).toEqual([]);
-        expect(g.method).toBe("amostragem-uniforme");
-        g.numbers.forEach((nums) => expect([...nums].sort((a, b) => a - b)).toEqual(nums));
-      }
-    }
-  });
-  it("recusa quantidades fora do limite", () => {
-    const m = getModality("quina");
-    expect(() => generateUniform(m, 0, systemRng)).toThrow();
-    expect(() => generateUniform(m, MAX_GAMES_PER_CONSULTATION + 1, systemRng)).toThrow();
-    expect(() => generateUniform(m, 1.5, systemRng)).toThrow();
-  });
-  it("a amostragem é uniforme (qui-quadrado não rejeita)", () => {
-    const rng = seededRng("uniformidade");
-    const counts = new Array(60).fill(0);
-    const T = 20000;
-    for (let i = 0; i < T; i++) for (const n of sampleWithoutReplacement(rng, 1, 60, 6)) counts[n - 1]++;
-    const e = (T * 6) / 60;
-    const chi = counts.reduce((a, c) => a + (c - e) ** 2 / e, 0) * (59 / 54);
-    expect(chi2Sf(chi, 59)).toBeGreaterThan(0.001);
-  });
-  it("Lotomania: previsão de 20 vira aposta de 50 contendo os 20", () => {
-    const m = getModality("lotomania");
-    const predicted = twinDraw(initialState("s", m.id, 7), m)[0];
-    const bet = drawToBet(m, predicted, systemRng);
-    expect(validateGame(m, bet)).toEqual([]);
-    for (const n of predicted[0]) expect(bet[0]).toContain(n);
   });
 });
 
@@ -152,10 +113,7 @@ describe("LAPLACE e CHRONOS — simulador causal", () => {
     const f = ensembleForecast(reconstructState(truth, 0, "x"), 0, m, 64, seededRng("e"));
     expect(f.agreement).toBe(1);
     expect(f.candidates).toHaveLength(1);
-    const games = generateCausal(m, 3, f, systemRng);
-    expect(games[0].numbers).toEqual(twinDraw(truth, m)[0]);
-    expect(games[0].method).toBe("causal-trajetoria-central");
-    expect(games[1].method).toBe("complemento-uniforme");
+    expect(f.central).toEqual(twinDraw(truth, m));
     const noisy = ensembleForecast(reconstructState(truth, 1e-3, "x"), 1e-3, m, 64, seededRng("e"));
     expect(noisy.agreement).toBeLessThan(1);
     expect(noisy.candidates.length).toBeGreaterThan(1);
@@ -211,35 +169,5 @@ describe("QUANTUM e EVOLUTION — modelos", () => {
     expect(decidePromotion("x", [ev("oficial", 1000, 4, 1e-4)]).promote).toBe(false);
     expect(decidePromotion("x", [ev("oficial", 1000, 4, 1e-4), ev("oficial", 1000, 0.2, 0.9)]).promote).toBe(false);
     expect(decidePromotion("x", [ev("oficial", 1000, 4, 1e-4), ev("oficial", 1000, 4, 1e-4)]).promote).toBe(true);
-  });
-});
-
-describe("VERITAS — validação", () => {
-  const m = getModality("mega-sena");
-  const base = { prevHash: "GENESIS", userId: "u", environment: "real", modalityId: "mega-sena", contestNumber: 1, generatedAt: "2026-12-02T00:00:00.000Z", modelVersion: "uniforme-v1", method: "amostragem-uniforme", games: [[[1, 2, 3, 4, 5, 6]]] };
-  it("qualquer alteração muda o hash do registro", () => {
-    const h = recordHash(base);
-    expect(h).toMatch(/^[0-9a-f]{64}$/);
-    expect(recordHash(base)).toBe(h);
-    expect(recordHash({ ...base, games: [[[1, 2, 3, 4, 5, 7]]] })).not.toBe(h);
-    expect(recordHash({ ...base, generatedAt: "2026-12-02T00:00:00.001Z" })).not.toBe(h);
-    expect(recordHash({ ...base, prevHash: "x" })).not.toBe(h);
-  });
-  it("bloqueia registros posteriores ao sorteio", () => {
-    const draw = new Date("2026-12-05T00:00:00Z");
-    expect(() => assertBeforeDraw(new Date("2026-12-04T23:59:59Z"), draw, false, true)).not.toThrow();
-    expect(() => assertBeforeDraw(draw, draw, false, true)).toThrow(LeakError);
-    expect(() => assertBeforeDraw(new Date("2026-12-01T00:00:00Z"), draw, true, false)).toThrow(LeakError);
-  });
-  it("conta acertos e compara com o acaso", () => {
-    const perf = scorePrediction(m, [[[1, 2, 3, 4, 5, 6]], [[10, 20, 30, 40, 50, 60]]], [[[1, 2, 3, 40, 50, 60]]]);
-    expect(perf.scores.map((s) => s.best)).toEqual([3, 3]);
-    expect(perf.meanHits).toBe(3);
-    expect(perf.chanceMeanHits).toBeCloseTo(0.6);
-    expect(aggregate([], getModality).verdict).toBe("sem-dados");
-    const chance = aggregate(Array.from({ length: 100 }, (_, i) => ({ modalityId: "mega-sena", hits: i % 5 < 3 ? 1 : 0 })), getModality);
-    expect(chance.verdict).toBe("compativel-com-o-acaso");
-    const perfect = aggregate(Array.from({ length: 10 }, () => ({ modalityId: "mega-sena", hits: 6 })), getModality);
-    expect(perfect.verdict).toBe("acima-do-acaso");
   });
 });

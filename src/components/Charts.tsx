@@ -65,11 +65,12 @@ export function LineChart({ points, xLabel, yLabel, formatX, formatY, title }: {
   );
 }
 
-export interface Bar { label: string; value: number }
+export interface Bar { label: string; value: number; /** Valor de comparação, desenhado como um traço sobre a barra. */ mark?: number }
 
 /** Barras finas com linha de referência (acaso) rotulada diretamente. */
-export function BarChart({ bars, reference, referenceLabel, max, yLabel, format, title }: {
-  bars: Bar[]; reference: number; referenceLabel: string; max: number; yLabel: string; title: string; format: (v: number) => string;
+export function BarChart({ bars, reference, referenceLabel, max, yLabel, format, title, valueName = "valor", markName }: {
+  bars: Bar[]; reference?: number; referenceLabel?: string; max: number; yLabel: string; title: string; format: (v: number) => string;
+  valueName?: string; markName?: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const sy = (v: number) => H - M.b - (v / max) * (H - M.t - M.b);
@@ -95,14 +96,30 @@ export function BarChart({ bars, reference, referenceLabel, max, yLabel, format,
               <rect x={M.l + band * i} y={M.t} width={band} height={H - M.t - M.b} fill="transparent" />
               <path d={`M${cx - bw / 2},${H - M.b} V${top + r} Q${cx - bw / 2},${top} ${cx - bw / 2 + r},${top} H${cx + bw / 2 - r} Q${cx + bw / 2},${top} ${cx + bw / 2},${top + r} V${H - M.b} Z`}
                 fill={GOLD} fillOpacity={hover === null || hover === i ? 1 : 0.55} />
+              {b.mark !== undefined && <line x1={cx - bw / 2 - 5} x2={cx + bw / 2 + 5} y1={sy(b.mark)} y2={sy(b.mark)} stroke={INK} strokeWidth="2" />}
               <text x={cx} y={H - M.b + 22} textAnchor="middle" fontSize="15" fill={MUTE}>{b.label}</text>
             </g>
           );
         })}
-        <line x1={M.l} x2={W - M.r} y1={sy(reference)} y2={sy(reference)} stroke={INK} strokeDasharray="4 4" strokeOpacity=".8" />
-        <text x={W - M.r} y={sy(reference) - 6} textAnchor="end" fontSize="15" fill={INK}>{referenceLabel}</text>
+        {reference !== undefined && (
+          <>
+            <line x1={M.l} x2={W - M.r} y1={sy(reference)} y2={sy(reference)} stroke={INK} strokeDasharray="4 4" strokeOpacity=".8" />
+            <text x={W - M.r} y={sy(reference) - 6} textAnchor="end" fontSize="15" fill={INK}>{referenceLabel}</text>
+          </>
+        )}
       </svg>
-      {hover !== null && <Tooltip x={M.l + band * (hover + 0.5)} y={sy(bars[hover].value)}>{bars[hover].label}: {format(bars[hover].value)}</Tooltip>}
+      {markName && (
+        <figcaption className="mt-1 flex gap-5 text-sm text-mute">
+          <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-gold" aria-hidden="true" />{valueName}</span>
+          <span className="flex items-center gap-2"><span className="h-0.5 w-4 bg-ivory" aria-hidden="true" />{markName}</span>
+        </figcaption>
+      )}
+      {hover !== null && (
+        <Tooltip x={M.l + band * (hover + 0.5)} y={sy(Math.max(bars[hover].value, bars[hover].mark ?? 0))}>
+          {bars[hover].label}: {markName ? `${valueName} ` : ""}{format(bars[hover].value)}
+          {bars[hover].mark !== undefined && markName ? `, ${markName} ${format(bars[hover].mark!)}` : ""}
+        </Tooltip>
+      )}
     </figure>
   );
 }

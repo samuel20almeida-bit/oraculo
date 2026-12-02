@@ -2,7 +2,7 @@
 
 ## O que o ORÁCULO não faz
 
-**Não prevê sorteios reais.** No ambiente real, cada combinação tem exatamente a probabilidade de
+**Não prevê sorteios reais.** Cada combinação tem exatamente a probabilidade de
 qualquer outra: 1 em 50.063.860 para a sena da Mega-Sena. Nenhum modelo, histórico ou "padrão" muda isso.
 
 ## Por que a teoria não autoriza previsão
@@ -19,20 +19,19 @@ qualquer outra: 1 em 50.063.860 para a sena da Mega-Sena. Nenhum modelo, histór
 - **Monte Carlo, ensembles, gêmeos digitais.** Quantificam incerteza de um modelo; não criam informação
   que o modelo não tem.
 
-## O que a "Reconstrução Causal" é
+## O que os nomes dos estágios significam
 
-Um dispositivo **de ficção**. No simulador, o estado inicial é conhecido porque nós o criamos (ele sai
-de uma semente). A previsão "perfeita" do universo Laplace é a constatação trivial de que um programa
-determinístico, rodado duas vezes com a mesma entrada, dá a mesma saída. Não há análogo no mundo real.
+LAPLACE, CHRONOS, HORIZON e VERITAS são a identidade narrativa do universo ficcional. Por trás deles há
+quatro operações simples e verificáveis: conferir regras, calcular C(n, k), sortear de modo uniforme e
+conferir o resultado. A "posição" exibida no estágio IV é apenas o número de ordem da combinação entre
+todas as possíveis; não mede qualidade nem chance.
 
-## Limitações do simulador
+## O laboratório
 
-- O gêmeo digital é um atrator de Lorenz de três variáveis, não a mecânica de um globo. Serve para
-  demonstrar sensibilidade às condições iniciais, não para modelar um sorteio físico.
-- A extração (`parte fracionária de 32·x`) é aproximadamente uniforme; os testes não rejeitam a
-  uniformidade em 1.000–3.000 sorteios, mas não há garantia matemática de uniformidade exata.
-- O compromisso do estado (commit–reveal) protege contra troca posterior do resultado, mas quem conhece
-  `ORACULO_UNIVERSE_SEED` conhece todos os sorteios simulados — por construção.
+Os experimentos "Caos" e "Medição" usam um sistema caótico de brinquedo (atrator de Lorenz) cujo estado
+inicial nós mesmos criamos. Mostram que, mesmo num mundo determinístico, um erro mínimo de medição
+destrói a previsão. Não modelam um globo de sorteio. Os históricos de "Crenças" e "Estratégias" são
+sintéticos; nenhum resultado real é usado.
 
 ## Limitações estatísticas
 
@@ -40,13 +39,11 @@ determinístico, rodado duas vezes com a mesma entrada, dá a mesma saída. Não
   punhado de jogos reais **não** é evidência; por isso a promoção de modelos exige n ≥ 300, correção
   para múltiplas comparações e replicação.
 - Os testes do ATHENA detectam apenas os quatro desvios que procuram.
-- O resultado oficial pode ser digitado pelo usuário (marcado como "oficial (digitado)"); um resultado
-  digitado errado contamina a apuração daquele concurso.
 - A cadeia de hashes detecta adulteração de registros, mas não prova a data perante terceiros: para
   isso seria preciso ancorar os hashes em um serviço externo de carimbo de tempo.
 
 ## Uso responsável
 
-Loteria tem retorno esperado negativo. O ORÁCULO não faz apostas, não processa pagamentos e inclui um
-limite mensal de orçamento. Dentro do filme, as previsões pertencem ao universo ficcional; fora dele,
-são números aleatórios.
+Loteria tem retorno esperado negativo. O ORÁCULO não faz apostas, não processa pagamentos e não usa
+recompensas, contagens ou qualquer estímulo a repetir simulações. Dentro do filme, ele pertence ao
+universo ficcional; fora dele, entrega números aleatórios e a matemática que os descreve.

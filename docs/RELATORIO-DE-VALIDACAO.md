@@ -1,83 +1,62 @@
-# Relatório de validação
+# Relatório de validação — ORÁCULO 2.0
 
 Executado em 02/12/2026, Node 22, Next.js 16.4.
 
-## 1. Critérios de aceitação
+## 1. Requisitos
 
-| Critério | Situação | Evidência |
+| Requisito | Situação | Evidência |
 |---|---|---|
-| Gera combinações numéricas válidas | Atendido | `tests/core.test.ts` (todas as modalidades, 12 jogos cada) e e2e |
-| Respeita as regras de cada modalidade | Atendido | Teste das regras 6/60, 15/25, 5/80, 6/50×2, 50/100; validação dupla (HORIZON + serviço) |
-| Identifica o concurso selecionado | Atendido com ressalva | Ver §4: a API do operador não pôde ser alcançada deste ambiente |
-| Registra e preserva as combinações | Atendido | Gatilhos de imutabilidade testados; cadeia de hashes verificada |
-| Diferencia ficção de simulação real | Atendido | `CHECK` no banco, rótulo em toda tela, teste "os dois ambientes nunca se misturam" |
-| Apresenta o histórico de desempenho | Atendido | Tela Histórico: acertos × acaso, z, veredito |
-| Executa a Sequência Laplace | Atendido | e2e captura as etapas Processamento e Convergência e o botão de pular |
-| Funciona em desktop e celular | Atendido | e2e em iPhone 13 e 1280×860 |
-| Testes automatizados | Atendido | 38 testes vitest + roteiro e2e |
-| Documentação técnica | Atendido | README e `docs/` |
+| Três áreas de navegação | Atendido | e2e confere 3 itens; laboratório dentro de Minha conta |
+| Início com modalidades e ação principal | Atendido | e2e: 9 modalidades, "Iniciar simulação" |
+| Validação dos limites numéricos | Atendido | `validateModalityDefinition`, `validateGame` + testes |
+| Espaço combinatório com C(n, k) | Atendido | `choose` em BigInt; regra de Pascal e valores conhecidos testados |
+| Probabilidade teórica | Atendido | 9 modalidades conferidas (tabela abaixo) |
+| Amostragem aleatória uniforme | Atendido | CSPRNG; teste de uniformidade sobre o espaço inteiro |
+| Quantidade, intervalo e unicidade | Atendido | testado em todas as modalidades |
+| Registro dos resultados | Atendido | integração: campos, imutabilidade, cadeia de hashes |
+| Sequência Laplace em 4 estágios reais | Atendido | e2e lê na tela `C(60, 6) = 50.063.860` e a posição calculada |
+| "Simulação concluída." e revelar agora | Atendido | e2e cobre a sequência completa e o atalho |
+| Combinação identificada como simulada | Atendido | sequência, resultado, histórico e texto copiado |
+| Redução de movimento e som desligável | Atendido | e2e: com movimento reduzido o resultado aparece direto |
+| Histórico com os 5 campos | Atendido | e2e e integração |
+| Mobile-first, responsivo | Atendido | e2e em iPhone 13 e 1280×860 |
+| Sem apostas, pagamentos ou promessas | Atendido | não há código de pagamento nem de aposta |
 
-## 2. Testes automatizados
+## 2. Testes
 
-`npm test` → **38 de 38 aprovados**. A integração usa PostgreSQL real em memória (PGlite) com as
-migrações de produção. Cobrem, entre outros: recusa de registro após a data do sorteio; recusa de
-apuração antes dela; resultado definitivo; bloqueio por orçamento; previsão exata no simulador para
-seis modalidades; degradação com medição imprecisa.
+- `npm test` → **36 de 36**.
+- `npm run e2e` → **9 de 9 fluxos**, três execuções seguidas, sem erros no console.
+- `npm run typecheck`, `npm run lint`, `npm run build` → sem erros.
 
-`npm run e2e` → **9 de 9 fluxos aprovados**, sem erros no console do navegador.
+## 3. Valores conferidos
 
-`npm run typecheck`, `npm run lint`, `npm run build` → sem erros.
-
-## 3. Resultados experimentais (`npm run experiment -- laplace`)
-
-**Sensibilidade (LAPLACE).** λ = 0,920. Um erro inicial ε atinge a ordem de 1 em
-t* = 30,0 (ε = 10⁻¹²), 22,5 (10⁻⁹), 15,0 (10⁻⁶), 7,5 (10⁻³).
-
-**Precisão × acertos (CHRONOS)**, 200 concursos simulados por célula, média de acertos:
-
-| ε | Mega-Sena (acaso 0,60) | Lotofácil (9,00) | Quina (0,31) | Dupla Sena (0,72) | Lotomania (4,00) |
-|---|---|---|---|---|---|
-| 0 (exata) | 6,00 | 15,00 | 5,00 | 6,00 | 20,00 |
-| 10⁻¹² | 6,00 | 14,72 | 5,00 | 6,00 | 14,82 |
-| 10⁻⁹ | 5,99 | 11,93 | 5,00 | 6,00 | 10,48 |
-| 10⁻⁶ | 4,33 | 10,16 | 3,96 | 4,62 | 6,68 |
-| 10⁻³ | 0,82 | 9,11 | 0,55 | 0,93 | 3,90 |
-| 1 | 0,60 | 9,05 | 0,28 | 0,74 | 3,90 |
-
-Leitura: a previsão só é garantida com estado exato; quanto mais bolas (mais tempo de simulação),
-mais cedo o caos a destrói. Na Lotomania, um erro de 10⁻¹² já impede a previsão completa.
-
-**Hipóteses (ATHENA)**, Mega-Sena, 1.000 sorteios — todas eliminadas nos dois históricos:
-
-| Hipótese | Gêmeo digital (p) | Controle uniforme (p) |
+| Modalidade | Espaço das combinações | Probabilidade teórica |
 |---|---|---|
-| Frequência desigual | 0,526 | 0,239 |
-| Dependência serial | 0,434 | 0,871 |
-| Viés na soma | 0,881 | 0,885 |
-| Sequências no tempo | 0,410 | 0,412 |
+| Mega-Sena | C(60, 6) = 50.063.860 | 1 em 50.063.860 |
+| Lotofácil | C(25, 15) = 3.268.760 | 1 em 3.268.760 |
+| Quina | C(80, 5) = 24.040.016 | 1 em 24.040.016 |
+| Dupla Sena | C(50, 6) = 15.890.700 | 1 em 15.890.700 (por sorteio) |
+| Lotomania | C(100, 50) ≈ 1,0 × 10²⁹ | 1 em 11.372.636 (20 sorteados entre os 50 escolhidos) |
+| +Milionária | C(50, 6) × C(6, 2) = 238.360.500 | 1 em 238.360.500 |
+| Dia de Sorte | C(31, 7) × 12 = 31.554.900 | 1 em 31.554.900 |
+| Powerball | C(69, 5) × 26 = 292.201.338 | 1 em 292.201.338 |
+| EuroMillions | C(50, 5) × C(12, 2) = 139.838.160 | 1 em 139.838.160 |
 
-**Modelos (QUANTUM)**, 950 sorteios fora da amostra, acaso = 0,600:
+Lotomania: o valor exato é 11.372.635,9; o app arredonda ao inteiro mais próximo (materiais do
+operador costumam truncar para 11.372.635).
 
-| Modelo | Gêmeo digital | Controle uniforme |
-|---|---|---|
-| Uniforme (referência) | 0,625 (z = 1,11) | 0,598 (z = −0,09) |
-| Frequência | 0,566 (z = −1,48) | 0,601 (z = 0,05) |
-| Atraso | 0,560 (z = −1,75) | 0,601 (z = 0,05) |
-| Bayes | 0,627 (z = 1,20) | 0,585 (z = −0,65) |
+**Uniformidade.** 5.000 simulações de Mega-Sena, posições distribuídas em 10 faixas do espaço:
+qui-quadrado abaixo do limite de p = 0,001.
 
-Nenhum modelo superou o acaso. O ambiente real permanece em amostragem uniforme.
+**Monte Carlo.** 50.000 simulações: média de acertos a menos de 0,02 da teórica (0,600); cada
+parcela observada a menos de 1 ponto percentual da teórica; reproduzível pela semente.
 
 ## 4. O que não foi validado
 
-- **API de resultados da Caixa.** `servicebus2.caixa.gov.br` respondeu **403** tanto do ambiente de
-  construção (EUA) quanto da Vercel em São Paulo (`gru1`, 02/12/2026): o operador recusa chamadas de
-  servidores em nuvem. O cliente (`src/server/official.ts`) segue no código e **nunca recebeu uma
-  resposta válida**; por decisão do projeto, o caminho em uso é a entrada manual do número do concurso
-  e do resultado (marcado como "oficial (digitado)"), que está testado. `/api/health` mostra o estado atual.
-- **Supabase/PostgreSQL remoto.** Testado apenas em PGlite (mesmo dialeto). O driver `pg` e
-  `npm run db:migrate` não foram exercitados contra um servidor.
-- **Preços das apostas.** Conferidos em notícias de 2026, não em tabela oficial da Caixa.
-- **Desempenho prospectivo no mundo real.** Não existe: nenhum concurso real foi apurado. A tela de
-  histórico mostrará esses números à medida que surgirem — e a expectativa é que coincidam com o acaso.
-- Carga, concorrência entre vários servidores (o limite de tentativas é por processo) e auditoria de
-  segurança independente.
+- **Som e vibração** foram implementados, mas não verificados em aparelho real: o navegador de teste
+  não reproduz áudio nem vibra. Em iPhone, o Safari não oferece vibração para sites.
+- **Leitores de tela**: a estrutura usa rótulos e regiões `aria-live`, mas não houve teste com
+  VoiceOver ou TalkBack.
+- **Produção**: verificada por `/api/health` (região e banco). Criar conta e simular em produção
+  dependem de teste manual no navegador.
+- Carga, concorrência entre vários servidores e auditoria de segurança independente.

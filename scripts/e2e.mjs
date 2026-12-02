@@ -1,5 +1,5 @@
 /**
- * Teste de ponta a ponta no navegador (Playwright + Chromium).
+ * Teste de ponta a ponta do ORÁCULO 2.0 no navegador (Playwright + Chromium).
  * Uso: suba a aplicação (npm run build && npm start) e rode `npm run e2e`.
  *   BASE_URL  endereço da aplicação (padrão http://localhost:3000)
  *   SHOTS_DIR pasta para capturas de tela (opcional)
@@ -13,8 +13,10 @@ const { chromium, devices } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const SHOTS = process.env.SHOTS_DIR;
 const email = `e2e-${Date.now()}@oraculo.test`;
-const shot = async (page, name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+const shot = async (page, name, fullPage = true) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage });
 const step = (msg) => console.log(`✓ ${msg}`);
+const combination = async (page) =>
+  (await page.getAttribute("section[aria-label='Combinação simulada'] p[aria-label]", "aria-label")).split(": ")[1].split(", ").map(Number);
 
 const browser = await chromium.launch();
 const errors = [];
@@ -33,120 +35,108 @@ try {
   await page.fill("#password", "senha-de-teste-123");
   await page.click("text=Criar conta");
   await page.waitForURL(BASE + "/");
-  await page.waitForSelector("text=Além dos limites do acaso.");
-  await shot(page, "02-central-vazia");
-  step("conta criada e central de comando carregada");
+  await page.waitForSelector("text=Iniciar simulação");
+  // Três áreas de navegação visíveis (aguarda a página estabilizar após o cadastro).
+  await page.waitForFunction(() => [...document.querySelectorAll("nav[aria-label='Principal'] a")].filter((a) => a.getBoundingClientRect().width > 0).length === 3);
+  assert.equal(await page.locator("[role=radio]").count(), 9);
+  await shot(page, "02-inicio");
+  step("conta criada; início com modalidades e ação principal");
 
-  // Consulta no mundo real: modalidade → concurso → consulta.
-  await page.click("main >> text=Nova simulação");
-  await page.waitForURL("**/consulta");
-  await shot(page, "03-modalidade");
-  await page.click("button:has-text('Mega-Sena')");
-  await page.waitForSelector("#numero");
-  await page.fill("#numero", "2950");
-  await shot(page, "04-concurso");
-  await page.click("text=Continuar");
-  await page.click("[aria-label='Um jogo a menos']");
-  await shot(page, "05-consulta");
-  await page.click("text=Gerar combinações");
-  await page.waitForURL("**/revelacao/**");
-  await page.waitForSelector("text=Processamento");
-  await page.waitForTimeout(1500);
-  await shot(page, "06-sequencia-processamento");
-  await page.waitForSelector("text=Convergência");
+  // Sequência Laplace completa: quatro estágios com valores reais.
+  await page.click("text=Iniciar simulação");
+  await page.waitForURL("**/simulacao/**");
+  await page.waitForSelector("[role=dialog] >> text=ESTÁGIO I · LAPLACE");
+  await page.waitForSelector("[role=dialog] >> text=6 números distintos de 01 a 60");
+  await page.waitForTimeout(700);
+  await shot(page, "03-estagio-1-laplace", false);
+  await page.waitForSelector("[role=dialog] >> text=ESTÁGIO II · CHRONOS");
+  await page.waitForSelector("[role=dialog] >> text=C(60, 6) = 50.063.860");
   await page.waitForTimeout(900);
-  await shot(page, "07-sequencia-convergencia");
-  await page.waitForSelector("text=Jogo 01", { timeout: 8000 });
-  await page.waitForTimeout(1500);
-  await shot(page, "08-revelacao-real");
-  const realGames = await page.$$eval("ol > li.panel ul[aria-label='Dezenas']", (uls) => uls.map((ul) => [...ul.querySelectorAll("li")].map((li) => Number(li.textContent))));
-  assert.equal(realGames.length, 2, "2 jogos pedidos");
-  for (const g of realGames) {
-    assert.equal(g.length, 6);
-    assert.equal(new Set(g).size, 6);
-    assert.ok(g.every((n) => n >= 1 && n <= 60));
-  }
-  assert.ok(await page.isVisible("text=Combinação simulada"));
-  assert.ok(await page.isVisible("text=Registro salvo"));
-  assert.ok(await page.isVisible("text=Não há vantagem preditiva comprovada"));
-  step(`mundo real: ${realGames.map((g) => g.join("-")).join(" | ")} (simulação, Mega-Sena nº 2950)`);
+  await shot(page, "04-estagio-2-chronos", false);
+  await page.waitForSelector("[role=dialog] >> text=ESTÁGIO III · HORIZON");
+  await page.waitForTimeout(1100);
+  await shot(page, "05-estagio-3-horizon", false);
+  await page.waitForSelector("[role=dialog] >> text=ESTÁGIO IV · VERITAS");
+  await page.waitForSelector("[role=dialog] >> text=/Posição [\\d.]+ de 50\\.063\\.860/");
+  await page.waitForTimeout(800);
+  await shot(page, "06-estagio-4-veritas", false);
+  await page.waitForSelector("h2:has-text('Simulação concluída.')");
+  await page.waitForTimeout(1300);
+  await shot(page, "07-concluida", false);
+  await page.waitForSelector("text=Ver registro");
+  await page.waitForTimeout(1600);
+  await shot(page, "08-revelacao", false);
+  await page.click("text=Ver registro");
+  await page.waitForSelector("text=Salvar combinação");
+  const mega = await combination(page);
+  assert.equal(mega.length, 6);
+  assert.equal(new Set(mega).size, 6);
+  assert.ok(mega.every((n) => Number.isInteger(n) && n >= 1 && n <= 60));
+  assert.deepEqual([...mega].sort((a, b) => a - b), mega);
+  assert.ok(await page.isVisible("text=Sem vantagem preditiva comprovada"));
+  assert.ok(await page.isVisible("text=/Experimento/"));
+  step(`Sequência Laplace completa; combinação simulada ${mega.map((n) => String(n).padStart(2, "0")).join(" · ")}`);
 
-  // Consulta no universo Laplace, pulando a animação.
-  await page.goto(BASE + "/consulta");
-  await page.click("label:has-text('Universo Laplace')");
-  await page.click("button:has-text('Lotofácil')");
-  await page.waitForSelector("text=Sorteio simulado previsto");
-  await page.click("text=Continuar");
-  // Um único jogo (a trajetória central): assim o veredito não depende dos jogos complementares aleatórios.
-  await page.click("[aria-label='Um jogo a menos']");
-  await page.click("[aria-label='Um jogo a menos']");
-  await shot(page, "09-consulta-ficcional");
-  await page.click("text=Gerar combinações");
-  await page.waitForURL("**/revelacao/**");
-  await page.click("text=Mostrar agora");
-  await page.waitForSelector("text=Jogo 01");
-  assert.ok(await page.isVisible("text=Previsão ficcional"));
-  step("universo Laplace: Sequência Laplace interrompida com 'Mostrar agora'");
-  await page.click("text=Executar o sorteio simulado");
-  await page.waitForSelector("text=15 de 15 acertos");
-  await page.waitForTimeout(400);
-  await shot(page, "10-revelacao-ficcional-apurada");
-  step("universo Laplace: sorteio simulado executado, previsão com 15 de 15");
+  await page.click("text=Salvar combinação");
+  await page.waitForSelector("text=Combinação salva");
+  await page.click("text=Ver probabilidades");
+  await page.waitForSelector("text=C(60, 6) = 50.063.860");
+  await shot(page, "09-resultado");
+  step("combinação salva; probabilidades exibidas");
 
-  // Histórico e desempenho.
+  // Segunda simulação, revelada imediatamente.
+  await page.goto(BASE + "/");
+  await page.click("[role=radio]:has-text('Lotofácil')");
+  await page.click("text=Iniciar simulação");
+  await page.waitForSelector("text=Revelar agora");
+  await page.click("text=Revelar agora");
+  await page.waitForSelector("text=Ver registro");
+  await page.click("text=Ver registro");
+  await page.waitForSelector("text=Salvar combinação");
+  assert.equal(await page.locator("section[aria-label='Combinação simulada'] ul[aria-label='Dezenas'] li").count(), 15);
+  step("Lotofácil: resultado revelado imediatamente, 15 números");
+
+  // Histórico: dois registros; um salvo.
   await page.goto(BASE + "/historico");
-  await page.waitForSelector("text=cadeia de hashes íntegra");
-  assert.ok(await page.isVisible("text=Acima do acaso."));
-  await shot(page, "11-historico");
-  step("histórico: 2 registros, cadeia íntegra, desempenho exibido");
+  await page.waitForSelector("text=Experimento");
+  assert.equal(await page.locator("main ul > li").count(), 2);
+  assert.ok(await page.isVisible("text=1 em 50.063.860"));
+  assert.ok(await page.isVisible("text=1 em 3.268.760"));
+  await shot(page, "10-historico");
+  await page.click("text=Salvas");
+  await page.waitForURL("**/historico?salvos=1");
+  assert.equal(await page.locator("main ul > li").count(), 1);
+  step("histórico: 2 registros com identificador, data e probabilidade; 1 salvo");
 
-  // Laboratório.
-  await page.goto(BASE + "/laboratorio");
-  await page.click("text=Executar experimento");
-  await page.waitForSelector("text=expoente de Lyapunov");
-  await shot(page, "12-lab-laplace");
-  await page.click("role=tab[name='Chronos']");
-  await page.click("text=Executar experimento");
-  await page.waitForSelector("text=Previsão exata");
-  await shot(page, "13-lab-chronos");
-  await page.click("role=tab[name='Athena']");
-  await page.click("text=Executar experimento");
-  await page.waitForSelector("text=sorteios analisados");
-  await shot(page, "14-lab-athena");
-  await page.click("role=tab[name='Quantum e Evolution']");
-  await page.click("text=Executar experimento");
-  await page.waitForSelector("text=Avaliação gravada no histórico");
-  await shot(page, "15-lab-quantum");
-  step("laboratório: quatro experimentos executados");
-
-  // Orçamento: limite de R$ 10 bloqueia uma consulta de 2 jogos (já há R$ 12 no mês).
-  await page.goto(BASE + "/orcamento");
-  await page.fill("#limite", "10");
-  await page.click("text=Salvar orçamento");
-  await page.waitForSelector("text=Orçamento salvo");
-  await shot(page, "16-orcamento");
-  await page.goto(BASE + "/consulta");
-  await page.click("label:has-text('Mundo real')");
-  await page.click("button:has-text('Quina')");
-  await page.waitForSelector("#numero");
-  await page.fill("#numero", "7000");
-  await page.click("text=Continuar");
-  await page.waitForSelector("text=Ultrapassa o que resta");
-  assert.ok(await page.isDisabled("text=Gerar combinações"));
-  step("orçamento: consulta acima do limite bloqueada");
-
-  // Conta: desligar a animação e sair.
+  // Minha conta: reduzir movimento → o resultado aparece direto, sem sequência.
   await page.goto(BASE + "/conta");
-  assert.ok(await page.isVisible("text=Nenhuma cobrança é feita"));
-  await page.uncheck("input[type=checkbox]");
+  await page.check("label:has-text('Reduzir movimento') input");
   await page.click("text=Salvar alterações");
   await page.waitForSelector("text=Alterações salvas");
-  await shot(page, "17-conta");
+  await shot(page, "11-conta");
+  await page.goto(BASE + "/");
+  await page.click("[role=radio]:has-text('Lotomania')");
+  await page.click("text=Iniciar simulação");
+  await page.waitForSelector("text=Salvar combinação");
+  assert.equal(await page.locator("text=Revelar agora").count(), 0);
+  assert.equal(await page.locator("section[aria-label='Combinação simulada'] ul[aria-label='Dezenas'] li").count(), 50);
+  step("movimento reduzido: Lotomania direto no resultado, 50 números");
+
+  // Laboratório (área secundária, dentro de Minha conta).
+  await page.goto(BASE + "/conta");
+  await page.click("text=Laboratório de probabilidades");
+  await page.waitForURL("**/laboratorio");
+  await page.click("text=Executar experimento");
+  await page.waitForSelector("text=compatível com a teórica");
+  await shot(page, "12-laboratorio");
+  step("laboratório Monte Carlo: distribuição compatível com a teórica");
+
+  await page.goto(BASE + "/conta");
   await page.click("text=Sair da conta");
   await page.waitForURL("**/entrar");
   await page.goto(BASE + "/historico");
   await page.waitForURL("**/entrar");
-  step("conta: preferências salvas, sessão encerrada, rotas protegidas");
+  step("sessão encerrada; rotas protegidas");
 
   // ── Desktop ────────────────────────────────────────────────────────────
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "pt-BR" });
@@ -161,25 +151,14 @@ try {
   await d.fill("#password", "senha-de-teste-123");
   await d.click("button:has-text('Entrar')");
   await d.waitForURL(BASE + "/");
-  await d.waitForSelector("text=Últimas simulações");
-  await shot(d, "18-desktop-central");
-  await d.click("nav >> text=Laboratório");
-  await d.waitForSelector("text=Versões de modelos");
-  await d.click("role=tab[name='Chronos']");
-  await d.click("text=Executar experimento");
-  await d.waitForSelector("text=Previsão exata");
-  await shot(d, "19-desktop-laboratorio");
-  // Animação desligada na conta: as dezenas aparecem imediatamente.
-  await d.goto(BASE + "/consulta");
-  await d.click("label:has-text('Universo Laplace')");
-  await d.click("button:has-text('Lotomania')");
-  await d.waitForSelector("text=Sorteio simulado previsto");
-  await d.click("text=Continuar");
-  await d.click("text=Gerar combinações");
-  await d.waitForSelector("text=Jogo 01");
-  assert.equal(await d.locator("ol > li.panel").first().locator("ul[aria-label='Dezenas'] li").count(), 50);
-  await shot(d, "20-desktop-lotomania");
-  step("desktop: login, laboratório e Lotomania com 50 dezenas");
+  await d.waitForSelector("text=Iniciar simulação");
+  await shot(d, "13-desktop-inicio");
+  await d.click("nav >> text=Histórico");
+  await d.waitForURL("**/historico");
+  await d.waitForSelector("main ul > li");
+  assert.equal(await d.locator("main ul > li").count(), 3);
+  await shot(d, "14-desktop-historico");
+  step("desktop: login, início e histórico com 3 registros");
 
   assert.deepEqual(errors, [], "sem erros no console do navegador");
   console.log("\nTodos os fluxos passaram.");
