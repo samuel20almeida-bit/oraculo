@@ -58,7 +58,7 @@ put(whoosh(1.2), at("a2", "p13") - 0.8, 0.7)
 put(impact(), at("a2", "p13") - 0.2, 0.6)
 put(impact(), at("a4", "n6") - 0.1, 1.0)
 put(impact(), at("a6", "q3") - 0.05, 0.6)
-put(impact(), at("a7", "m5") - 0.05, 0.6)
+put(impact(), at("a7", "m9") - 0.05, 0.6)
 put(impact(2.6), at("a8", "c6") - 0.25, 1.0)
 t0 = at("a5", "e4", "e") + 0.55
 for n in range(3):

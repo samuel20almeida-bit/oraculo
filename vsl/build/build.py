@@ -382,10 +382,17 @@ def a7():
     s = Scene("a7"); S, E = s.S, s.E
     s.text_clip("m1", ["m1", "m2"], ["Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.", "*Mas a inteligência artificial começou a mudar isso.*"], ["t-md", "t-md"], end=S("m3") - 0.15)
     s.text_clip("m3", ["m3"], ["O ORÁCULO nasceu dessa mesma visão: tornar uma experiência tecnológica complexa *acessível a pessoas comuns.*"], end=S("m4") - 0.15)
-    t0 = S("m4") - 0.12; pr = s.uid("pr")
-    s.fx(f"#{pr}", S("m5") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
-    s.clip("price", t0, s.D, f'<div class="glow"></div><div class="ctr">{s.line("m4", "O acesso à plataforma foi estabelecido em um único valor.", "t-md")}'
-           f'<div id="{pr}" class="o0" style="font-size:240px;line-height:1;letter-spacing:-0.03em">R$ 97</div>{s.show("Acesso à experiência ORÁCULO", S("m5") + 0.6, "src")}</div>')
+    s.text_clip("m4", ["m4"], ["Para grandes instituições, desenvolver sistemas de inteligência artificial custa *milhões.*"], end=S("m5") - 0.15)
+    t0 = S("m5") - 0.12; pr = s.uid("pr"); anc = ""
+    for k, tx in [("m6", "Milhões"), ("m7", "Milhares"), ("m8", "Centenas")]:
+        w, ln = s.uid("an"), s.uid("an")
+        anc += f'<div id="{w}" class="o0" style="position:relative;font-size:64px;padding:0 10px">{tx}<div id="{ln}" style="position:absolute;left:0;right:0;top:54%;height:3px;background:#F0444C"></div></div>'
+        s.fx(f"#{w}", S(k), {"opacity": 0, "y": 18}, {"opacity": 1, "y": 0}, 0.3, "power3.out")
+        s.fx(f"#{ln}", S(k) + 0.45, {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 1}, 0.3, "power2.out")
+        s.to(f"#{w}", S(k) + 0.75, {"opacity": 0.3}, 0.3)
+    s.fx(f"#{pr}", S("m9") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
+    s.clip("price", t0, s.D, f'<div class="glow" style="top:300px"></div><div class="ctr" style="gap:30px">{s.line("m5", "Para você, o acesso foi estabelecido em *um único valor.*", "t-md")}<div style="display:flex;gap:70px">{anc}</div>'
+           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 49<span style="font-size:120px">,90</span></div>{s.show("Acesso à experiência ORÁCULO", S("m9") + 0.6, "src")}{s.line("m10", "Menos do que um jantar para dois.", "t-md")}</div>')
     s.write()
 
 # ---------------------------------------------------------------- a8: a escolha

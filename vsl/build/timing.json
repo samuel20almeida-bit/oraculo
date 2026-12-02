@@ -420,7 +420,7 @@
    "id": "a7",
    "title": "A democratização",
    "start": 262.68,
-   "dur": 23.13,
+   "dur": 37.82,
    "lines": [
     {
      "id": "m1",
@@ -442,22 +442,52 @@
     },
     {
      "id": "m4",
-     "text": "O acesso à plataforma foi estabelecido em um único valor.",
+     "text": "Para grandes instituições, desenvolver sistemas de inteligência artificial custa milhões.",
      "s": 16.254,
-     "e": 19.624
+     "e": 21.787
     },
     {
      "id": "m5",
-     "text": "Noventa e sete reais.",
-     "s": 20.124,
-     "e": 21.826
+     "text": "Para você, o acesso foi estabelecido em um único valor.",
+     "s": 22.387,
+     "e": 25.449
+    },
+    {
+     "id": "m6",
+     "text": "Não são milhões.",
+     "s": 25.949,
+     "e": 27.204
+    },
+    {
+     "id": "m7",
+     "text": "Não são milhares.",
+     "s": 27.504,
+     "e": 28.7
+    },
+    {
+     "id": "m8",
+     "text": "Nem centenas.",
+     "s": 29.0,
+     "e": 30.219
+    },
+    {
+     "id": "m9",
+     "text": "Quarenta e nove reais e noventa centavos.",
+     "s": 30.919,
+     "e": 33.735
+    },
+    {
+     "id": "m10",
+     "text": "Menos do que um jantar para dois.",
+     "s": 34.335,
+     "e": 36.417
     }
    ]
   },
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 285.81,
+   "start": 300.5,
    "dur": 20.33,
    "lines": [
     {
@@ -505,5 +535,5 @@
    ]
   }
  ],
- "total": 306.14
+ "total": 320.83
 }

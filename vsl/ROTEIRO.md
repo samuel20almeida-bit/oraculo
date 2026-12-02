@@ -1,6 +1,6 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 5:06 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 5:20 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
@@ -91,15 +91,20 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - O Oráculo é uma experiência: simulações, histórico e análise estatística.
 - Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.
 
-## A democratização · 4:22 – 4:45
+## A democratização · 4:22 – 5:00
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
 - O Oráculo nasceu dessa mesma visão: tornar uma experiência tecnológica complexa acessível a pessoas comuns.
-- O acesso à plataforma foi estabelecido em um único valor.
-- Noventa e sete reais.
+- Para grandes instituições, desenvolver sistemas de inteligência artificial custa milhões.
+- Para você, o acesso foi estabelecido em um único valor.
+- Não são milhões.
+- Não são milhares.
+- Nem centenas.
+- Quarenta e nove reais e noventa centavos.
+- Menos do que um jantar para dois.
 
-## A escolha · 4:45 – 5:06
+## A escolha · 5:00 – 5:20
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -121,7 +126,8 @@ Mudanças feitas com o método da skill `hormozi-vsl`:
 4. **Uma ideia por linha**, cada uma com imagem própria na tela.
 5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.
 6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
-7. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
+7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada "não são milhões, não são milhares, nem centenas", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço "de/por" inventado.
+8. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
 
 ## Versão de cena: o que saiu e o que ficou
 
