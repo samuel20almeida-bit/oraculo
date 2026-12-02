@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
 import { Tracker } from "@/components/landing/Tracker";
-import { ACCESS_PRICE, CHARACTER } from "@/content/campanha";
+import type { PageContent } from "@/content/pagina";
 import { track } from "@/lib/track";
 
 export type CheckoutState = "resumo" | "processando" | "confirmado";
@@ -17,7 +17,7 @@ export type CheckoutState = "resumo" | "processando" | "confirmado";
 const PROCESSING_MS = 3200;
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
-export function Checkout({ recording, initial }: { recording: boolean; initial: CheckoutState }) {
+export function Checkout({ recording, initial, character: CHARACTER, price: ACCESS_PRICE, cardLabel }: { recording: boolean; initial: CheckoutState; character: PageContent["personagem"]; price: string; cardLabel: string }) {
   const [state, setState] = useState<CheckoutState>(initial);
   const q = recording ? "?gravacao=1" : "";
   // Protocolo de cena: fixo no modo de gravação, para continuidade entre tomadas.
@@ -49,7 +49,7 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
             <Sphere orbit={false} className="mx-auto -mb-10 w-44" />
             <h1 className="relative z-10 text-center text-3xl font-light">Confirmar acesso</h1>
             <div className="mt-8 rounded-2xl border border-gold/30 bg-surface p-6 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)]">
-              <p className="text-sm text-mute">Acesso à experiência ORÁCULO</p>
+              <p className="text-sm text-mute">{cardLabel}</p>
               <p className="mt-1 text-2xl font-light">{CHARACTER.name}</p>
               <p className="num mt-1 break-all text-sm text-mute">{CHARACTER.email}</p>
               <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-5">

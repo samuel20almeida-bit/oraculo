@@ -51,6 +51,20 @@ somem da tela, e a tecla **G** abre o painel do diretor com estados predefinidos
 No modo de gravação o protocolo de confirmação é fixo (`LPX-2204-AC97`), para continuidade entre tomadas.
 Com sessão aberta, `/?pagina=1` mostra a página em vez do aplicativo.
 
+### Editor da página
+
+Em **Minha conta → Painel da campanha → Editar página** (`/painel/pagina`) é possível alterar, sem
+novo deploy: título e subtítulo, o texto abaixo do vídeo, Projeto Laplace, os seis recursos, os três
+passos, a oferta e o **preço exibido**, os textos das duas pílulas, as perguntas frequentes, os dados
+do personagem da tela de acesso e o endereço do vídeo final da VSL.
+
+- O que é salvo vale na hora para a página, a tela de acesso e a VSL.
+- Cada gravação fica no histórico: há *Desfazer a última alteração salva* e *Restaurar o texto original*.
+- Campos têm limite de tamanho; um dado inválido é recusado, e um dado salvo corrompido faz só aquela
+  seção voltar ao original, sem derrubar a página.
+- Só quem administra o site edita (mesma regra do painel).
+- Não são editáveis pelo painel: o roteiro aprovado da VSL, as imagens e as marcações de ficção.
+
 ### Rastreamento próprio
 
 A página mede a jornada sem nenhum serviço de terceiros (sem pixel, sem Analytics):
@@ -113,7 +127,7 @@ Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `n
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 45 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento e integração em PostgreSQL real em memória |
+| `npm test` | 49 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento, editor da página e integração em PostgreSQL real em memória |
 | `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
 | `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |

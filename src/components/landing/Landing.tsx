@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
-import { ACCESS_PRICE, COMBINATION_EXAMPLE, FAQ, NUCLEI } from "@/content/campanha";
+import { COMBINATION_EXAMPLE, NUCLEI } from "@/content/campanha";
+import type { PageContent } from "@/content/pagina";
 import { RecordingPanel } from "./RecordingPanel";
 import { Showcase } from "./Showcase";
 import { Tracker } from "./Tracker";
@@ -14,7 +15,8 @@ export interface LandingProps {
   scene?: string;
   act?: number;
   feature?: string;
-  videoUrl?: string;
+  /** Textos da página: o original ou o que foi salvo no editor. */
+  content: PageContent;
 }
 
 const HISTORY_DEMO: [string[], string][] = [
@@ -33,7 +35,12 @@ function FictionMark({ recording, className = "" }: { recording: boolean; classN
   return <span className={`text-[0.7rem] tracking-[0.32em] text-mute ${className}`}>CONCEITO FICCIONAL</span>;
 }
 
-export function Landing({ recording, scene, act, feature, videoUrl }: LandingProps) {
+/** Parágrafo com **trechos em destaque**. */
+function Rich({ text }: { text: string }) {
+  return <>{text.split("**").map((part, i) => (i % 2 ? <span key={i} className="text-ivory">{part}</span> : part))}</>;
+}
+
+export function Landing({ recording, scene, act, feature, content: c }: LandingProps) {
   const q = recording ? "?gravacao=1" : "";
   return (
     <div className="bg-obsidian">
@@ -57,22 +64,16 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         {/* 01 — HERO */}
         <section id="hero" className="mx-auto max-w-[1120px] scroll-mt-16 px-6 pb-28 pt-12 text-center sm:pt-20">
           <FictionMark recording={recording} className="lg:hidden" />
-          <h1 className="mt-4 text-[2.75rem] font-light leading-[1.08] tracking-tight sm:text-[4rem]">Além dos limites do acaso.</h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-mute">Você escolhe seis números. A gente te mostra tudo o que existe por trás deles.</p>
+          <h1 className="mt-4 text-[2.75rem] font-light leading-[1.08] tracking-tight sm:text-[4rem]">{c.hero.title}</h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-mute">{c.hero.subtitle}</p>
           <div className="mx-auto mt-10 max-w-4xl">
-            <VslPlayer videoUrl={videoUrl} startAct={act} showNote={!recording} />
+            <VslPlayer videoUrl={c.vslUrl || undefined} startAct={act} showNote={!recording} price={c.acesso.price} />
           </div>
-          <div className="mx-auto mt-28 max-w-xl space-y-5 text-left text-xl font-light leading-relaxed text-mute sm:text-2xl">
-            <p>
-              <span className="text-ivory">Você já fez isso.</span> Os aniversários da família. A placa do primeiro carro. Os
-              mesmos seis números, toda semana, há anos.
-            </p>
-            <p>
-              Você sabe que é sorte. E mesmo assim, toda vez que confere o resultado, fica aquela pergunta:{" "}
-              <span className="text-ivory">e se desse pra saber?</span>
-            </p>
-            <p>Essa pergunta não é só sua. Ela tem mais de duzentos anos.</p>
-          </div>
+          {c.exposicao.length > 0 && (
+            <div className="mx-auto mt-28 max-w-xl space-y-5 text-left text-xl font-light leading-relaxed text-mute sm:text-2xl">
+              {c.exposicao.map((p) => <p key={p}><Rich text={p} /></p>)}
+            </div>
+          )}
         </section>
 
         <div className="floor-light" aria-hidden="true" />
@@ -89,27 +90,10 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
               </figcaption>
             </figure>
             <div>
-              <h2 className={h2}>O Projeto Laplace.</h2>
-              <p className="mt-4 text-lg text-mute">Explore a ciência por trás das probabilidades.</p>
+              <h2 className={h2}>{c.projeto.title}</h2>
+              {c.projeto.lead && <p className="mt-4 text-lg text-mute">{c.projeto.lead}</p>}
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-mute">
-                <p>
-                  Em 1814, um matemático francês imaginou uma inteligência que conhecesse a posição de cada coisa no
-                  universo. Para ela, nada seria incerto. <span className="text-ivory">No universo do filme, alguém resolveu
-                  construir essa inteligência.</span>
-                </p>
-                <p>
-                  Imagine dez caixas. Apenas uma contém o objeto que você procura. Sem nenhuma informação, todas parecem
-                  igualmente possíveis.
-                </p>
-                <p>
-                  Agora imagine receber uma informação confiável que elimina cinco delas. <span className="text-ivory">O objeto
-                  continua no mesmo lugar. O que mudou foi aquilo que você sabe.</span>
-                </p>
-                <p>
-                  Esse princípio inspirou uma inteligência artificial experimental. Seu nome de código era Laplace. Os
-                  pesquisadores chamaram a descoberta de <span className="text-ivory">Reconstrução Causal</span> e decidiram
-                  transformá-la em algo que qualquer pessoa pudesse experimentar.
-                </p>
+                {c.projeto.paragraphs.map((p) => <p key={p}><Rich text={p} /></p>)}
                 <p className="text-base">
                   Sete núcleos trabalham em conjunto, em uma única interface:{" "}
                   {NUCLEI.map((n, i) => <span key={n.name}><span className="text-ivory">{n.name[0] + n.name.slice(1).toLowerCase()}</span>{i < NUCLEI.length - 2 ? ", " : i === NUCLEI.length - 2 ? " e " : "."}</span>)}
@@ -124,10 +108,10 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="oraculo" className="scroll-mt-16 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
             <header className="mx-auto mb-6 max-w-2xl text-center">
-              <h2 className={h2}>Conheça o ORÁCULO.</h2>
-              <p className="mt-4 text-lg text-mute">Toda a complexidade acontece por trás da interface.</p>
+              <h2 className={h2}>{c.oraculo.title}</h2>
+              {c.oraculo.lead && <p className="mt-4 text-lg text-mute">{c.oraculo.lead}</p>}
             </header>
-            <Showcase initial={feature} />
+            <Showcase initial={feature} features={c.oraculo.features} />
             <p className="mt-10 text-center text-sm text-mute">Telas demonstrativas. Todos os resultados exibidos são simulados.</p>
           </div>
         </section>
@@ -136,13 +120,13 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="experiencia" className="scroll-mt-16 px-6 py-28">
           <div className="mx-auto max-w-[1120px]">
             <header className="mb-16 max-w-2xl">
-              <h2 className={h2}>Leva menos de um minuto.</h2>
-              <p className="mt-4 text-lg text-mute">Três passos. Nenhum conhecimento técnico.</p>
+              <h2 className={h2}>{c.experiencia.title}</h2>
+              {c.experiencia.lead && <p className="mt-4 text-lg text-mute">{c.experiencia.lead}</p>}
             </header>
             <ol className="grid gap-14 md:grid-cols-3 md:gap-10">
               <li className="flex flex-col">
                 <p className="text-5xl font-light text-gold">1</p>
-                <h3 className="mt-3 text-xl">Selecione uma modalidade simulada</h3>
+                <h3 className="mt-3 text-xl">{c.experiencia.steps[0]}</h3>
                 <div className="mt-6 flex flex-1 flex-col justify-end">
                   {["Mega-Sena", "Lotofácil", "Quina"].map((m, i) => (
                     <div key={m} className={`flex items-center justify-between border-b border-line py-3 ${i === 0 ? "text-ivory" : "text-mute"}`}>
@@ -153,12 +137,12 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
               </li>
               <li className="flex flex-col">
                 <p className="text-5xl font-light text-gold">2</p>
-                <h3 className="mt-3 text-xl">Inicie a Sequência Laplace</h3>
+                <h3 className="mt-3 text-xl">{c.experiencia.steps[1]}</h3>
                 <div className="flex flex-1 items-end justify-center"><Sphere stage={2} className="-mb-6 w-56" /></div>
               </li>
               <li className="flex flex-col">
                 <p className="text-5xl font-light text-gold">3</p>
-                <h3 className="mt-3 text-xl">Visualize e registre o resultado</h3>
+                <h3 className="mt-3 text-xl">{c.experiencia.steps[2]}</h3>
                 <div className="mt-6 flex flex-1 flex-col justify-end gap-3">
                   <p className="num combination-glow whitespace-nowrap text-[min(1.6rem,5.8vw)] font-light md:text-[min(1.6rem,2vw)]">
                     {COMBINATION_EXAMPLE.map((n, i) => <span key={n}>{i > 0 && <span className="mx-[0.2em] text-gold">·</span>}{n}</span>)}
@@ -169,7 +153,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
               </li>
             </ol>
 
-            <h3 className="mb-8 mt-32 text-center text-[1.75rem] font-light tracking-tight sm:text-4xl">Cada consulta, um registro.</h3>
+            <h3 className="mb-8 mt-32 text-center text-[1.75rem] font-light tracking-tight sm:text-4xl">{c.experiencia.historyTitle}</h3>
             <div className="mx-auto max-w-2xl rounded-2xl border border-gold/30 bg-surface p-5 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)] sm:p-7">
               <p className="border-b border-line pb-3">Histórico de simulações</p>
               <ul>
@@ -190,14 +174,14 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="acesso" className="scroll-mt-16 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
             <header className="mx-auto mb-12 max-w-2xl text-center">
-              <h2 className={h2}>Durante décadas, isso ficou trancado em laboratório.</h2>
-              <p className="mt-4 text-lg text-mute">No universo Laplace, o acesso custa um único valor.</p>
+              <h2 className={h2}>{c.acesso.title}</h2>
+              {c.acesso.lead && <p className="mt-4 text-lg text-mute">{c.acesso.lead}</p>}
             </header>
             <div className="panel mx-auto max-w-md p-8 text-center">
-              <p className="text-mute">Acesso à experiência ORÁCULO</p>
-              <p className="mt-3 whitespace-nowrap text-6xl font-light tracking-tight tabular-nums">{ACCESS_PRICE}</p>
+              <p className="text-mute">{c.acesso.cardLabel}</p>
+              <p className="mt-3 whitespace-nowrap text-6xl font-light tracking-tight tabular-nums">{c.acesso.price}</p>
               <ul className="mt-7 space-y-2.5 text-left text-mute">
-                {["A Sequência Laplace, do primeiro estágio à revelação", "Simulações em nove modalidades", "Seu histórico, com data e código de cada experimento", "O laboratório, para ver a teoria acontecer"].map((x) => (
+                {c.acesso.items.map((x) => (
                   <li key={x} className="flex items-start gap-3"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{x}</li>
                 ))}
               </ul>
@@ -212,39 +196,37 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         {/* 06 — A ESCOLHA: o clímax, em tela cheia e mais escuro que o resto da página */}
         <section id="escolha" className="scroll-mt-16 overflow-hidden bg-black px-6 py-32 sm:py-40">
           <div className="mx-auto max-w-5xl text-center">
-            <h2 className="text-[2.25rem] font-light leading-tight tracking-tight sm:text-6xl">Agora, você tem duas escolhas.</h2>
-            <p className="mx-auto mt-6 max-w-lg text-lg text-mute">
-              Você pode fechar esta página e continuar jogando os mesmos números. Ou pode ver o que existe por trás deles.
-            </p>
-            <p className="mt-12 text-5xl font-light tracking-tight tabular-nums sm:text-6xl">{ACCESS_PRICE}</p>
-            <p className="mt-2 text-mute">Acesso ao ORÁCULO</p>
+            <h2 className="text-[2.25rem] font-light leading-tight tracking-tight sm:text-6xl">{c.escolha.title}</h2>
+            {c.escolha.text && <p className="mx-auto mt-6 max-w-lg text-lg text-mute">{c.escolha.text}</p>}
+            <p className="mt-12 text-5xl font-light tracking-tight tabular-nums sm:text-6xl">{c.acesso.price}</p>
+            {c.escolha.priceLabel && <p className="mt-2 text-mute">{c.escolha.priceLabel}</p>}
 
             {/* Render oficial das cápsulas; cada uma é o próprio botão, com o mesmo tamanho. */}
             <div className="relative -mx-6 mt-2 sm:mx-0">
               <img src="/arte/capsulas.webp" width={1200} height={400} alt="" loading="lazy" className="art-fade w-full" />
-              <Link href={`/acesso${q}`} data-choice="explorar" data-track="choice_click" data-track-value="explorar" aria-label={`Explorar — ${ACCESS_PRICE}`}
+              <Link href={`/acesso${q}`} data-choice="explorar" data-track="choice_click" data-track-value="explorar" aria-label={`${c.escolha.explorar} — ${c.acesso.price}`}
                 className="absolute left-[4.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
-                Explorar
+                {c.escolha.explorar}
               </Link>
               <a href="#hero" data-choice="voltar" data-track="choice_click" data-track-value="voltar"
                 className="absolute left-[54.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
-                Voltar
+                {c.escolha.voltar}
               </a>
             </div>
             <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 text-sm text-mute sm:text-base">
-              <p>A pílula vermelha abre as portas do universo Laplace.</p>
-              <p>A pílula azul encerra sua experiência.</p>
+              <p>{c.escolha.explorarNote}</p>
+              <p>{c.escolha.voltarNote}</p>
             </div>
-            <p className="mt-16 text-2xl font-light text-ivory">A decisão é sua.</p>
+            {c.escolha.closing && <p className="mt-16 text-2xl font-light text-ivory">{c.escolha.closing}</p>}
           </div>
         </section>
 
         {/* 07 — PERGUNTAS FREQUENTES */}
         <section id="faq" className="scroll-mt-16 px-6 py-28">
           <div className="mx-auto max-w-3xl">
-            <h2 className={`${h2} mb-10`}>Perguntas frequentes.</h2>
+            <h2 className={`${h2} mb-10`}>{c.faq.title}</h2>
             <div className="divide-y divide-line border-y border-line">
-              {FAQ.map((f) => (
+              {c.faq.items.map((f) => (
                 <details key={f.q} className="group">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg text-ivory [&::-webkit-details-marker]:hidden">
                     {f.q}

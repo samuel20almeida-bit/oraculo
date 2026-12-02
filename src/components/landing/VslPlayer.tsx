@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
-import { ACCESS_PRICE, COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, type Visual } from "@/content/campanha";
+import { COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, type Visual } from "@/content/campanha";
 import { Ambience } from "@/lib/sensory";
 import { track } from "@/lib/track";
 
@@ -29,7 +29,7 @@ function Boxes({ open }: { open: number }) {
   );
 }
 
-function Stage({ v }: { v: Visual }) {
+function Stage({ v, price }: { v: Visual; price: string }) {
   switch (v.kind) {
     case "clock":
       return <p className="num text-6xl font-light tracking-tight text-ivory sm:text-8xl">22:04</p>;
@@ -83,7 +83,7 @@ function Stage({ v }: { v: Visual }) {
     case "price":
       return (
         <div className="text-center">
-          <p className="text-5xl font-light tabular-nums text-ivory sm:text-7xl">{ACCESS_PRICE}</p>
+          <p className="text-5xl font-light tabular-nums text-ivory sm:text-7xl">{price}</p>
           <p className="mt-3 text-mute">Acesso à experiência ORÁCULO.</p>
         </div>
       );
@@ -108,7 +108,7 @@ function Stage({ v }: { v: Visual }) {
 
 const visualKey = (v: Visual) => JSON.stringify(v);
 
-export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string; startAct?: number; showNote: boolean }) {
+export function VslPlayer({ videoUrl, startAct, showNote, price }: { videoUrl?: string; startAct?: number; showNote: boolean; price: string }) {
   const initial = startAct && VSL_ACTS[startAct - 1] ? VSL_ACTS[startAct - 1].start : 0;
   const [time, setTime] = useState(initial);
   const [playing, setPlaying] = useState(false);
@@ -225,7 +225,7 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
           <>
             {/* Com os controles ocultos, o primeiro toque só os traz de volta. */}
             <button className="absolute inset-0 flex items-center justify-center px-5 pb-24 pt-8 sm:pb-16" onClick={() => { if (playing && !active) wake(); else toggle(); }} aria-label={playing ? "Pausar" : "Reproduzir"}>
-              <div key={visualKey(cue.visual)} className="fade-in flex w-full items-center justify-center"><Stage v={cue.visual} /></div>
+              <div key={visualKey(cue.visual)} className="fade-in flex w-full items-center justify-center"><Stage v={cue.visual} price={price} /></div>
             </button>
             {captions && cue.text && (
               <p className="pointer-events-none absolute inset-x-0 bottom-[4.6rem] mx-auto max-w-2xl px-4 text-center text-[0.8rem] leading-snug text-ivory sm:bottom-20 sm:text-base" aria-live="off">

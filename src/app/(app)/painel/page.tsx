@@ -116,7 +116,10 @@ export default async function PainelPage({ searchParams }: { searchParams: Promi
     <div className="space-y-10">
       <header>
         <Link href="/conta" className="text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Minha conta</Link>
-        <h1 className="mt-2 text-3xl font-light">Painel da campanha</h1>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-light">Painel da campanha</h1>
+          {sp.gravacao !== "1" && <Link href="/painel/pagina" className="btn btn-secondary min-h-11 text-sm">Editar página</Link>}
+        </div>
         <p className="mt-2 text-mute">
           {demo
             ? sp.gravacao === "1" ? `Últimos ${days} dias.` : `Dados de demonstração, para uso em cena. Últimos ${days} dias.`

@@ -224,6 +224,32 @@ try {
   await page.click("text=Ver demonstração");
   await page.waitForSelector("text=Dados de demonstração");
   await shot(page, "16-painel-demo");
+  // Editor da página: salvar muda a página de vendas na hora; restaurar volta ao original.
+  await page.goto(BASE + "/painel");
+  await page.click("text=Editar página");
+  await page.waitForURL("**/painel/pagina");
+  await page.waitForSelector("text=A página está com o texto original.");
+  assert.ok(await page.isDisabled("button:has-text('Salvar alterações')"), "sem mudanças, nada a salvar");
+  await page.fill("#hero-sub", "Subtítulo editado pelo painel.");
+  await page.click("summary:has-text('Acesso e preço')");
+  await page.fill("#ace-price", "R$ 147,00");
+  await shot(page, "17-editor");
+  await page.click("button:has-text('Salvar alterações')");
+  await page.waitForSelector("text=Página atualizada");
+  await page.goto(BASE + "/?pagina=1");
+  await page.waitForSelector("text=Subtítulo editado pelo painel.");
+  assert.ok((await page.locator("text=R$ 147,00").count()) >= 2, "preço novo no cartão e na escolha");
+  await page.goto(BASE + "/acesso");
+  await page.waitForSelector("text=R$ 147,00");
+  await page.goto(BASE + "/painel/pagina");
+  page.once("dialog", (d) => d.accept());
+  await page.click("text=Restaurar o texto original");
+  await page.waitForSelector("text=A página está com o texto original.");
+  await page.goto(BASE + "/?pagina=1");
+  await page.waitForSelector("text=A gente te mostra tudo o que existe por trás deles.");
+  assert.equal(await page.locator("text=R$ 147,00").count(), 0);
+  step("editor: alteração salva aparece na página e no acesso; restaurar volta ao original");
+
   await page.goto(BASE + "/privacidade");
   await page.waitForSelector("text=O que não registramos");
   step("rastreamento: eventos só após o aceite; painel com a jornada; privacidade");

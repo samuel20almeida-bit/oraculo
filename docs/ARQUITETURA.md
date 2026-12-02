@@ -49,6 +49,16 @@ Tabela `simulations` (migração `0002`): `code` (identificador do experimento),
 Um gatilho torna o registro imutável: só `saved` pode mudar; `DELETE` é recusado. As tabelas
 `contests` e `predictions` da versão 1 continuam no banco, sem uso.
 
+## Conteúdo editável e rastreamento
+
+- `src/content/pagina.ts` define o esquema (zod) e o texto original da página; `site_content` guarda o
+  que foi salvo no editor e `site_content_history` cada versão (migração `0004`). `getPageContent`
+  junta os dois, seção por seção.
+- `events` (migração `0003`) guarda os eventos anônimos da jornada; `src/lib/track.ts` só envia após o
+  aceite do aviso de cookies. `src/server/tracking.ts` monta o relatório do painel.
+- `/api/content` (PUT, POST) e `/painel*` exigem a conta administradora; `/api/track` (POST) é público,
+  validado e com limite de requisições.
+
 ## API
 
 | Rota | Método | Função |

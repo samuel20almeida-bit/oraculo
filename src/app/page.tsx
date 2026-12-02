@@ -5,6 +5,8 @@ import { formatBig } from "@/core/math/combinatorics";
 import { formatNumber, listModalities } from "@/core/modalities";
 import { modalityMath } from "@/core/simulation";
 import { currentUser } from "@/server/auth";
+import { getPageContent } from "@/server/content";
+import { getDb } from "@/server/db";
 
 export const dynamic = "force-dynamic";
 
@@ -19,13 +21,16 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
   const [user, sp] = await Promise.all([currentUser(), searchParams]);
   if (!user || sp.pagina === "1" || sp.gravacao === "1") {
     const act = Number(sp.ato);
+    const stored = await getPageContent(await getDb());
+    // O endereço do vídeo vem do editor; a variável de ambiente serve de reserva.
+    const content = stored.vslUrl ? stored : { ...stored, vslUrl: process.env.NEXT_PUBLIC_VSL_URL ?? "" };
     return (
       <Landing
         recording={sp.gravacao === "1"}
         scene={sp.cena}
         act={Number.isInteger(act) && act >= 1 && act <= 7 ? act : undefined}
         feature={sp.recurso}
-        videoUrl={process.env.NEXT_PUBLIC_VSL_URL || undefined}
+        content={content}
       />
     );
   }

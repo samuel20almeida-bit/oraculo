@@ -156,25 +156,6 @@ export const NUCLEI = [
   { n: "07", name: "EVOLUTION", role: "Aprendizado e revisão de hipóteses." },
 ];
 
-export const FAQ = [
-  { q: "O que é o ORÁCULO?", a: "Uma experiência digital do universo de ficção científica A Revolução Laplace. No aplicativo você escolhe uma modalidade, assiste à Sequência Laplace e recebe uma combinação simulada, registrada no seu histórico." },
-  { q: "O ORÁCULO prevê sorteios reais?", a: "Não. Sorteios de loteria são aleatórios e nenhuma inteligência artificial prevê as dezenas premiadas. As combinações do ORÁCULO são geradas por sorteio uniforme: todas têm exatamente a mesma chance." },
-  { q: "O que é o Projeto Laplace?", a: "É a origem ficcional da tecnologia: uma pesquisa imaginária que teria descoberto a Reconstrução Causal. Os sete núcleos (Laplace, Chronos, Athena, Quantum, Horizon, Veritas e Evolution) são papéis do roteiro e da interface, não sistemas reais." },
-  { q: "O que o aplicativo calcula de verdade?", a: "A matemática é real: a quantidade de combinações possíveis, C(n, k), a probabilidade teórica de cada resultado e a posição da combinação gerada entre todas as possíveis. O laboratório repete milhares de simulações para mostrar como a distribuição observada se aproxima da teórica." },
-  { q: "Quais são os limites das simulações?", a: "Uma simulação descreve o acaso; não o reduz. Conhecer a probabilidade de um resultado não aumenta a chance de ele acontecer, e resultados passados não trazem informação sobre os próximos." },
-  { q: "O que acontece se eu escolher Explorar?", a: "Nada é cobrado. O valor de R$ 97,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
-];
-
-/** Dados sintéticos do personagem, usados na tela de acesso. Não correspondem a nenhuma pessoa. */
-export const CHARACTER = {
-  name: "Ícaro Valente",
-  email: "icaro.valente@laplace.example",
-  method: "Crédito de demonstração",
-  methodDetail: "LPX •••• 2204",
-};
-
-export const ACCESS_PRICE = "R$ 97,00";
-
 /** Fala em exibição no instante `time` (o início de um ato pertence a esse ato). */
 export function cueAt(time: number): TimedCue {
   return VSL_TIMELINE.find((c) => time >= c.start && time < c.end) ?? VSL_TIMELINE[VSL_TIMELINE.length - 1];

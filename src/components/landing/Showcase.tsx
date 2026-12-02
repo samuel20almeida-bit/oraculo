@@ -5,15 +5,12 @@ import { Sphere } from "@/components/Sphere";
 import { COMBINATION_EXAMPLE } from "@/content/campanha";
 
 /** Seção 03: mockups animados do aplicativo, um por recurso. */
-const FEATURES = [
-  { id: "sequencia", icon: "simbolo", name: "Sequência Laplace", text: "Quatro estágios. Você assiste a máquina pensar." },
-  { id: "simulacoes", icon: "icones/simulacoes", name: "Simulações matemáticas", text: "Quantas combinações existem? O número exato, na sua tela." },
-  { id: "assistente", icon: "icones/assistente", name: "Assistente Oráculo", text: "Pergunte o que quiser. Ele responde sem fórmula." },
-  { id: "historico", icon: "icones/historico", name: "Histórico", text: "Tudo o que você simulou fica guardado, com data e código." },
-  { id: "comparador", icon: "icones/comparador", name: "Comparador de resultados", text: "Duas combinações lado a lado. Veja o que elas têm em comum." },
-  { id: "laboratorio", icon: "icones/analise-estatistica", name: "Laboratório de probabilidades", text: "Vinte mil simulações em segundos. A teoria acontecendo na sua frente." },
-] as const;
-type FeatureId = (typeof FEATURES)[number]["id"];
+const ICONS = {
+  sequencia: "simbolo", simulacoes: "icones/simulacoes", assistente: "icones/assistente",
+  historico: "icones/historico", comparador: "icones/comparador", laboratorio: "icones/analise-estatistica",
+} as const;
+type FeatureId = keyof typeof ICONS;
+export interface Feature { id: FeatureId; name: string; text: string }
 
 const STAGES = ["I · LAPLACE", "II · CHRONOS", "III · HORIZON", "IV · VERITAS"];
 
@@ -110,7 +107,7 @@ const MOCKS: Record<FeatureId, () => React.ReactNode> = {
   sequencia: SequenceMock, simulacoes: MathMock, assistente: AssistantMock, historico: HistoryMock, comparador: CompareMock, laboratorio: LabMock,
 };
 
-export function Showcase({ initial }: { initial?: string }) {
+export function Showcase({ initial, features: FEATURES }: { initial?: string; features: Feature[] }) {
   // Sem recurso selecionado, o smartphone mostra o render oficial (combinação simulada).
   const [active, setActive] = useState<FeatureId | null>(FEATURES.some((f) => f.id === initial) ? (initial as FeatureId) : null);
   const Mock = active ? MOCKS[active] : null;
@@ -136,7 +133,7 @@ export function Showcase({ initial }: { initial?: string }) {
           <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive((cur) => (cur === f.id ? null : f.id))}
             className={`group flex w-full items-start gap-4 border-b border-line py-4 pl-4 pr-2 text-left transition-colors ${active === f.id ? "border-l-2 border-l-gold" : "border-l-2 border-l-transparent"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brand/${f.icon}.svg`} width={28} height={28} alt="" className={`mt-0.5 shrink-0 transition-opacity ${active === f.id ? "" : "opacity-60 group-hover:opacity-100"}`} />
+            <img src={`/brand/${ICONS[f.id]}.svg`} width={28} height={28} alt="" className={`mt-0.5 shrink-0 transition-opacity ${active === f.id ? "" : "opacity-60 group-hover:opacity-100"}`} />
             <span>
               <span className={`block text-lg transition-colors ${active === f.id ? "text-ivory" : "text-mute group-hover:text-ivory"}`}>{f.name}</span>
               <span className="mt-0.5 block leading-snug text-mute">{f.text}</span>
