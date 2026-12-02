@@ -345,7 +345,7 @@ def a5():
         chips += f'<div id="{i}" class="o0" style="width:150px;height:176px;border-radius:20px;border:1.5px solid #8D6A29;background:#141414;display:flex;align-items:center;justify-content:center;font-size:76px;box-shadow:0 14px 30px -14px rgba(217,188,117,.7)">{v}</div>'
         s.fx(f"#{i}", t, {"opacity": 0, "y": 40, "scale": 0.8}, {"opacity": 1, "y": 0, "scale": 1}, 0.4, "back.out(1.8)")
     s.clip("combo", t0, t1, f'<div class="fill" data-layout-allow-overflow><img id="{im}" class="bg" src="assets/img/02-nucleo-laplace-em-camadas.png" alt=""></div>'
-           f'<div class="ctr">{s.line("e5", "A esfera se abre. E surge a *combinação simulada.*", "t-md")}<div style="display:flex;gap:26px;margin-top:20px">{chips}</div>{s.show("Sem vantagem preditiva comprovada · dados de demonstração", E("e5") + 1.2, "src")}</div>')
+           f'<div class="ctr">{s.line("e5", "A esfera se abre. E surge a *combinação simulada.*", "t-md")}<div style="display:flex;gap:26px;margin-top:20px">{chips}</div>{s.show("Combinação registrada no seu histórico", E("e5") + 1.2, "src")}</div>')
     # histórico
     t0 = t1; t1 = S("e8") - 0.15; rows = ""
     for n, (nums, date) in enumerate([("04 11 17 28 33 52", "25 de jan. de 2025"), ("07 12 19 26 41 49", "22 de jan. de 2025"), ("03 09 18 27 34 60", "18 de jan. de 2025")]):
@@ -364,17 +364,20 @@ def a5():
 # ---------------------------------------------------------------- a6: a pergunta
 def a6():
     s = Scene("a6"); S, E = s.S, s.E
-    s.text_clip("q", ["q2"], ["O ORÁCULO prevê sorteios reais?"], "t-xl it", kicker="A pergunta que todo mundo faz", end=S("q3") - 0.2, start=0.05)
+    s.text_clip("q", ["q2"], ["O ORÁCULO garante que eu vou ganhar?"], "t-xl it", kicker="A pergunta que todo mundo faz", end=S("q3") - 0.2, start=0.05)
     i = s.uid("no")
     s.fx(f"#{i}", S("q3") - 0.05, {"opacity": 0, "scale": 1.5, "filter": "blur(20px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.35, "power4.out")
     s.clip("no", S("q3") - 0.15, S("q4") - 0.15, f'<div class="ctr"><div id="{i}" class="o0" style="font-size:300px;line-height:1;letter-spacing:-0.03em">Não.</div></div>', fade_in=0.1)
-    s.text_clip("q4", ["q4"], ["Nenhuma tecnologia prevê. Um sorteio é aleatório, *e continua sendo.*"], end=S("q5") - 0.15)
-    s.text_clip("q5", ["q5"], ["O ORÁCULO é uma *experiência:* simulações, histórico e análise estatística."], end=S("q6") - 0.15)
-    t0 = S("q6") - 0.12; d = E("q6") - S("q6"); ph = s.uid("ph")
-    s.fx(f"#{ph}", t0, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.6, "power3.out")
-    s.clip("proof", t0, s.D, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:36px;align-items:flex-start">{s.words("Por isso, a própria tela avisa:", S("q6"), S("q6") + d * 0.3, "t-lg")}'
-           f'{s.show("“Combinação simulada”", S("q6") + d * 0.36, "chip", style="font-size:28px;border-color:#D9BC75")}{s.show("“Sem vantagem preditiva comprovada.”", S("q6") + d * 0.6, "chip", style="font-size:28px;border-color:#D9BC75")}</div>'
-           f'<img id="{ph}" class="o0 tela" src="assets/img/tela-resultado.png" alt="" style="position:absolute;left:1240px;top:119px;width:446px;height:842px">')
+    s.text_clip("q4", ["q4"], ["Ninguém pode garantir. Todo sorteio envolve *o acaso.*"], end=S("q5") - 0.15)
+    t0 = S("q5") - 0.12; ph = s.uid("ph"); d = E("q6") - S("q6")
+    s.fx(f"#{ph}", S("q6"), {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.6, "power3.out")
+    items = ""
+    for (ic, lb), c in zip([("simulacoes", "Combinações analisadas"), ("historico", "Histórico organizado"), ("analise-estatistica", "Estatística na palma da mão"), ("controle-orcamento", "Controle do quanto você investe")], [0.0, 0.22, 0.45, 0.7]):
+        items += s.show(f'<img src="assets/icons/{ic}.svg" alt="" style="width:56px;height:56px;flex:none"><span style="font-size:40px">{lb}</span>', S("q6") + d * c, style="display:flex;align-items:center;gap:26px")
+    left = s.line("q5", "Mas o ORÁCULO pode te ajudar a ter *opções mais interessantes.*", "t-md") + f'<div style="display:flex;flex-direction:column;gap:26px;margin-top:10px">{items}</div>'
+    s.clip("help", t0, S("q7") - 0.15, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:960px;display:flex;flex-direction:column;justify-content:center;gap:40px;align-items:flex-start;text-align:left">{left}</div>'
+           f'<img id="{ph}" class="o0 tela" src="assets/img/tela-laboratorio.png" alt="" style="position:absolute;left:1240px;top:119px;width:446px;height:842px">')
+    s.text_clip("q7", ["q7"], ["Você para de escolher no improviso, e passa a jogar *com critério,* dentro do seu orçamento."], end=s.D)
     s.write()
 
 # ---------------------------------------------------------------- a7: a democratização

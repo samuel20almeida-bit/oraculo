@@ -17,7 +17,7 @@ out += ["## O que mudou em relação ao roteiro aprovado", "",
  "Mudanças feitas com o método da skill `hormozi-vsl`:", "",
  "1. **Gancho nos primeiros 5 segundos.** A pergunta central abre o vídeo, logo depois do relógio 22:04, e volta no fim do Ato I.",
  "2. **Mapa do vídeo.** A narração diz o que vem (\"os fatos, a descoberta, a experiência e uma escolha\") e uma barra no rodapé mostra em que parte o espectador está.",
- "3. **Bloco de objeção** (ato \"A pergunta\"): \"o Oráculo prevê sorteios reais?\" → \"Não.\" → o que ele é (uma experiência de simulações, histórico e análise estatística) → a prova (a tela do app diz \"Combinação simulada · Sem vantagem preditiva comprovada\").",
+ "3. **Bloco de objeção** (ato \"A pergunta\"): \"o Oráculo garante que eu vou ganhar?\" → \"Não. Ninguém pode garantir.\" → \"mas pode te ajudar a ter opções mais interessantes\" → o que ele entrega (combinações analisadas, histórico, estatística, controle de orçamento) → jogar com critério, dentro do orçamento.",
  "4. **Uma ideia por linha**, cada uma com imagem própria na tela.",
  "5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.",
  "6. **Chamada para ação única.** \"Para entrar, toque em Explorar.\" antes do logotipo final.",
@@ -25,5 +25,5 @@ out += ["## O que mudou em relação ao roteiro aprovado", "",
  "8. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.", "",
  "## Versão de cena: o que saiu e o que ficou", "",
  "Saíram: o rótulo \"ficção\" do canto, o cartão \"Universo Laplace — Ficção\" (virou \"Projeto Laplace\"), as falas \"Esta é uma história de ficção\", \"A partir daqui, tudo é ficção\", \"neste universo\", \"descoberta fictícia\" e \"conceito ficcional\".", "",
- "Ficaram: a marca fixa de material de cena; a fala \"nenhum desses casos demonstra a existência de uma tecnologia de previsão\" (é do roteiro aprovado); o bloco \"O Oráculo prevê sorteios reais? Não.\"; e os textos das telas do app (\"Combinação simulada\", \"Sem vantagem preditiva comprovada\", \"Dados de demonstração\"), que vêm das artes do kit.", ""]
+ "Ficaram: a marca fixa de material de cena; a fala \"nenhum desses casos demonstra a existência de uma tecnologia de previsão\" (é do roteiro aprovado); o \"não garante resultados\" do bloco de objeção; e os textos das telas do app (\"Combinação simulada\", \"Dados de exemplo\"), que vêm das artes do kit. Nenhuma fala diz que o ORÁCULO aumenta as chances de ganhar.", ""]
 open(os.path.join(ROOT, "ROTEIRO.md"), "w").write("\n".join(out))

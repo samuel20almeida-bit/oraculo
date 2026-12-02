@@ -76,11 +76,12 @@ ATOS = [
  ]),
  ("a6", "A pergunta", [
   ("q1", "E a pergunta que todo mundo faz:", 0.3),
-  ("q2", "o Oráculo prevê sorteios reais?", 0.6),
+  ("q2", "o Oráculo garante que eu vou ganhar?", 0.6),
   ("q3", "Não.", 0.6),
-  ("q4", "Nenhuma tecnologia prevê. Um sorteio é aleatório, e continua sendo.", 0.45),
-  ("q5", "O Oráculo é uma experiência: simulações, histórico e análise estatística.", 0.45),
-  ("q6", "Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.", 0.9),
+  ("q4", "Ninguém pode garantir. Todo sorteio envolve o acaso.", 0.5),
+  ("q5", "Mas o Oráculo pode te ajudar a ter opções mais interessantes.", 0.5),
+  ("q6", "Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.", 0.5),
+  ("q7", "Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.", 0.9),
  ]),
  ("a7", "A democratização", [
   ("m1", "Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.", 0.35),

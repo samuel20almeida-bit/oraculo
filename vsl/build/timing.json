@@ -376,7 +376,7 @@
    "id": "a6",
    "title": "A pergunta",
    "start": 239.9,
-   "dur": 22.78,
+   "dur": 28.25,
    "lines": [
     {
      "id": "q1",
@@ -386,40 +386,46 @@
     },
     {
      "id": "q2",
-     "text": "o Oráculo prevê sorteios reais?",
+     "text": "o Oráculo garante que eu vou ganhar?",
      "s": 2.797,
-     "e": 4.963
+     "e": 4.986
     },
     {
      "id": "q3",
      "text": "Não.",
-     "s": 5.563,
-     "e": 6.305
+     "s": 5.586,
+     "e": 6.328
     },
     {
      "id": "q4",
-     "text": "Nenhuma tecnologia prevê. Um sorteio é aleatório, e continua sendo.",
-     "s": 6.905,
-     "e": 11.048
+     "text": "Ninguém pode garantir. Todo sorteio envolve o acaso.",
+     "s": 6.928,
+     "e": 10.272
     },
     {
      "id": "q5",
-     "text": "O Oráculo é uma experiência: simulações, histórico e análise estatística.",
-     "s": 11.498,
-     "e": 16.043
+     "text": "Mas o Oráculo pode te ajudar a ter opções mais interessantes.",
+     "s": 10.772,
+     "e": 14.575
     },
     {
      "id": "q6",
-     "text": "Por isso, a própria tela avisa: combinação simulada, sem vantagem preditiva comprovada.",
-     "s": 16.493,
-     "e": 21.876
+     "text": "Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.",
+     "s": 15.075,
+     "e": 21.657
+    },
+    {
+     "id": "q7",
+     "text": "Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.",
+     "s": 22.157,
+     "e": 27.348
     }
    ]
   },
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 262.68,
+   "start": 268.15,
    "dur": 37.82,
    "lines": [
     {
@@ -487,7 +493,7 @@
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 300.5,
+   "start": 305.97,
    "dur": 20.33,
    "lines": [
     {
@@ -535,5 +541,5 @@
    ]
   }
  ],
- "total": 320.83
+ "total": 326.3
 }
