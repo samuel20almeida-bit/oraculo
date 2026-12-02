@@ -50,6 +50,23 @@ somem da tela, e a tecla **G** abre o painel do diretor com estados predefinidos
 No modo de gravação o protocolo de confirmação é fixo (`LPX-2204-AC97`), para continuidade entre tomadas.
 Com sessão aberta, `/?pagina=1` mostra a página em vez do aplicativo.
 
+### Rastreamento próprio
+
+A página mede a jornada sem nenhum serviço de terceiros (sem pixel, sem Analytics):
+
+- **Eventos:** visita, seções vistas, play da VSL, ato alcançado, quartos do vídeo, pílula escolhida,
+  etapas da tela de acesso e entrada no aplicativo.
+- **Origem:** parâmetros UTM do link (`utm_source`, `utm_campaign`…) e site de referência.
+- **Consentimento:** nada é registrado antes de o visitante aceitar o aviso de cookies. Recusar e
+  aceitar têm o mesmo peso visual. O modo de gravação não mostra o aviso nem gera eventos.
+- **Privacidade:** não se guarda IP, nome ou e-mail; os identificadores são aleatórios e ficam no
+  navegador. O que é coletado está descrito em `/privacidade`.
+- **Painel:** `/painel` (em Minha conta) mostra a jornada, a retenção da VSL por ato, a escolha, o
+  aparelho e a origem das visitas. Só a conta mais antiga do banco o vê, ou os e-mails listados em
+  `ORACULO_ADMIN_EMAILS`. `/painel?demo=1` exibe dados sintéticos fixos, para aparecer em cena.
+
+Exemplo de link de campanha: `/?utm_source=instagram&utm_campaign=revolucao-laplace`.
+
 ## A experiência
 
 Três áreas: **Início**, **Histórico** e **Minha conta**. O laboratório e os ajustes ficam dentro de Minha conta.
@@ -95,7 +112,7 @@ Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `n
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 41 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL e integração em PostgreSQL real em memória |
+| `npm test` | 45 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento e integração em PostgreSQL real em memória |
 | `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
 | `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |

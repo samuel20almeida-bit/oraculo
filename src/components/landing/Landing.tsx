@@ -5,6 +5,7 @@ import { Sphere } from "@/components/Sphere";
 import { ACCESS_PRICE, COMBINATION_EXAMPLE, FAQ, NUCLEI, REFERENCES } from "@/content/campanha";
 import { RecordingPanel } from "./RecordingPanel";
 import { Showcase } from "./Showcase";
+import { Tracker } from "./Tracker";
 import { VslPlayer } from "./VslPlayer";
 
 export interface LandingProps {
@@ -37,6 +38,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
   return (
     <div className="bg-obsidian">
       {recording && <RecordingPanel scene={scene} />}
+      <Tracker recording={recording} view="page_view" sections />
 
       <header className="sticky top-0 z-30 bg-obsidian/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6">
@@ -220,11 +222,11 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
             {/* Render oficial das cápsulas; cada uma é o próprio botão, com o mesmo tamanho. */}
             <div className="relative -mx-6 mt-2 sm:mx-0">
               <img src="/arte/capsulas.webp" width={1200} height={400} alt="" loading="lazy" className="art-fade w-full" />
-              <Link href={`/acesso${q}`} data-choice="explorar" aria-label={`Explorar — ${ACCESS_PRICE}`}
+              <Link href={`/acesso${q}`} data-choice="explorar" data-track="choice_click" data-track-value="explorar" aria-label={`Explorar — ${ACCESS_PRICE}`}
                 className="absolute left-[4.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
                 Explorar
               </Link>
-              <a href="#hero" data-choice="voltar"
+              <a href="#hero" data-choice="voltar" data-track="choice_click" data-track-value="voltar"
                 className="absolute left-[54.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
                 Voltar
               </a>
@@ -278,6 +280,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-4 text-center">
           <Wordmark width={120} />
           <p className="text-sm text-mute">ORÁCULO — A Revolução Laplace. Uma obra de ficção científica.</p>
+          <Link href="/privacidade" className="text-sm text-mute underline underline-offset-4 hover:text-ivory">Privacidade</Link>
           <p className="max-w-xl text-xs leading-relaxed text-mute">
             Esta página é um adereço de produção audiovisual. Não comercializa previsões lotéricas, não realiza apostas e
             não processa pagamentos. Referências a Matrix, De Volta para o Futuro, Sem Limites, Lucy e Black Mirror são

@@ -24,8 +24,8 @@ Executado em 02/12/2026, Node 22, Next.js 16.4.
 
 ## 2. Testes
 
-- `npm test` → **41 de 41**.
-- `npm run e2e` → **12 de 12 fluxos** (3 da página da campanha, 9 do aplicativo), sem erros no console.
+- `npm test` → **45 de 45**.
+- `npm run e2e` → **13 de 13 fluxos** (página da campanha, rastreamento e aplicativo), sem erros no console.
 - `npm run typecheck`, `npm run lint`, `npm run build` → sem erros.
 
 ## 3. Valores conferidos
@@ -61,7 +61,13 @@ aplicativo; no modo de gravação as marcações somem, a cena abre pela URL e o
 O roteiro e as referências foram copiados do Manual Definitivo da Campanha v1.0; os links das fontes
 foram extraídos do PDF e **não foram abertos** para conferência.
 
+Rastreamento, conferido pelo e2e e por testes de banco: nenhum evento é enviado antes do aceite do aviso;
+depois dele, os oito eventos da jornada são registrados; o modo de gravação não gera eventos; o painel
+conta um visitante em cada etapa; a tabela de eventos não tem coluna de IP, e-mail ou usuário.
+
 ## 5. O que não foi validado
+- **Rastreamento com tráfego real**: testado com um visitante; não houve teste de volume, e o limite
+  de requisições é por processo.
 - **VSL**: o player reproduz o animatic do roteiro; não existe vídeo filmado nem locução gravada.
 - **Assistente Oráculo e Comparador de resultados** aparecem como mockups na página, conforme o
   briefing, mas não existem no protótipo do aplicativo.

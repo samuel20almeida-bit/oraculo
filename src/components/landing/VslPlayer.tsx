@@ -4,6 +4,7 @@ import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
 import { ACCESS_PRICE, COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, type Visual } from "@/content/campanha";
 import { Ambience } from "@/lib/sensory";
+import { track } from "@/lib/track";
 
 /**
  * Player da VSL "A Revolução Laplace".
@@ -157,6 +158,19 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
     setStarted(true);
     if (play !== undefined) setPlaying(play);
   }, []);
+
+  // Métricas da VSL: primeiro play, cada ato alcançado e os quartos do vídeo (uma vez cada).
+  const sent = useRef(new Set<string>());
+  useEffect(() => {
+    if (!playing) return;
+    const once = (key: string, fn: () => void) => { if (!sent.current.has(key)) { sent.current.add(key); fn(); } };
+    once("play", () => track("vsl_play"));
+    const actNow = cueAt(time).act + 1;
+    once(`ato${actNow}`, () => track("vsl_act", { ato: actNow }));
+    for (const pct of [25, 50, 75, 100]) {
+      if (time >= (VSL_DURATION * pct) / 100 - 0.2) once(`pct${pct}`, () => track("vsl_progress", { pct }));
+    }
+  }, [playing, time]);
 
   // Modo de gravação: o painel do diretor posiciona a VSL em um ato.
   useEffect(() => {

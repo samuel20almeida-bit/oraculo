@@ -3,13 +3,15 @@ import { dateTime } from "@/lib/format";
 import { requireUser } from "@/server/auth";
 import { getDb } from "@/server/db";
 import { verifyLedger } from "@/server/services";
+import { isAdmin } from "@/server/tracking";
 import { AccountForm } from "./AccountForm";
 
 export const metadata = { title: "Minha conta" };
 
 export default async function ContaPage() {
   const user = await requireUser();
-  const ledger = await verifyLedger(await getDb(), user.id);
+  const db = await getDb();
+  const [ledger, admin] = await Promise.all([verifyLedger(db, user.id), isAdmin(db, user)]);
   return (
     <div className="space-y-6">
       <header>
@@ -25,6 +27,12 @@ export default async function ContaPage() {
           <span className="block text-lg">Laboratório de probabilidades</span>
           <span className="block text-sm text-mute">Monte Carlo e outros experimentos reproduzíveis</span>
         </Link>
+        {admin && (
+          <Link href="/painel" className="panel block transition-colors hover:border-gold">
+            <span className="block text-lg">Painel da campanha</span>
+            <span className="block text-sm text-mute">Visitas, retenção da VSL e conversão da página</span>
+          </Link>
+        )}
         <div className="panel">
           <h3 className="text-lg">Integridade dos registros</h3>
           <p className={`mt-1 flex items-start gap-2.5 text-sm ${ledger.ok ? "text-mute" : "text-rubro"}`}>

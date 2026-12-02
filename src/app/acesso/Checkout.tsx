@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
+import { Tracker } from "@/components/landing/Tracker";
 import { ACCESS_PRICE, CHARACTER } from "@/content/campanha";
+import { track } from "@/lib/track";
 
 export type CheckoutState = "resumo" | "processando" | "confirmado";
 
@@ -25,6 +27,8 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
     return `LPX-${part()}-${part()}`;
   }, [recording]);
 
+  useEffect(() => { if (state === "confirmado") track("checkout_done"); }, [state]);
+
   useEffect(() => {
     if (state !== "processando" || (recording && initial === "processando")) return; // estado congelado para a tomada
     const t = window.setTimeout(() => setState("confirmado"), PROCESSING_MS);
@@ -33,6 +37,7 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
 
   return (
     <div className="flex min-h-dvh flex-col bg-obsidian">
+      <Tracker recording={recording} view="checkout_view" />
       <header className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-6">
         <Link href={`/${q}`} aria-label="ORÁCULO, voltar à página"><Wordmark width={132} /></Link>
         {!recording && <span className="num hidden text-xs tracking-[0.18em] text-mute sm:inline">ADEREÇO DE CENA / SEM COBRANÇA</span>}
@@ -54,7 +59,7 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <Link href={`/${q}#escolha`} className="btn btn-azul">Voltar</Link>
-              <button className="btn btn-rubro" onClick={() => setState("processando")}>Confirmar</button>
+              <button className="btn btn-rubro" data-track="checkout_confirm" onClick={() => setState("processando")}>Confirmar</button>
             </div>
             {!recording && (
               <p className="mt-6 text-center text-sm leading-snug text-mute">
@@ -82,7 +87,7 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
               <p className="confirm mt-7"><span className="num">{protocol}</span></p>
               <p className="mt-4 text-mute">{CHARACTER.name}, sua experiência está liberada.</p>
             </div>
-            <Link href="/entrar" className="btn btn-primary rise-in mt-8 w-full" style={{ animationDelay: "1900ms" }}>Acessar o ORÁCULO</Link>
+            <Link href="/entrar" data-track="app_enter" className="btn btn-primary rise-in mt-8 w-full" style={{ animationDelay: "1900ms" }}>Acessar o ORÁCULO</Link>
             {!recording && <p className="mt-5 text-sm text-mute">Nenhuma cobrança foi feita. O protocolo é fictício.</p>}
           </div>
         )}

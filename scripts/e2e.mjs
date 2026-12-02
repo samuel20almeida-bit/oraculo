@@ -30,6 +30,14 @@ try {
   // ── Jornada do personagem: página → VSL → oferta → acesso simulado → aplicativo ──
   await page.goto(BASE);
   await page.waitForSelector("h1:has-text('Além dos limites do acaso.')");
+  // Aviso de cookies: nada é registrado antes do aceite.
+  await page.waitForSelector("[aria-label='Aviso de cookies']");
+  const sent = [];
+  page.on("request", (r) => r.url().endsWith("/api/track") && sent.push(JSON.parse(r.postData()).name));
+  await page.waitForTimeout(600);
+  assert.deepEqual(sent, [], "sem consentimento, nenhum evento");
+  await page.click("[aria-label='Aviso de cookies'] >> text=Aceitar");
+  await page.waitForFunction(() => !document.querySelector("[aria-label='Aviso de cookies']"));
   assert.equal(await page.locator("main > section").count(), 7, "sete seções");
   assert.ok((await page.locator("text=CONCEITO FICCIONAL >> visible=true").count()) > 0, "marcação de ficção visível");
   await shot(page, "p1-pagina");
@@ -77,12 +85,17 @@ try {
   await shot(page, "p7-confirmado");
   await page.click("text=Acessar o ORÁCULO");
   await page.waitForURL("**/entrar");
+  for (const name of ["page_view", "vsl_play", "vsl_act", "choice_click", "checkout_view", "checkout_confirm", "checkout_done", "app_enter"]) {
+    assert.ok(sent.includes(name), `evento ${name} registrado`);
+  }
   step("escolha → acesso simulado confirmado → aplicativo, sem nenhum campo de pagamento");
 
   // Modo de gravação: sem marcações de produção, estados predefinidos pela URL e painel na tecla G.
   await page.goto(BASE + "/?gravacao=1&cena=escolha");
   await page.waitForSelector("#escolha");
   assert.equal(await page.locator("text=CONCEITO FICCIONAL").count(), 0);
+  assert.equal(await page.locator("[aria-label='Aviso de cookies']").count(), 0, "sem aviso no modo de gravação");
+  const before = sent.length;
   assert.ok((await page.evaluate(() => window.scrollY)) > 1000, "abre já posicionada na cena");
   await page.keyboard.press("g");
   await page.waitForSelector("text=MODO DE GRAVAÇÃO");
@@ -91,6 +104,7 @@ try {
   await page.waitForSelector("text=ACESSO SIMULADO CONFIRMADO");
   assert.ok(await page.isVisible("text=LPX-2204-AC97"));
   assert.equal(await page.locator("text=/cobrança/i").count(), 0);
+  assert.equal(sent.length, before, "o modo de gravação não gera eventos");
   step("modo de gravação: cena e estado pela URL, painel do diretor, protocolo fixo");
 
   await page.goto(BASE + "/entrar");
@@ -196,6 +210,24 @@ try {
   await page.waitForSelector("text=compatível com a teórica");
   await shot(page, "12-laboratorio");
   step("laboratório Monte Carlo: distribuição compatível com a teórica");
+
+  // Painel da campanha (a conta do teste é a mais antiga do banco).
+  await page.goto(BASE + "/conta");
+  await page.click("text=Painel da campanha");
+  await page.waitForURL("**/painel");
+  await page.waitForSelector("text=Visitaram a página");
+  const linha = (rotulo) => page.locator(`li:has-text('${rotulo}') .text-ivory`).first().textContent();
+  assert.equal(await linha("Visitaram a página"), "1");
+  assert.equal(await linha("Deram play na VSL"), "1");
+  assert.equal(await linha("Escolheram Explorar"), "1");
+  assert.equal(await linha("Entraram no aplicativo"), "1");
+  await shot(page, "15-painel");
+  await page.click("text=Ver demonstração");
+  await page.waitForSelector("text=Dados de demonstração");
+  await shot(page, "16-painel-demo");
+  await page.goto(BASE + "/privacidade");
+  await page.waitForSelector("text=O que não registramos");
+  step("rastreamento: eventos só após o aceite; painel com a jornada; privacidade");
 
   await page.goto(BASE + "/conta");
   await page.click("text=Sobre");
