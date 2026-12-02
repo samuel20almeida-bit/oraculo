@@ -128,6 +128,9 @@ Sem configuração, o banco é um PostgreSQL embutido (PGlite) em `.data/pglite`
 Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `npm run db:migrate`.
 `vercel.json` fixa a região `gru1`. `/api/health` informa região e estado do banco.
 
+Endereço de produção: `https://projetooraculo.vercel.app`. O site envia `noindex` em todas as páginas
+(é um adereço de produção); para liberar a indexação, remova `robots` em `src/app/layout.tsx`.
+
 ### Comandos
 
 | Comando | O que faz |
