@@ -11,6 +11,40 @@ Toda combinação tem exatamente a mesma chance.
 *Minha conta → Sobre*. O aplicativo não faz nenhuma afirmação de previsão: mostra apenas operações e
 probabilidades matemáticas reais.
 
+## A página da campanha
+
+A raiz do site (`/`), para quem não tem sessão aberta, é a página comercial cenográfica de
+*ORÁCULO — A Revolução Laplace*, construída a partir do Manual Definitivo da Campanha:
+
+1. **Hero e VSL** — player com controles (reproduzir, pausar, posição, legendas, som ambiente, tela cheia,
+   salto por ato). Enquanto a VSL não é filmada, o player reproduz o **animatic do roteiro aprovado** em sete
+   atos (4:30), com a locução em legendas. Defina `NEXT_PUBLIC_VSL_URL` para tocar o vídeo final.
+2. **Projeto Laplace** — a origem ficcional, com a esfera se abrindo em camadas.
+3. **Conheça o ORÁCULO** — mockups animados de seis recursos.
+4. **A experiência** — os três passos de uso.
+5. **Acesso** — o valor do universo do filme, R$ 97,00.
+6. **A escolha** — pílula azul (*Voltar*) e vermelha (*Simular acesso — R$ 97,00*), com o mesmo peso.
+7. **Perguntas frequentes**, créditos e as oito referências documentais da VSL.
+
+`/acesso` é a tela de aquisição **cenográfica**: mostra dados sintéticos do personagem
+(`src/content/campanha.ts`), não tem nenhum campo de formulário, não chama gateway e não envia nada a
+servidor algum. Termina em "PROJETO LAPLACE / ACESSO SIMULADO CONFIRMADO" e leva ao aplicativo.
+
+### Modo de gravação
+
+Acrescente `?gravacao=1` à URL. As marcações de produção ("UNIVERSO LAPLACE / FICÇÃO", notas de adereço)
+somem da tela, e a tecla **G** abre o painel do diretor com estados predefinidos.
+
+| URL | Estado |
+|---|---|
+| `/?gravacao=1&cena=escolha` | abre já na seção (hero, projeto, oraculo, experiencia, acesso, escolha, faq) |
+| `/?gravacao=1&ato=5` | VSL posicionada no ato (1 a 7) |
+| `/?gravacao=1&recurso=historico` | mockup inicial (sequencia, simulacoes, assistente, historico, comparador, laboratorio) |
+| `/acesso?gravacao=1&estado=confirmado` | tela de acesso em resumo, processando (congelado) ou confirmado |
+
+No modo de gravação o protocolo de confirmação é fixo (`LPX-2204-AC97`), para continuidade entre tomadas.
+Com sessão aberta, `/?pagina=1` mostra a página em vez do aplicativo.
+
 ## A experiência
 
 Três áreas: **Início**, **Histórico** e **Minha conta**. O laboratório e os ajustes ficam dentro de Minha conta.

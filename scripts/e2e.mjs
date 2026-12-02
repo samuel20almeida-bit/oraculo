@@ -27,8 +27,66 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
+  // ── Jornada do personagem: página → VSL → oferta → acesso simulado → aplicativo ──
   await page.goto(BASE);
+  await page.waitForSelector("h1:has-text('Além dos limites do acaso.')");
+  assert.equal(await page.locator("main > section").count(), 7, "sete seções");
+  assert.ok((await page.locator("text=UNIVERSO LAPLACE / FICÇÃO >> visible=true").count()) > 0, "marcação de ficção visível");
+  await shot(page, "p1-pagina");
+  await page.click("[aria-label='Assistir à VSL']");
+  await page.waitForSelector("text=ATO I · O IMPOSSÍVEL");
+  await page.waitForSelector("text=22:04");
+  await page.click("[aria-label='Atos da VSL'] button >> nth=2");
+  await page.waitForSelector("text=ATO III · A DESCOBERTA");
+  await page.waitForSelector("text=1 em 10");
+  await shot(page, "p2-vsl-ato3", false);
+  await page.click("[aria-label='Atos da VSL'] button >> nth=4");
+  await page.waitForSelector("text=HORIZON — Combinação gerada.", { timeout: 20000 });
+  await page.click("[aria-label='Pausar'] >> nth=0");
+  await shot(page, "p3-vsl-ato5", false);
+  step("página da campanha: 7 seções; VSL reproduz, pausa e salta entre atos");
+
+  await page.click("[role=tab]:has-text('Comparador de resultados')");
+  await page.waitForSelector("text=números em comum");
+  await page.locator("#oraculo").scrollIntoViewIfNeeded();
+  await shot(page, "p4-conheca", false);
+  await page.locator("#escolha").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await shot(page, "p5-escolha", false);
+  const [azul, rubro] = await Promise.all(["Voltar", "Simular acesso"].map((t) => page.locator(`#escolha a:has-text('${t}')`).boundingBox()));
+  assert.equal(Math.round(azul.width), Math.round(rubro.width), "pílulas com o mesmo peso visual");
+  assert.equal(await page.locator("#faq a[target=_blank]").count(), 8, "oito referências com link");
+
+  await page.click("text=Simular acesso — R$ 97,00");
+  await page.waitForURL("**/acesso");
+  await page.waitForSelector("text=Ícaro Valente");
+  assert.equal(await page.locator("input, select, textarea").count(), 0, "nenhum campo de dados na tela de acesso");
+  await shot(page, "p6-acesso");
+  await page.click("button:has-text('Confirmar')");
+  await page.waitForSelector("text=Estabelecendo acesso");
+  await page.waitForSelector("text=ACESSO SIMULADO CONFIRMADO");
+  assert.ok(await page.isVisible("text=PROJETO LAPLACE"));
+  await page.waitForTimeout(900);
+  await shot(page, "p7-confirmado");
+  await page.click("text=Acessar o ORÁCULO");
   await page.waitForURL("**/entrar");
+  step("escolha → acesso simulado confirmado → aplicativo, sem nenhum campo de pagamento");
+
+  // Modo de gravação: sem marcações de produção, estados predefinidos pela URL e painel na tecla G.
+  await page.goto(BASE + "/?gravacao=1&cena=escolha");
+  await page.waitForSelector("#escolha");
+  assert.equal(await page.locator("text=UNIVERSO LAPLACE / FICÇÃO").count(), 0);
+  assert.ok((await page.evaluate(() => window.scrollY)) > 1000, "abre já posicionada na cena");
+  await page.keyboard.press("g");
+  await page.waitForSelector("text=MODO DE GRAVAÇÃO");
+  await shot(page, "p8-gravacao", false);
+  await page.goto(BASE + "/acesso?gravacao=1&estado=confirmado");
+  await page.waitForSelector("text=ACESSO SIMULADO CONFIRMADO");
+  assert.ok(await page.isVisible("text=LPX-2204-AC97"));
+  assert.equal(await page.locator("text=/cobrança/i").count(), 0);
+  step("modo de gravação: cena e estado pela URL, painel do diretor, protocolo fixo");
+
+  await page.goto(BASE + "/entrar");
   await shot(page, "01-entrar");
   await page.fill("#name", "Ada Laplace");
   await page.fill("#email", email);

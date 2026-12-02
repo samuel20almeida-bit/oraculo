@@ -25,7 +25,7 @@ Executado em 02/12/2026, Node 22, Next.js 16.4.
 ## 2. Testes
 
 - `npm test` → **36 de 36**.
-- `npm run e2e` → **9 de 9 fluxos**, três execuções seguidas, sem erros no console.
+- `npm run e2e` → **12 de 12 fluxos** (3 da página da campanha, 9 do aplicativo), sem erros no console.
 - `npm run typecheck`, `npm run lint`, `npm run build` → sem erros.
 
 ## 3. Valores conferidos
@@ -51,7 +51,20 @@ qui-quadrado abaixo do limite de p = 0,001.
 **Monte Carlo.** 50.000 simulações: média de acertos a menos de 0,02 da teórica (0,600); cada
 parcela observada a menos de 1 ponto percentual da teórica; reproduzível pela semente.
 
-## 4. O que não foi validado
+## 4. Página da campanha
+
+Conferido pelo e2e: sete seções; marcação de ficção visível; VSL reproduz, pausa e salta entre atos;
+as duas pílulas têm a mesma largura; oito referências com link; a tela de acesso não contém nenhum
+campo de formulário; a confirmação exibe "PROJETO LAPLACE / ACESSO SIMULADO CONFIRMADO" e leva ao
+aplicativo; no modo de gravação as marcações somem, a cena abre pela URL e o protocolo é fixo.
+
+O roteiro e as referências foram copiados do Manual Definitivo da Campanha v1.0; os links das fontes
+foram extraídos do PDF e **não foram abertos** para conferência.
+
+## 5. O que não foi validado
+- **VSL**: o player reproduz o animatic do roteiro; não existe vídeo filmado nem locução gravada.
+- **Assistente Oráculo e Comparador de resultados** aparecem como mockups na página, conforme o
+  briefing, mas não existem no protótipo do aplicativo.
 
 - **Som e vibração** foram implementados, mas não verificados em aparelho real: o navegador de teste
   não reproduz áudio nem vibra. Em iPhone, o Safari não oferece vibração para sites.
