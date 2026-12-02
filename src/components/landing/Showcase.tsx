@@ -6,12 +6,12 @@ import { COMBINATION_EXAMPLE } from "@/content/campanha";
 
 /** Seção 03: mockups animados do aplicativo, um por recurso. */
 const FEATURES = [
-  { id: "sequencia", icon: "simbolo", name: "Sequência Laplace", text: "Quatro estágios conduzem cada simulação, da validação das regras à revelação." },
-  { id: "simulacoes", icon: "icones/simulacoes", name: "Simulações matemáticas", text: "O espaço de possibilidades e a probabilidade de cada resultado, calculados com exatidão." },
-  { id: "assistente", icon: "icones/assistente", name: "Assistente Oráculo", text: "Explica cada número em linguagem simples." },
-  { id: "historico", icon: "icones/historico", name: "Histórico", text: "Cada combinação fica registrada com data, identificador e probabilidade." },
-  { id: "comparador", icon: "icones/comparador", name: "Comparador de resultados", text: "Coloca duas simulações lado a lado e mostra o que têm em comum." },
-  { id: "laboratorio", icon: "icones/analise-estatistica", name: "Laboratório de probabilidades", text: "Milhares de simulações para ver a teoria acontecer." },
+  { id: "sequencia", icon: "simbolo", name: "Sequência Laplace", text: "Quatro estágios. Você assiste a máquina pensar." },
+  { id: "simulacoes", icon: "icones/simulacoes", name: "Simulações matemáticas", text: "Quantas combinações existem? O número exato, na sua tela." },
+  { id: "assistente", icon: "icones/assistente", name: "Assistente Oráculo", text: "Pergunte o que quiser. Ele responde sem fórmula." },
+  { id: "historico", icon: "icones/historico", name: "Histórico", text: "Tudo o que você simulou fica guardado, com data e código." },
+  { id: "comparador", icon: "icones/comparador", name: "Comparador de resultados", text: "Duas combinações lado a lado. Veja o que elas têm em comum." },
+  { id: "laboratorio", icon: "icones/analise-estatistica", name: "Laboratório de probabilidades", text: "Vinte mil simulações em segundos. A teoria acontecendo na sua frente." },
 ] as const;
 type FeatureId = (typeof FEATURES)[number]["id"];
 

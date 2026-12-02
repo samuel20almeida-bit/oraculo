@@ -62,9 +62,20 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="hero" className="mx-auto max-w-[1120px] scroll-mt-16 px-6 pb-24 pt-14 text-center sm:pt-20">
           <FictionMark recording={recording} className="lg:hidden" />
           <h1 className="mt-4 text-[2.75rem] font-light leading-[1.08] tracking-tight sm:text-[4rem]">Além dos limites do acaso.</h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-mute">Uma experiência digital para explorar os limites da inteligência artificial.</p>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-mute">Você escolhe seis números. A gente te mostra tudo o que existe por trás deles.</p>
           <div className="mx-auto mt-10 max-w-4xl">
             <VslPlayer videoUrl={videoUrl} startAct={act} showNote={!recording} />
+          </div>
+          <div className="scroll-in mx-auto mt-24 max-w-xl space-y-5 text-left text-xl font-light leading-relaxed text-mute sm:text-2xl">
+            <p>
+              <span className="text-ivory">Você já fez isso.</span> Os aniversários da família. A placa do primeiro carro. Os
+              mesmos seis números, toda semana, há anos.
+            </p>
+            <p>
+              Você sabe que é sorte. E mesmo assim, toda vez que confere o resultado, fica aquela pergunta:{" "}
+              <span className="text-ivory">e se desse pra saber?</span>
+            </p>
+            <p>Essa pergunta não é só sua. Ela tem mais de duzentos anos.</p>
           </div>
         </section>
 
@@ -83,6 +94,11 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
                 </figcaption>
               </figure>
               <div className="scroll-in space-y-5 text-lg leading-relaxed text-mute">
+                <p>
+                  Em 1814, um matemático francês imaginou uma inteligência que conhecesse a posição de cada coisa no
+                  universo. Para ela, nada seria incerto. <span className="text-ivory">No universo do filme, alguém resolveu
+                  construir essa inteligência.</span>
+                </p>
                 <p>
                   Imagine dez caixas. Apenas uma contém o objeto que você procura. Sem nenhuma informação, todas parecem
                   igualmente possíveis.
@@ -123,7 +139,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         {/* 04 — A EXPERIÊNCIA */}
         <section id="experiencia" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="A experiência." lead="Três passos. Nenhum conhecimento técnico." />
+            <SectionTitle title="Leva menos de um minuto." lead="Três passos. Nenhum conhecimento técnico." />
             <ol className="grid gap-4 md:grid-cols-3">
               <li className="scroll-in panel flex flex-col">
                 <p className="num text-sm text-gold">1</p>
@@ -177,12 +193,12 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         {/* 05 — ACESSO FICCIONAL */}
         <section id="acesso" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="Uma experiência acessível." lead="No universo Laplace, o acesso à plataforma foi estabelecido em um único valor." />
+            <SectionTitle title="Durante décadas, isso ficou trancado em laboratório." lead="No universo Laplace, o acesso custa um único valor." />
             <div className="scroll-in panel mx-auto max-w-md p-8 text-center">
               <p className="text-mute">Acesso à experiência ORÁCULO</p>
-              <p className="num mt-3 text-6xl font-light tracking-tight">{ACCESS_PRICE}</p>
+              <p className="num mt-3 whitespace-nowrap text-5xl font-light tracking-tight sm:text-6xl">{ACCESS_PRICE}</p>
               <ul className="mt-7 space-y-2.5 text-left text-mute">
-                {["Sequência Laplace completa", "Simulações em nove modalidades", "Histórico com identificador de cada experimento", "Laboratório de probabilidades"].map((x) => (
+                {["A Sequência Laplace, do primeiro estágio à revelação", "Simulações em nove modalidades", "Seu histórico, com data e código de cada experimento", "O laboratório, para ver a teoria acontecer"].map((x) => (
                   <li key={x} className="flex items-start gap-3"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{x}</li>
                 ))}
               </ul>
@@ -198,6 +214,9 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="escolha" className="scroll-mt-16 border-t border-line/60 px-6 py-28">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="scroll-in text-[2rem] font-light leading-tight tracking-tight sm:text-5xl">Agora, você tem duas escolhas.</h2>
+            <p className="scroll-in mx-auto mt-5 max-w-lg text-lg text-mute">
+              Você pode fechar esta página e continuar jogando os mesmos números. Ou pode ver o que existe por trás deles.
+            </p>
             {/* Render oficial das cápsulas: vermelha à esquerda, azul à direita. Cada cápsula também é clicável. */}
             <div className="scroll-in relative mx-auto mt-6 max-w-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,7 +226,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
             </div>
             <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-8">
               <div className="flex flex-col">
-                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base">Simular acesso — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></Link>
+                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base"><span>Simular acesso — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></span></Link>
                 <p className="mt-4 text-sm text-mute sm:text-base">A pílula vermelha abre as portas do universo Laplace.</p>
               </div>
               <div className="flex flex-col">
