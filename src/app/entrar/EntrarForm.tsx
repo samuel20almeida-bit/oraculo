@@ -1,0 +1,53 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { api } from "@/lib/format";
+
+export function EntrarForm() {
+  const router = useRouter();
+  const [mode, setMode] = useState<"login" | "register">("register");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setBusy(true);
+    setError(null);
+    try {
+      await api(`/api/auth/${mode}`, { method: "POST", body: Object.fromEntries(f) });
+      router.replace("/");
+      router.refresh();
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-9 space-y-4">
+      {mode === "register" && (
+        <div>
+          <label className="label" htmlFor="name">Nome</label>
+          <input className="field" id="name" name="name" autoComplete="name" required minLength={2} />
+        </div>
+      )}
+      <div>
+        <label className="label" htmlFor="email">E-mail</label>
+        <input className="field" id="email" name="email" type="email" autoComplete="email" required />
+      </div>
+      <div>
+        <label className="label" htmlFor="password">Senha</label>
+        <input className="field" id="password" name="password" type="password" required minLength={mode === "register" ? 8 : 1}
+          autoComplete={mode === "register" ? "new-password" : "current-password"} />
+        {mode === "register" && <p className="mt-1.5 text-sm text-mute">Ao menos 8 caracteres.</p>}
+      </div>
+      {error && <p role="alert" className="text-rubro">{error}</p>}
+      <button className="btn btn-gold w-full" disabled={busy}>{mode === "register" ? "Criar conta" : "Entrar"}</button>
+      <button type="button" className="w-full py-2 text-mute underline-offset-4 hover:text-ivory hover:underline"
+        onClick={() => { setMode(mode === "register" ? "login" : "register"); setError(null); }}>
+        {mode === "register" ? "Já tenho conta" : "Criar uma conta"}
+      </button>
+    </form>
+  );
+}
