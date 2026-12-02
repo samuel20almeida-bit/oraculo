@@ -226,7 +226,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
             </div>
             <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-8">
               <div className="flex flex-col">
-                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base"><span>Simular acesso — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></span></Link>
+                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base"><span>Explorar — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></span></Link>
                 <p className="mt-4 text-sm text-mute sm:text-base">A pílula vermelha abre as portas do universo Laplace.</p>
               </div>
               <div className="flex flex-col">

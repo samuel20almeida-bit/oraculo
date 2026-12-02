@@ -53,12 +53,12 @@ try {
   await page.locator("#escolha").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await shot(page, "p5-escolha", false);
-  const [azul, rubro] = await Promise.all(["Voltar", "Simular acesso"].map((t) => page.locator(`#escolha a.btn:has-text('${t}')`).boundingBox()));
+  const [azul, rubro] = await Promise.all(["Voltar", "Explorar"].map((t) => page.locator(`#escolha a.btn:has-text('${t}')`).boundingBox()));
   assert.deepEqual([Math.round(azul.width), Math.round(azul.height)], [Math.round(rubro.width), Math.round(rubro.height)], "escolhas com o mesmo peso visual");
   assert.ok(await page.isVisible("text=Cada consulta, um registro."));
   assert.equal(await page.locator("#faq a[target=_blank]").count(), 8, "oito referências com link");
 
-  await page.click("#escolha a.btn:has-text('Simular acesso')");
+  await page.click("#escolha a.btn:has-text('Explorar')");
   await page.waitForURL("**/acesso");
   await page.waitForSelector("text=Ícaro Valente");
   assert.equal(await page.locator("input, select, textarea").count(), 0, "nenhum campo de dados na tela de acesso");

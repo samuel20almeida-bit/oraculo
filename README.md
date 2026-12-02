@@ -23,7 +23,7 @@ A raiz do site (`/`), para quem não tem sessão aberta, é a página comercial 
 3. **Conheça o ORÁCULO** — mockups animados de seis recursos.
 4. **A experiência** — os três passos de uso.
 5. **Acesso** — o valor do universo do filme, R$ 97,00.
-6. **A escolha** — pílula azul (*Voltar*) e vermelha (*Simular acesso — R$ 97,00*), com o mesmo peso.
+6. **A escolha** — pílula azul (*Voltar*) e vermelha (*Explorar — R$ 97,00*), com o mesmo peso.
 7. **Perguntas frequentes**, créditos e as oito referências documentais da VSL.
 
 As artes (capa da VSL, núcleo em camadas, smartphone, cápsulas), os logos em SVG e os ícones vêm do

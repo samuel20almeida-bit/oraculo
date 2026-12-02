@@ -160,7 +160,7 @@ export const FAQ = [
   { q: "O que é o Projeto Laplace?", a: "É a origem ficcional da tecnologia: uma pesquisa imaginária que teria descoberto a Reconstrução Causal. Os sete núcleos (Laplace, Chronos, Athena, Quantum, Horizon, Veritas e Evolution) são papéis do roteiro e da interface, não sistemas reais." },
   { q: "O que o aplicativo calcula de verdade?", a: "A matemática é real: a quantidade de combinações possíveis, C(n, k), a probabilidade teórica de cada resultado e a posição da combinação gerada entre todas as possíveis. O laboratório repete milhares de simulações para mostrar como a distribuição observada se aproxima da teórica." },
   { q: "Quais são os limites das simulações?", a: "Uma simulação descreve o acaso; não o reduz. Conhecer a probabilidade de um resultado não aumenta a chance de ele acontecer, e resultados passados não trazem informação sobre os próximos." },
-  { q: "O que acontece ao simular o acesso?", a: "Nada é cobrado. O valor de R$ 97,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
+  { q: "O que acontece se eu escolher Explorar?", a: "Nada é cobrado. O valor de R$ 97,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
 ];
 
 /** Dados sintéticos do personagem, usados na tela de acesso. Não correspondem a nenhuma pessoa. */
