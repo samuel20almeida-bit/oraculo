@@ -25,7 +25,7 @@ export async function migrate(db: Db): Promise<string[]> {
   for (const f of files) {
     if (applied.has(f)) continue;
     await db.exec(fs.readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
-    await db.query(`insert into _oraculo_migrations (name) values ($1)`, [f]);
+    await db.query(`insert into _oraculo_migrations (name) values ($1) on conflict do nothing`, [f]);
     ran.push(f);
   }
   return ran;
@@ -46,7 +46,7 @@ export async function createPgliteDb(dataDir?: string): Promise<Db> {
 
 async function createPostgresDb(url: string): Promise<Db> {
   const { Pool } = await import("pg");
-  const pool = new Pool({ connectionString: url, max: 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
+  const pool = new Pool({ connectionString: url, max: process.env.VERCEL ? 2 : 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
   return {
     driver: "postgres",
     query: async <T>(sql: string, params?: unknown[]) => ({ rows: (await pool.query(sql, params)).rows as T[] }),
@@ -65,6 +65,10 @@ export function getDb(): Promise<Db> {
         const db = await createPostgresDb(url);
         if (process.env.ORACULO_AUTO_MIGRATE === "1") await migrate(db);
         return db;
+      }
+      if (process.env.VERCEL) {
+        // Em serverless o disco é efêmero: sem PostgreSQL externo os registros se perderiam.
+        throw new Error("DATABASE_URL não configurado: em produção serverless é obrigatório um PostgreSQL externo.");
       }
       const db = await createPgliteDb(process.env.ORACULO_DATA_DIR ?? path.join(process.cwd(), ".data", "pglite"));
       await migrate(db);
