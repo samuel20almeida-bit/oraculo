@@ -9,7 +9,7 @@ interface Props {
   animate?: boolean;
 }
 
-/** Exibe as dezenas de um jogo como anéis orbitais finos. */
+/** Exibe as dezenas de um jogo como placas em grafite com luz champanhe. */
 export function Dezenas({ modality, game, drawn, animate, animateFrom = 0 }: Props) {
   let k = 0;
   return (
@@ -20,7 +20,7 @@ export function Dezenas({ modality, game, drawn, animate, animateFrom = 0 }: Pro
         return (
           <div key={p.id}>
             {i > 0 && <p className="mb-1.5 text-sm text-mute">{p.label}</p>}
-            <ul className={`flex flex-wrap ${compact ? "gap-1.5" : "gap-2"}`} aria-label={p.label}>
+            <ul className={`flex flex-wrap gap-1.5`} aria-label={p.label}>
               {game[i].map((n) => {
                 const hit = hitSet?.has(n);
                 const delay = animateFrom + k++ * (compact ? 18 : 70);
@@ -29,9 +29,9 @@ export function Dezenas({ modality, game, drawn, animate, animateFrom = 0 }: Pro
                   <li
                     key={n}
                     style={animate ? { animationDelay: `${delay}ms` } : undefined}
-                    className={`num flex items-center justify-center rounded-full border ${animate ? "dezena-in" : ""} ${
-                      p.valueLabels ? "h-11 px-4 text-base" : compact ? "h-9 w-9 text-sm" : "h-12 w-12 text-xl font-light"
-                    } ${hit ? "border-gold bg-gold font-medium text-obsidian" : i === 0 ? "border-gold/60 text-ivory" : "border-line text-gold"}`}
+                    className={`dezena ${animate ? "dezena-in" : ""} ${hit ? "dezena-hit" : i === 0 ? "text-ivory" : "text-gold"} ${
+                      p.valueLabels ? "h-12 px-4 font-sans text-base" : compact ? "h-9 w-9 text-sm" : "h-12 w-11 text-xl"
+                    }`}
                   >
                     {text}
                     {hit && <span className="sr-only"> (acerto)</span>}

@@ -55,12 +55,12 @@ export function BudgetForm({ initial }: { initial: BudgetStatus }) {
             onChange={(e) => { setLimit(e.target.value); setState("idle"); }} />
         </div>
         <label className="flex cursor-pointer items-start gap-3">
-          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#d9bc75]" checked={block} onChange={(e) => { setBlock(e.target.checked); setState("idle"); }} />
+          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#00c981]" checked={block} onChange={(e) => { setBlock(e.target.checked); setState("idle"); }} />
           <span>Bloquear consultas que ultrapassem o limite
             <span className="block text-sm text-mute">Desligado, o ORÁCULO apenas avisa.</span></span>
         </label>
         {error && <p role="alert" className="text-rubro">{error}</p>}
-        <button className="btn btn-gold" disabled={state === "busy"}>{state === "saved" ? "Orçamento salvo" : "Salvar orçamento"}</button>
+        <button className="btn btn-primary" disabled={state === "busy"}>{state === "saved" ? "Orçamento salvo" : "Salvar orçamento"}</button>
       </form>
 
       <p className="text-sm text-mute">

@@ -66,13 +66,14 @@ export function Revelacao({ prediction: p, modality: m, play, drawPassed }: { pr
 
       <header>
         <EnvBadge environment={p.environment} />
-        <h1 className="mt-3 text-3xl font-light">{m.name} <span className="num text-mute">nº {p.contest_number}</span></h1>
+        <p className="mt-4 text-sm text-mute">{real ? "Resultado da simulação" : "Previsão no universo simulado"}</p>
+        <h1 className="text-3xl font-light">{m.name} <span className="num text-mute">nº {p.contest_number}</span></h1>
         <p className="mt-1 text-mute">
           {real ? "Sorteio" : "Sorteio simulado"} em {dateLong(p.draw_at)}
         </p>
       </header>
 
-      <p className={`rounded-2xl border px-4 py-3 text-[0.95rem] leading-snug ${real ? "border-azul/40" : "border-rubro/40"}`}>{p.meta.disclaimer}</p>
+      <p className={`rounded-xl border border-line bg-surface px-4 py-3 text-[0.95rem] leading-snug`}>{p.meta.disclaimer}</p>
 
       {!playing && (
         <ol className="space-y-3">
@@ -94,10 +95,12 @@ export function Revelacao({ prediction: p, modality: m, play, drawPassed }: { pr
         </ol>
       )}
 
+      <p className="confirm">Registro salvo</p>
+
       <div className="flex flex-wrap gap-2">
-        <button className="btn btn-gold" onClick={copy}>{copied ? "Jogos copiados" : "Copiar jogos"}</button>
-        <Link href="/consulta" className="btn btn-line">Nova consulta</Link>
-        <Link href="/historico" className="btn btn-line">Ver histórico</Link>
+        <button className="btn btn-primary" onClick={copy}>{copied ? "Jogos copiados" : "Copiar jogos"}</button>
+        <Link href="/consulta" className="btn btn-secondary">Nova simulação</Link>
+        <Link href="/historico" className="btn btn-secondary">Ver histórico</Link>
       </div>
 
       <section className="panel space-y-3" aria-labelledby="apuracao">
@@ -123,7 +126,7 @@ export function Revelacao({ prediction: p, modality: m, play, drawPassed }: { pr
         ) : !real ? (
           <>
             <p className="text-mute">O concurso simulado está aberto. Avance o relógio do simulador para executar o sorteio e conferir a previsão.</p>
-            <button className="btn btn-line" disabled={busy} onClick={() => resolve()}>{busy ? "Executando…" : "Executar o sorteio simulado"}</button>
+            <button className="btn btn-secondary" disabled={busy} onClick={() => resolve()}>{busy ? "Executando…" : "Executar o sorteio simulado"}</button>
           </>
         ) : !drawPassed ? (
           <p className="text-mute">Aguardando o sorteio. Depois dele, volte aqui para registrar o resultado oficial e comparar com o acaso.</p>
@@ -138,7 +141,7 @@ export function Revelacao({ prediction: p, modality: m, play, drawPassed }: { pr
                 <input className="field num" id={`d${d}-${pool.id}`} name={`d${d}-${pool.id}`} inputMode="numeric" placeholder="Separados por espaço" />
               </div>
             )))}
-            <button className="btn btn-line" disabled={busy}>{busy ? "Apurando…" : "Apurar concurso"}</button>
+            <button className="btn btn-secondary" disabled={busy}>{busy ? "Apurando…" : "Apurar concurso"}</button>
           </form>
         )}
         {error && <p role="alert" className="text-rubro">{error}</p>}

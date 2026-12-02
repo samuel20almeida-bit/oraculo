@@ -50,7 +50,7 @@ Central de comando · Seleção da modalidade · Seleção do concurso · Consul
 (Sequência Laplace) · Histórico · Laboratório estatístico · Controle de orçamento · Conta.
 
 A **Sequência Laplace** (inicialização → processamento → convergência → revelação) dura cerca de 5 s,
-pode ser pulada a qualquer momento ("Ver dezenas agora"), desligada na conta, e respeita
+pode ser pulada a qualquer momento ("Mostrar agora"), desligada na conta, e respeita
 `prefers-reduced-motion`. As linhas exibidas são as etapas reais do registro, já concluídas no servidor.
 
 ## Modalidades

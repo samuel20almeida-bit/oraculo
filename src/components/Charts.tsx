@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 const W = 560, H = 240, M = { l: 52, r: 16, t: 20, b: 44 };
-const INK = "#f4f2ea", MUTE = "#9a9c93", GRID = "#232b27", GOLD = "#d9bc75";
+const INK = "#f4f2ea", MUTE = "#a1a1a1", GRID = "#282828", GOLD = "#d9bc75";
 
 function ticks(min: number, max: number, n = 4): number[] {
   const step = (max - min) / n;
@@ -56,7 +56,7 @@ export function LineChart({ points, xLabel, yLabel, formatX, formatY, title }: {
         {h && (
           <>
             <line x1={sx(h.x)} x2={sx(h.x)} y1={M.t} y2={H - M.b} stroke={INK} strokeOpacity=".35" />
-            <circle cx={sx(h.x)} cy={sy(h.y)} r="5" fill={GOLD} stroke="#0f1412" strokeWidth="2" />
+            <circle cx={sx(h.x)} cy={sy(h.y)} r="5" fill={GOLD} stroke="#141414" strokeWidth="2" />
           </>
         )}
       </svg>

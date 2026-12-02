@@ -38,7 +38,7 @@ try {
   step("conta criada e central de comando carregada");
 
   // Consulta no mundo real: modalidade → concurso → consulta.
-  await page.click("text=Consultar o ORÁCULO");
+  await page.click("main >> text=Nova simulação");
   await page.waitForURL("**/consulta");
   await shot(page, "03-modalidade");
   await page.click("button:has-text('Mega-Sena')");
@@ -48,7 +48,7 @@ try {
   await page.click("text=Continuar");
   await page.click("[aria-label='Um jogo a menos']");
   await shot(page, "05-consulta");
-  await page.click("text=Revelar dezenas");
+  await page.click("text=Gerar combinações");
   await page.waitForURL("**/revelacao/**");
   await page.waitForSelector("text=Processamento");
   await page.waitForTimeout(1500);
@@ -67,6 +67,7 @@ try {
     assert.ok(g.every((n) => n >= 1 && n <= 60));
   }
   assert.ok(await page.isVisible("text=Combinação simulada"));
+  assert.ok(await page.isVisible("text=Registro salvo"));
   assert.ok(await page.isVisible("text=Não há vantagem preditiva comprovada"));
   step(`mundo real: ${realGames.map((g) => g.join("-")).join(" | ")} (simulação, Mega-Sena nº 2950)`);
 
@@ -76,13 +77,16 @@ try {
   await page.click("button:has-text('Lotofácil')");
   await page.waitForSelector("text=Sorteio simulado previsto");
   await page.click("text=Continuar");
+  // Um único jogo (a trajetória central): assim o veredito não depende dos jogos complementares aleatórios.
+  await page.click("[aria-label='Um jogo a menos']");
+  await page.click("[aria-label='Um jogo a menos']");
   await shot(page, "09-consulta-ficcional");
-  await page.click("text=Revelar dezenas");
+  await page.click("text=Gerar combinações");
   await page.waitForURL("**/revelacao/**");
-  await page.click("text=Ver dezenas agora");
+  await page.click("text=Mostrar agora");
   await page.waitForSelector("text=Jogo 01");
   assert.ok(await page.isVisible("text=Previsão ficcional"));
-  step("universo Laplace: Sequência Laplace interrompida com 'Ver dezenas agora'");
+  step("universo Laplace: Sequência Laplace interrompida com 'Mostrar agora'");
   await page.click("text=Executar o sorteio simulado");
   await page.waitForSelector("text=15 de 15 acertos");
   await page.waitForTimeout(400);
@@ -128,7 +132,7 @@ try {
   await page.fill("#numero", "7000");
   await page.click("text=Continuar");
   await page.waitForSelector("text=Ultrapassa o que resta");
-  assert.ok(await page.isDisabled("text=Revelar dezenas"));
+  assert.ok(await page.isDisabled("text=Gerar combinações"));
   step("orçamento: consulta acima do limite bloqueada");
 
   // Conta: desligar a animação e sair.
@@ -157,7 +161,7 @@ try {
   await d.fill("#password", "senha-de-teste-123");
   await d.click("button:has-text('Entrar')");
   await d.waitForURL(BASE + "/");
-  await d.waitForSelector("text=Últimas consultas");
+  await d.waitForSelector("text=Últimas simulações");
   await shot(d, "18-desktop-central");
   await d.click("nav >> text=Laboratório");
   await d.waitForSelector("text=Versões de modelos");
@@ -171,7 +175,7 @@ try {
   await d.click("button:has-text('Lotomania')");
   await d.waitForSelector("text=Sorteio simulado previsto");
   await d.click("text=Continuar");
-  await d.click("text=Revelar dezenas");
+  await d.click("text=Gerar combinações");
   await d.waitForSelector("text=Jogo 01");
   assert.equal(await d.locator("ol > li.panel").first().locator("ul[aria-label='Dezenas'] li").count(), 50);
   await shot(d, "20-desktop-lotomania");

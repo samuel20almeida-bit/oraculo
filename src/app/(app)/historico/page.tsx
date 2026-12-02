@@ -26,7 +26,8 @@ export default async function HistoricoPage() {
         {perf.map((s) => <PerformanceCard key={s.environment} s={s} />)}
       </div>
 
-      <p className={`rounded-2xl border px-4 py-3 ${ledger.ok ? "border-line text-mute" : "border-rubro text-rubro"}`}>
+      <p className={`flex items-start gap-3 rounded-xl border bg-surface px-4 py-3 ${ledger.ok ? "border-line text-ivory" : "border-rubro text-rubro"}`}>
+        {ledger.ok && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-verde" aria-hidden="true" />}
         {ledger.ok
           ? `Integridade verificada agora: ${ledger.records} registro(s), cadeia de hashes íntegra.`
           : `Integridade violada no registro ${ledger.brokenAt}. Os dados foram alterados fora do ORÁCULO.`}
@@ -35,7 +36,7 @@ export default async function HistoricoPage() {
       {records.length === 0 ? (
         <div className="panel">
           <p className="text-mute">Nenhuma combinação registrada.</p>
-          <Link href="/consulta" className="btn btn-gold mt-4">Consultar o ORÁCULO</Link>
+          <Link href="/consulta" className="btn btn-primary mt-4">Nova simulação</Link>
         </div>
       ) : (
         <ul className="space-y-3">
@@ -43,7 +44,7 @@ export default async function HistoricoPage() {
             const m = getModality(p.modality_id);
             return (
               <li key={p.id}>
-                <Link href={`/revelacao/${p.id}`} className="panel block hover:border-gold-deep">
+                <Link href={`/revelacao/${p.id}`} className="panel block hover:border-gold">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-lg">{m.name} <span className="num text-mute">nº {p.contest_number}</span></span>
                     <EnvBadge environment={p.environment} />

@@ -43,7 +43,7 @@ export function EntrarForm() {
         {mode === "register" && <p className="mt-1.5 text-sm text-mute">Ao menos 8 caracteres.</p>}
       </div>
       {error && <p role="alert" className="text-rubro">{error}</p>}
-      <button className="btn btn-gold w-full" disabled={busy}>{mode === "register" ? "Criar conta" : "Entrar"}</button>
+      <button className="btn btn-primary w-full" disabled={busy}>{mode === "register" ? "Criar conta" : "Entrar"}</button>
       <button type="button" className="w-full py-2 text-mute underline-offset-4 hover:text-ivory hover:underline"
         onClick={() => { setMode(mode === "register" ? "login" : "register"); setError(null); }}>
         {mode === "register" ? "Já tenho conta" : "Criar uma conta"}

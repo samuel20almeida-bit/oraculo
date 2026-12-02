@@ -73,6 +73,15 @@ toda escrita; limite de tentativas em login, cadastro e laboratório.
 
 ## Identidade visual
 
-Obsidiana `#090C0B`, ouro champanhe `#D9BC75`, marfim `#F4F2EA`; azul e vermelho só para distinguir os
-ambientes (sempre acompanhados de texto). Tipografia geométrica Jost. Dezenas como anéis orbitais finos.
+Segue o **Brand Kit ORÁCULO 2.0** (Dark Tech Minimalism); os tokens estão em `src/app/globals.css`.
+
+| Item | Aplicação |
+|---|---|
+| Cores | Obsidiana `#050505` (fundo), grafite `#141414` (cartões), contorno `#282828`, marfim `#F4F2EA` (texto e ação principal), cinza `#A1A1A1`, ouro champanhe `#D9BC75` (marca, foco, contornos) |
+| Sinais | Verde `#00C981` só para confirmação; azul `#2594EF` e vermelho `#F0444C` só para os dois caminhos (mundo real / universo Laplace) e erros — sempre com rótulo |
+| Tipografia | Open Sans (títulos 300–400, corpo 400, botões 600); DejaVu Sans Mono para números, códigos e datas |
+| Marca | Arquivos do kit em `public/brand/` (extraídos do PDF em PNG); o lettering nunca é recriado com fonte |
+| Componentes | Ação principal em marfim, secundária com contorno em ouro, confirmação com rótulo + sinal; raio 16 px (cartão) e 12 px (botão); alvo de toque ≥ 44 px; transições de 180 ms |
+| Direção de arte | A esfera (`src/components/Sphere.tsx`, SVG) é a protagonista do início e da Sequência Laplace: núcleo intacto → órbitas → abertura em camadas → revelação |
+
 Sem barras de progresso falsas, sem indicador de "precisão", sem contagem regressiva, confete ou sequência de dias.

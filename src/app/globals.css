@@ -1,20 +1,22 @@
 @import "tailwindcss";
-@import "@fontsource-variable/jost";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/open-sans";
+@import "@fontsource/dejavu-mono/400.css";
 
+/* Brand Kit ORÁCULO 2.0 — Dark Tech Minimalism */
 @theme {
-  --color-obsidian: #090c0b;
-  --color-surface: #0f1412;
-  --color-raised: #161c19;
-  --color-gold: #d9bc75;
-  --color-gold-deep: #a88f52;
+  --color-obsidian: #050505;
+  --color-surface: #141414;
+  --color-raised: #1c1c1c;
+  --color-line: #282828;
   --color-ivory: #f4f2ea;
-  --color-mute: #9a9c93;
-  --color-line: #232b27;
-  --color-azul: #6c9bff;
-  --color-rubro: #f0575b;
-  --font-sans: "Jost Variable", "Century Gothic", "Futura", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-mute: #a1a1a1;
+  --color-gold: #d9bc75;
+  --color-gold-deep: #8d6a29;
+  --color-verde: #00c981;
+  --color-azul: #2594ef;
+  --color-rubro: #f0444c;
+  --font-sans: "Open Sans Variable", "Open Sans", system-ui, sans-serif;
+  --font-mono: "DejaVu Mono", "DejaVu Sans Mono", ui-monospace, monospace;
 }
 
 html { background: var(--color-obsidian); color-scheme: dark; }
@@ -22,57 +24,80 @@ body {
   background: var(--color-obsidian);
   color: var(--color-ivory);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--color-gold); color: var(--color-obsidian); }
-h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
-.num { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; line-height: 1.2; }
+h1 { font-weight: 300; }
+/* Números, códigos e carimbos de tempo usam a fonte monoespaçada do kit. */
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
 @layer components {
-  .panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 20px; padding: 1.25rem; }
+  .panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 16px; padding: 1.25rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    min-height: 48px; padding: 0 1.4rem; border-radius: 999px; font-weight: 500; font-size: 1rem;
-    transition: background-color .15s, border-color .15s, color .15s; cursor: pointer;
+    min-height: 48px; padding: 0 1.4rem; border-radius: 12px; font-weight: 600; font-size: 1rem;
+    transition: background-color .18s, border-color .18s, color .18s, opacity .18s; cursor: pointer;
   }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .btn-gold { background: var(--color-gold); color: var(--color-obsidian); }
-  .btn-gold:hover:not(:disabled) { background: #e6cd8f; }
-  .btn-line { border: 1px solid var(--color-line); color: var(--color-ivory); }
-  .btn-line:hover:not(:disabled) { border-color: var(--color-gold-deep); }
+  /* Ação principal: marfim. */
+  .btn-primary { background: var(--color-ivory); color: var(--color-obsidian); }
+  .btn-primary:hover:not(:disabled) { background: #ffffff; }
+  /* Ação secundária: contorno em ouro. */
+  .btn-secondary { border: 1px solid var(--color-gold); color: var(--color-ivory); background: var(--color-obsidian); }
+  .btn-secondary:hover:not(:disabled) { background: var(--color-surface); }
   .field {
     width: 100%; min-height: 48px; padding: 0 1rem; border-radius: 12px;
     background: var(--color-obsidian); border: 1px solid var(--color-line); color: var(--color-ivory);
+    transition: border-color .18s;
   }
-  .field:focus { border-color: var(--color-gold-deep); outline: none; }
+  .field:focus { border-color: var(--color-gold); outline: none; }
   .label { display: block; font-size: .875rem; color: var(--color-mute); margin-bottom: .4rem; }
   .hash { font-family: var(--font-mono); font-size: .75rem; word-break: break-all; color: var(--color-mute); }
+  /* Confirmação: rótulo + sinal verde. */
+  .confirm {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 1rem;
+    border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-obsidian); font-weight: 600;
+  }
+  .confirm::before { content: ""; width: .7rem; height: .7rem; border-radius: 999px; background: var(--color-verde); }
+  /* Dezena: placa em grafite com luz champanhe na base. */
+  .dezena {
+    display: flex; align-items: center; justify-content: center; border-radius: 10px;
+    font-family: var(--font-mono); letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #1a1a1a, #0c0c0c); border: 1px solid var(--color-line);
+    box-shadow: inset 0 -1px 0 rgb(217 188 117 / .55), 0 6px 14px -8px rgb(217 188 117 / .35);
+  }
+  .dezena-hit { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-obsidian); box-shadow: none; }
 }
 
-/* ── Sequência Laplace ───────────────────────────────────────────── */
-@keyframes nucleus-pulse { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
+/* ── Esfera e Sequência Laplace ──────────────────────────────────── */
+@keyframes rim-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes line-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes dezena-in { from { opacity: 0; transform: translateY(14px) scale(.9); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes flare { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(3.2); } }
+@keyframes dezena-in { from { opacity: 0; transform: translateY(12px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes flare { 0% { opacity: 0; transform: scale(.3); } 40% { opacity: .85; } 100% { opacity: 0; transform: scale(3); } }
 
-.seq-nucleus { transform-origin: center; transform-box: fill-box; animation: nucleus-pulse 1.8s ease-in-out infinite; }
-.seq-orbit { transform-origin: 160px 160px; opacity: 0; transition: opacity .6s, transform 1s cubic-bezier(.6, 0, .2, 1); }
-.seq-orbit > g { transform-origin: 160px 160px; animation: orbit-spin linear infinite; }
-[data-stage="1"] .seq-orbit, [data-stage="2"] .seq-orbit { opacity: 1; }
-[data-stage="2"] .seq-orbit { transform: scale(.35); opacity: .5; }
-.seq-pole { transition: transform 1.1s cubic-bezier(.7, 0, .2, 1), opacity .5s; opacity: 0; }
-[data-stage="1"] .seq-pole { opacity: 1; }
-[data-stage="2"] .seq-pole { opacity: 1; transform: translate(var(--to-x), 0); }
-.seq-flare { transform-origin: center; transform-box: fill-box; opacity: 0; }
-[data-stage="3"] .seq-flare { animation: flare .9s ease-out forwards; }
-.seq-line { animation: line-in .35s ease-out both; }
-.dezena-in { animation: dezena-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.sphere-rim { animation: rim-breathe 3.6s ease-in-out infinite; }
+.sphere-orbit { transform-origin: 200px 200px; transition: opacity .6s, transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+.sphere-orbit > g { transform-origin: 200px 200px; }
+.sphere-body, .sphere-shell { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1), opacity .7s; }
+.sphere-shell { opacity: 0; }
+.sphere-flare { transform-origin: center; transform-box: fill-box; opacity: 0; }
+
+[data-stage="1"] .sphere-orbit > g, [data-stage="2"] .sphere-orbit > g { animation: orbit-spin 9s linear infinite; }
+[data-stage="2"] .sphere-orbit, [data-stage="3"] .sphere-orbit { transform: scale(.42); opacity: .35; }
+[data-stage="2"] .sphere-body, [data-stage="3"] .sphere-body { transform: translateX(-26px); }
+[data-stage="2"] .sphere-shell, [data-stage="3"] .sphere-shell { opacity: 1; transform: translateX(var(--open)); }
+[data-stage="3"] .sphere-flare { animation: flare .9s ease-out forwards; }
+
+.seq-line { animation: line-in .3s ease-out both; }
+.dezena-in { animation: dezena-in .55s cubic-bezier(.2, .7, .2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seq-nucleus, .seq-orbit > g, .seq-line, .dezena-in, .seq-flare { animation: none !important; }
-  .seq-orbit, .seq-pole { transition: none; }
+  .sphere-rim, .sphere-orbit > g, .seq-line, .dezena-in, .sphere-flare { animation: none !important; }
+  .sphere-orbit, .sphere-body, .sphere-shell { transition: none; }
 }

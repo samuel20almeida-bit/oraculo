@@ -78,13 +78,13 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-light">Consultar o ORÁCULO</h1>
+      <h1 className="text-3xl font-light">Nova simulação</h1>
 
       <fieldset>
         <legend className="label">Ambiente</legend>
         <div className="grid grid-cols-2 gap-2">
           {(["real", "ficcional"] as Environment[]).map((env) => (
-            <label key={env} className={`cursor-pointer rounded-2xl border p-3.5 ${environment === env ? "border-gold bg-raised" : "border-line"}`}>
+            <label key={env} className={`cursor-pointer rounded-xl border p-3.5 transition-colors ${environment === env ? (env === "real" ? "border-azul bg-surface" : "border-rubro bg-surface") : "border-line"}`}>
               <input type="radio" name="environment" className="sr-only" checked={environment === env} onChange={() => { if (env !== environment) setContest(null); setEnvironment(env); setError(null); }} />
               <span className="flex items-center gap-2">
                 <span className={`h-2 w-2 rounded-full ${env === "real" ? "bg-azul" : "bg-rubro"}`} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
       </fieldset>
 
       <ol className="flex gap-2 text-sm" aria-label="Etapas">
-        {["Modalidade", "Concurso", "Consulta"].map((label, i) => (
+        {["Modalidade", "Concurso", "Combinações"].map((label, i) => (
           <li key={label} aria-current={step === i + 1 ? "step" : undefined}
             className={`flex-1 border-t-2 pt-2 ${step >= i + 1 ? "border-gold text-ivory" : "border-line text-mute"}`}>
             <span className="num">{i + 1}.</span> {label}
@@ -111,7 +111,7 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
         <ul className="grid gap-2.5 sm:grid-cols-2">
           {modalities.map((m) => (
             <li key={m.id}>
-              <button className="panel w-full text-left hover:border-gold-deep" onClick={() => { if (m !== modality) setContest(null); setModality(m); setStep(2); setError(null); }}>
+              <button className="panel w-full text-left hover:border-gold" onClick={() => { if (m !== modality) setContest(null); setModality(m); setStep(2); setError(null); }}>
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="text-xl">{m.name}</span>
                   <span className="text-sm text-mute">{m.country}</span>
@@ -146,8 +146,8 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
             </>
           )}
           <div className="flex gap-2">
-            <button className="btn btn-line" onClick={() => setStep(1)}>Voltar</button>
-            <button className="btn btn-gold flex-1" disabled={!contestReady} onClick={() => setStep(3)}>Continuar</button>
+            <button className="btn btn-secondary" onClick={() => setStep(1)}>Voltar</button>
+            <button className="btn btn-primary flex-1" disabled={!contestReady} onClick={() => setStep(3)}>Continuar</button>
           </div>
         </section>
       )}
@@ -161,9 +161,9 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
           <div>
             <span className="label" id="qtd">Quantidade de jogos</span>
             <div className="flex items-center gap-3" role="group" aria-labelledby="qtd">
-              <button className="btn btn-line w-12 px-0 text-xl" aria-label="Um jogo a menos" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)}>−</button>
+              <button className="btn btn-secondary w-12 px-0 text-xl" aria-label="Um jogo a menos" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)}>−</button>
               <output className="num w-14 text-center text-3xl font-light" aria-live="polite">{quantity}</output>
-              <button className="btn btn-line w-12 px-0 text-xl" aria-label="Um jogo a mais" disabled={quantity >= MAX} onClick={() => setQuantity((q) => q + 1)}>+</button>
+              <button className="btn btn-secondary w-12 px-0 text-xl" aria-label="Um jogo a mais" disabled={quantity >= MAX} onClick={() => setQuantity((q) => q + 1)}>+</button>
             </div>
           </div>
           {!real && (
@@ -189,9 +189,9 @@ export function ConsultaFlow({ modalities, defaultEnvironment, playSequence, bud
           )}
           {error && <p role="alert" className="text-rubro">{error}</p>}
           <div className="flex gap-2">
-            <button className="btn btn-line" onClick={() => setStep(2)}>Voltar</button>
-            <button className="btn btn-gold flex-1" disabled={busy || (overBudget && budget.block)} onClick={consult}>
-              {busy ? "Registrando…" : "Revelar dezenas"}
+            <button className="btn btn-secondary" onClick={() => setStep(2)}>Voltar</button>
+            <button className="btn btn-primary flex-1" disabled={busy || (overBudget && budget.block)} onClick={consult}>
+              {busy ? "Registrando…" : "Gerar combinações"}
             </button>
           </div>
           <p className="text-sm text-mute">

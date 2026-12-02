@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EnvBadge } from "@/components/EnvBadge";
-import { OracleMark } from "@/components/OracleMark";
+import { Sphere } from "@/components/Sphere";
 import { PerformanceCard } from "@/components/PerformanceCard";
 import { formatGame, getModality } from "@/core/modalities";
 import { dateTime, money } from "@/lib/format";
@@ -16,11 +16,15 @@ export default async function CentralPage() {
   ]);
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-[28px] border border-line bg-surface px-6 pb-7 pt-8">
-        <OracleMark size={220} className="pointer-events-none absolute -right-14 -top-10 opacity-25" />
+      <section className="text-center">
         <p className="text-mute">Olá, {user.name.split(" ")[0]}.</p>
-        <h1 className="mt-2 max-w-[14ch] text-[2.5rem] font-light leading-[1.05]">Além dos limites do acaso.</h1>
-        <Link href="/consulta" className="btn btn-gold mt-7">Consultar o ORÁCULO</Link>
+        <h1 className="mt-1 text-[2.5rem] font-light leading-[1.15] tracking-tight sm:text-6xl">Além dos limites do acaso.</h1>
+        <Sphere className="mx-auto -my-2 w-[min(78vw,320px)]" />
+        <Link href="/consulta" className="btn btn-primary w-full max-w-sm">Nova simulação</Link>
+        <div className="mx-auto mt-3 grid max-w-sm grid-cols-2 gap-3">
+          <Link href="/historico" className="btn btn-secondary">Histórico</Link>
+          <Link href="/laboratorio" className="btn btn-secondary">Laboratório</Link>
+        </div>
       </section>
 
       <section aria-labelledby="desempenho">
@@ -31,7 +35,7 @@ export default async function CentralPage() {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        <Link href="/orcamento" className="panel block hover:border-gold-deep">
+        <Link href="/orcamento" className="panel block hover:border-gold">
           <h2 className="text-lg">Orçamento do mês</h2>
           {budget.limitCents === null ? (
             <p className="mt-2 text-mute">Sem limite definido. Defina quanto você aceita gastar.</p>
@@ -40,7 +44,7 @@ export default async function CentralPage() {
               <span className="text-mute"> de {money(budget.limitCents)}</span></p>
           )}
         </Link>
-        <Link href="/historico" className="panel block hover:border-gold-deep">
+        <Link href="/historico" className="panel block hover:border-gold">
           <h2 className="text-lg">Registro</h2>
           <p className="mt-2 text-mute">
             {ledger.records === 0 ? "Vazio." : ledger.ok
@@ -51,16 +55,16 @@ export default async function CentralPage() {
       </section>
 
       <section aria-labelledby="recentes">
-        <h2 id="recentes" className="mb-3 text-xl">Últimas consultas</h2>
+        <h2 id="recentes" className="mb-3 text-xl">Últimas simulações</h2>
         {recent.length === 0 ? (
-          <p className="panel text-mute">Nenhuma consulta ainda. Escolha uma modalidade e receba suas primeiras dezenas.</p>
+          <p className="panel text-mute">Nenhuma simulação ainda. Escolha uma modalidade para gerar a primeira combinação.</p>
         ) : (
           <ul className="space-y-3">
             {recent.map((p) => {
               const m = getModality(p.modality_id);
               return (
                 <li key={p.id}>
-                  <Link href={`/revelacao/${p.id}`} className="panel block hover:border-gold-deep">
+                  <Link href={`/revelacao/${p.id}`} className="panel block hover:border-gold">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-lg">{m.name} <span className="num text-mute">nº {p.contest_number}</span></span>
                       <EnvBadge environment={p.environment} />

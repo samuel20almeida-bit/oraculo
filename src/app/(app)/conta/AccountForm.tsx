@@ -40,20 +40,20 @@ export function AccountForm(props: { name: string; defaultEnvironment: Environme
           <input id="nome" className="field" value={name} required minLength={2} maxLength={80} onChange={(e) => { setName(e.target.value); touch(); }} />
         </div>
         <div>
-          <label className="label" htmlFor="amb">Ambiente ao abrir uma consulta</label>
+          <label className="label" htmlFor="amb">Ambiente ao abrir uma simulação</label>
           <select id="amb" className="field" value={env} onChange={(e) => { setEnv(e.target.value as Environment); touch(); }}>
-            {(["real", "ficcional"] as Environment[]).map((x) => <option key={x} value={x}>{ENV_COPY[x].name} ({ENV_COPY[x].kind.toLowerCase()})</option>)}
+            {(["real", "ficcional"] as Environment[]).map((x) => <option key={x} value={x}>{ENV_COPY[x].name}</option>)}
           </select>
         </div>
         <label className="flex cursor-pointer items-start gap-3">
-          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#d9bc75]" checked={seq} onChange={(e) => { setSeq(e.target.checked); touch(); }} />
+          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#00c981]" checked={seq} onChange={(e) => { setSeq(e.target.checked); touch(); }} />
           <span>Exibir a Sequência Laplace na revelação
             <span className="block text-sm text-mute">Desligada, as dezenas aparecem imediatamente.</span></span>
         </label>
         {error && <p role="alert" className="text-rubro">{error}</p>}
-        <button className="btn btn-gold" disabled={state === "busy"}>{state === "saved" ? "Alterações salvas" : "Salvar alterações"}</button>
+        <button className="btn btn-primary" disabled={state === "busy"}>{state === "saved" ? "Alterações salvas" : "Salvar alterações"}</button>
       </form>
-      <button className="btn btn-line" onClick={logout}>Sair da conta</button>
+      <button className="btn btn-secondary" onClick={logout}>Sair da conta</button>
     </>
   );
 }

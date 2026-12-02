@@ -54,10 +54,10 @@ export function Lab({ modalities }: { modalities: { id: string; name: string }[]
 
   return (
     <section className="space-y-4">
-      <div role="tablist" aria-label="Experimentos" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div role="tablist" aria-label="Experimentos" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1">
         {EXPERIMENTS.map((e) => (
           <button key={e.id} role="tab" aria-selected={experiment === e.id}
-            className={`shrink-0 rounded-full border px-4 py-2 ${experiment === e.id ? "border-gold text-gold" : "border-line text-mute"}`}
+            className={`shrink-0 min-h-11 rounded-xl border px-4 transition-colors ${experiment === e.id ? "border-gold text-ivory" : "border-line text-mute"}`}
             onClick={() => { setExperiment(e.id); setResult(null); setError(null); }}>
             {e.core}
           </button>
@@ -97,7 +97,7 @@ export function Lab({ modalities }: { modalities: { id: string; name: string }[]
             <input id="lab-seed" className="field" value={seed} maxLength={40} onChange={(e) => setSeed(e.target.value)} />
           </div>
         </div>
-        <button className="btn btn-gold" disabled={busy} onClick={run}>{busy ? "Executando…" : "Executar experimento"}</button>
+        <button className="btn btn-primary" disabled={busy} onClick={run}>{busy ? "Executando…" : "Executar experimento"}</button>
         {error && <p role="alert" className="text-rubro">{error}</p>}
       </div>
 
