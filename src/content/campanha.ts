@@ -123,10 +123,12 @@ export const VSL_TIMELINE: TimedCue[] = VSL_ACTS.flatMap((act, actIndex) => {
   const total = act.cues.filter((c) => c.fixed === undefined).reduce((a, c) => a + weight(c), 0);
   const free = act.end - act.start - fixed;
   let at = act.start;
-  return act.cues.map((c) => {
+  return act.cues.map((c, i) => {
     const d = c.fixed ?? (free * weight(c)) / total;
-    const cue = { ...c, start: at, end: at + d, act: actIndex };
-    at += d;
+    // A última fala termina exatamente no fim do ato (sem resíduo de ponto flutuante).
+    const end = i === act.cues.length - 1 ? act.end : at + d;
+    const cue = { ...c, start: at, end, act: actIndex };
+    at = end;
     return cue;
   });
 });
@@ -172,3 +174,8 @@ export const CHARACTER = {
 };
 
 export const ACCESS_PRICE = "R$ 97,00";
+
+/** Fala em exibição no instante `time` (o início de um ato pertence a esse ato). */
+export function cueAt(time: number): TimedCue {
+  return VSL_TIMELINE.find((c) => time >= c.start && time < c.end) ?? VSL_TIMELINE[VSL_TIMELINE.length - 1];
+}

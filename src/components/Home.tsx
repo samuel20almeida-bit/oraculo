@@ -40,8 +40,8 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
       <section className="text-center">
         <p className="text-mute">Olá, {firstName}.</p>
         <h1 className="mt-1 text-[2.5rem] font-light leading-[1.15] tracking-tight sm:text-6xl">Além dos limites do acaso.</h1>
-        <Sphere className="mx-auto -my-2 w-[min(78vw,320px)]" />
-        <button className="btn btn-primary w-full max-w-sm" onClick={start} disabled={busy}>
+        <Sphere className="mx-auto -my-6 w-[min(86vw,360px)]" />
+        <button className="btn btn-primary relative z-10 w-full max-w-sm" onClick={start} disabled={busy}>
           {busy ? "Iniciando…" : "Iniciar simulação"}
         </button>
         <p className="mt-3 text-sm text-mute" aria-live="polite">
@@ -52,18 +52,18 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
 
       <section aria-labelledby="modalidades">
         <h2 id="modalidades" className="mb-3 text-xl">Modalidades</h2>
-        <div role="radiogroup" aria-labelledby="modalidades" className="grid gap-2.5 sm:grid-cols-2">
+        <div role="radiogroup" aria-labelledby="modalidades" className="border-t border-line">
           {modalities.map((m) => {
             const on = m.id === selected.id;
             return (
               <button key={m.id} role="radio" aria-checked={on} onClick={() => choose(m.id)}
-                className={`panel text-left transition-colors ${on ? "border-gold" : "hover:border-mute"}`}>
-                <span className="flex items-center justify-between gap-3">
-                  <span className="text-lg">{m.name}</span>
-                  <span className={`h-2.5 w-2.5 rounded-full ${on ? "bg-gold" : "border border-line"}`} aria-hidden="true" />
+                className="group flex min-h-14 w-full items-center gap-4 border-b border-line py-2.5 text-left">
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${on ? "bg-gold" : "border border-mute/60 group-hover:border-ivory"}`} aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className={`block transition-colors ${on ? "text-ivory" : "text-mute group-hover:text-ivory"}`}>{m.name}</span>
+                  <span className="block truncate text-sm text-mute">{m.rule}</span>
                 </span>
-                <span className="mt-0.5 block text-sm leading-snug text-mute">{m.rule}</span>
-                <span className="num mt-2 block text-sm text-mute">1 em {m.oneIn}</span>
+                <span className="num shrink-0 text-right text-xs text-mute">1 em<span className="block">{m.oneIn}</span></span>
               </button>
             );
           })}

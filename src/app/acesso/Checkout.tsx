@@ -40,25 +40,24 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
 
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-16 pt-6">
         {state === "resumo" && (
-          <div className="page-in space-y-6">
-            <div className="text-center">
-              <h1 className="text-3xl font-light">Confirmar acesso</h1>
-              <p className="mt-2 text-mute">Acesso à experiência ORÁCULO</p>
-            </div>
-            <dl className="panel space-y-4">
-              <div><dt className="text-sm text-mute">Titular</dt><dd className="text-lg">{CHARACTER.name}</dd></div>
-              <div><dt className="text-sm text-mute">E-mail</dt><dd className="num break-all">{CHARACTER.email}</dd></div>
-              <div><dt className="text-sm text-mute">Forma de acesso</dt><dd>{CHARACTER.method} <span className="num text-mute">{CHARACTER.methodDetail}</span></dd></div>
-              <div className="flex items-baseline justify-between border-t border-line pt-4">
-                <dt className="text-mute">Total</dt><dd className="num text-3xl font-light">{ACCESS_PRICE}</dd>
+          <div className="page-in">
+            <Sphere orbit={false} className="mx-auto -mb-10 w-44" />
+            <h1 className="relative z-10 text-center text-3xl font-light">Confirmar acesso</h1>
+            <div className="mt-8 rounded-2xl border border-gold/30 bg-surface p-6 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)]">
+              <p className="text-sm text-mute">Acesso à experiência ORÁCULO</p>
+              <p className="mt-1 text-2xl font-light">{CHARACTER.name}</p>
+              <p className="num mt-1 break-all text-sm text-mute">{CHARACTER.email}</p>
+              <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-5">
+                <p className="text-sm text-mute">{CHARACTER.method}<span className="num block">{CHARACTER.methodDetail}</span></p>
+                <p className="whitespace-nowrap text-3xl font-light tabular-nums sm:text-4xl">{ACCESS_PRICE}</p>
               </div>
-            </dl>
-            <div className="grid grid-cols-2 gap-3">
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3">
               <Link href={`/${q}#escolha`} className="btn btn-azul">Voltar</Link>
               <button className="btn btn-rubro" onClick={() => setState("processando")}>Confirmar</button>
             </div>
             {!recording && (
-              <p className="text-center text-sm leading-snug text-mute">
+              <p className="mt-6 text-center text-sm leading-snug text-mute">
                 Simulação de cena com dados de um personagem. Nada é cobrado e nenhum dado seu é pedido ou enviado.
               </p>
             )}
@@ -67,20 +66,23 @@ export function Checkout({ recording, initial }: { recording: boolean; initial: 
 
         {state === "processando" && (
           <div className="fade-in flex flex-col items-center text-center" role="status">
-            <Sphere stage={2} className="w-64" />
-            <p className="num mt-2 text-sm tracking-[0.2em] text-gold">PROJETO LAPLACE</p>
+            <Sphere stage={2} className="-mb-6 w-72" />
+            <p className="relative z-10 text-sm tracking-[0.34em] text-gold">PROJETO LAPLACE</p>
             <p className="caret mt-3 text-xl font-light">Estabelecendo acesso</p>
           </div>
         )}
 
         {state === "confirmado" && (
-          <div className="fade-in flex flex-col items-center text-center">
-            <Sphere stage={5} className="w-56" />
-            <p className="num mt-2 text-sm tracking-[0.3em] text-gold">PROJETO LAPLACE</p>
-            <h1 className="mt-4 text-[1.75rem] font-light leading-tight tracking-wide sm:text-4xl">ACESSO SIMULADO CONFIRMADO</h1>
-            <p className="confirm mt-7"><span className="num">{protocol}</span></p>
-            <p className="mt-4 text-mute">{CHARACTER.name}, sua experiência está liberada.</p>
-            <Link href="/entrar" className="btn btn-primary mt-8 w-full">Acessar o ORÁCULO</Link>
+          <div className="flex flex-col items-center text-center">
+            {/* A esfera se abre (render em camadas) e o texto entra em seguida. */}
+            <Sphere stage={5} orbit={false} className="fade-in -mb-4 w-72 sm:w-80" />
+            <p className="rise-in relative z-10 text-sm tracking-[0.34em] text-gold" style={{ animationDelay: "500ms" }}>PROJETO LAPLACE</p>
+            <h1 className="number-in mt-4 text-[1.75rem] font-light leading-tight tracking-wide sm:text-4xl" style={{ animationDelay: "900ms" }}>ACESSO SIMULADO CONFIRMADO</h1>
+            <div className="rise-in flex flex-col items-center" style={{ animationDelay: "1500ms" }}>
+              <p className="confirm mt-7"><span className="num">{protocol}</span></p>
+              <p className="mt-4 text-mute">{CHARACTER.name}, sua experiência está liberada.</p>
+            </div>
+            <Link href="/entrar" className="btn btn-primary rise-in mt-8 w-full" style={{ animationDelay: "1900ms" }}>Acessar o ORÁCULO</Link>
             {!recording && <p className="mt-5 text-sm text-mute">Nenhuma cobrança foi feita. O protocolo é fictício.</p>}
           </div>
         )}

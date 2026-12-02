@@ -20,7 +20,7 @@ export function Dezenas({ modality, game, drawn, animate, animateFrom = 0 }: Pro
         return (
           <div key={p.id}>
             {i > 0 && <p className="mb-1.5 text-sm text-mute">{p.label}</p>}
-            <ul className={`flex flex-wrap gap-1.5`} aria-label={p.label}>
+            <ul className="flex flex-wrap justify-center gap-1.5" aria-label={p.label}>
               {game[i].map((n) => {
                 const hit = hitSet?.has(n);
                 const delay = animateFrom + k++ * (compact ? 18 : 70);

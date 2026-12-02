@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
@@ -23,14 +24,7 @@ const HISTORY_DEMO: [string[], string][] = [
 
 const NAV = [["projeto", "Projeto Laplace"], ["oraculo", "O ORÁCULO"], ["experiencia", "A experiência"], ["acesso", "Acesso"], ["faq", "Perguntas"]] as const;
 
-function SectionTitle({ title, lead }: { title: string; lead?: string }) {
-  return (
-    <header className="scroll-in mx-auto mb-12 max-w-2xl text-center">
-      <h2 className="text-[2rem] font-light leading-tight tracking-tight sm:text-5xl">{title}</h2>
-      {lead && <p className="mt-4 text-lg text-mute">{lead}</p>}
-    </header>
-  );
-}
+const h2 = "text-[2rem] font-light leading-tight tracking-tight sm:text-5xl";
 
 /** Marcação de obra de ficção: visível ao público, oculta no modo de gravação. */
 function FictionMark({ recording, className = "" }: { recording: boolean; className?: string }) {
@@ -44,7 +38,7 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
     <div className="bg-obsidian">
       {recording && <RecordingPanel scene={scene} />}
 
-      <header className="sticky top-0 z-30 border-b border-line/60 bg-obsidian/85 backdrop-blur">
+      <header className="sticky top-0 z-30 bg-obsidian/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6">
           <a href="#hero" aria-label="ORÁCULO, início da página"><Wordmark width={132} /></a>
           <nav aria-label="Seções" className="hidden gap-6 text-sm text-mute md:flex">
@@ -59,14 +53,14 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
 
       <main>
         {/* 01 — HERO */}
-        <section id="hero" className="mx-auto max-w-[1120px] scroll-mt-16 px-6 pb-24 pt-14 text-center sm:pt-20">
+        <section id="hero" className="mx-auto max-w-[1120px] scroll-mt-16 px-6 pb-28 pt-12 text-center sm:pt-20">
           <FictionMark recording={recording} className="lg:hidden" />
           <h1 className="mt-4 text-[2.75rem] font-light leading-[1.08] tracking-tight sm:text-[4rem]">Além dos limites do acaso.</h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-mute">Você escolhe seis números. A gente te mostra tudo o que existe por trás deles.</p>
           <div className="mx-auto mt-10 max-w-4xl">
             <VslPlayer videoUrl={videoUrl} startAct={act} showNote={!recording} />
           </div>
-          <div className="scroll-in mx-auto mt-24 max-w-xl space-y-5 text-left text-xl font-light leading-relaxed text-mute sm:text-2xl">
+          <div className="mx-auto mt-28 max-w-xl space-y-5 text-left text-xl font-light leading-relaxed text-mute sm:text-2xl">
             <p>
               <span className="text-ivory">Você já fez isso.</span> Os aniversários da família. A placa do primeiro carro. Os
               mesmos seis números, toda semana, há anos.
@@ -79,21 +73,23 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
           </div>
         </section>
 
-        {/* 02 — PROJETO LAPLACE */}
-        <section id="projeto" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
-          <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="O Projeto Laplace." lead="Explore a ciência por trás das probabilidades." />
-            <div className="grid items-center gap-12 md:grid-cols-2">
-              <figure className="scroll-in mx-auto w-full max-w-md">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/arte/nucleo-camadas.webp" width={940} height={941} alt="O Núcleo Laplace aberto em três camadas" loading="lazy" className="art-fade w-full" />
-                <figcaption className="-mt-4 grid grid-cols-3 gap-2 text-center text-sm">
-                  {[["Simulação", "camada externa"], ["Análise", "camada intermediária"], ["Validação", "núcleo"]].map(([name, where]) => (
-                    <span key={name}><span className="block text-ivory">{name}</span><span className="block text-mute">{where}</span></span>
-                  ))}
-                </figcaption>
-              </figure>
-              <div className="scroll-in space-y-5 text-lg leading-relaxed text-mute">
+        <div className="floor-light" aria-hidden="true" />
+
+        {/* 02 — PROJETO LAPLACE: composição em duas colunas, texto alinhado à esquerda */}
+        <section id="projeto" className="scroll-mt-16 px-6 py-28">
+          <div className="mx-auto grid max-w-[1120px] items-center gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">
+            <figure className="mx-auto w-full max-w-lg md:order-last">
+              <img src="/arte/nucleo-camadas.webp" width={940} height={941} alt="O Núcleo Laplace aberto em três camadas" loading="lazy" className="art-fade w-full" />
+              <figcaption className="-mt-6 grid grid-cols-3 gap-2 text-center text-sm">
+                {[["Simulação", "camada externa"], ["Análise", "camada intermediária"], ["Validação", "núcleo"]].map(([name, where]) => (
+                  <span key={name}><span className="block text-ivory">{name}</span><span className="block text-mute">{where}</span></span>
+                ))}
+              </figcaption>
+            </figure>
+            <div>
+              <h2 className={h2}>O Projeto Laplace.</h2>
+              <p className="mt-4 text-lg text-mute">Explore a ciência por trás das probabilidades.</p>
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-mute">
                 <p>
                   Em 1814, um matemático francês imaginou uma inteligência que conhecesse a posição de cada coisa no
                   universo. Para ela, nada seria incerto. <span className="text-ivory">No universo do filme, alguém resolveu
@@ -112,69 +108,67 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
                   pesquisadores chamaram a descoberta de <span className="text-ivory">Reconstrução Causal</span> e decidiram
                   transformá-la em algo que qualquer pessoa pudesse experimentar.
                 </p>
+                <p className="text-base">
+                  Sete núcleos trabalham em conjunto, em uma única interface:{" "}
+                  {NUCLEI.map((n, i) => <span key={n.name}><span className="text-ivory">{n.name[0] + n.name.slice(1).toLowerCase()}</span>{i < NUCLEI.length - 2 ? ", " : i === NUCLEI.length - 2 ? " e " : "."}</span>)}
+                </p>
                 {!recording && <p className="text-base">O Projeto Laplace e a Reconstrução Causal são invenções do filme.</p>}
               </div>
             </div>
-            <ol className="scroll-in mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              {NUCLEI.map((n) => (
-                <li key={n.name} className="bg-obsidian p-5">
-                  <p className="num text-sm text-gold">{n.n} <span className="tracking-[0.14em] text-ivory">{n.name}</span></p>
-                  <p className="mt-1.5 text-sm leading-snug text-mute">{n.role}</p>
-                </li>
-              ))}
-              <li className="flex items-center bg-obsidian p-5 text-sm leading-snug text-mute">Sete núcleos. Uma única interface.</li>
-            </ol>
           </div>
         </section>
 
         {/* 03 — CONHEÇA O ORÁCULO */}
-        <section id="oraculo" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
+        <section id="oraculo" className="scroll-mt-16 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="Conheça o ORÁCULO." lead="Toda a complexidade acontece por trás da interface." />
+            <header className="mx-auto mb-6 max-w-2xl text-center">
+              <h2 className={h2}>Conheça o ORÁCULO.</h2>
+              <p className="mt-4 text-lg text-mute">Toda a complexidade acontece por trás da interface.</p>
+            </header>
             <Showcase initial={feature} />
-            <p className="mt-8 text-center text-sm text-mute">Telas demonstrativas. Todos os resultados exibidos são simulados.</p>
+            <p className="mt-10 text-center text-sm text-mute">Telas demonstrativas. Todos os resultados exibidos são simulados.</p>
           </div>
         </section>
 
-        {/* 04 — A EXPERIÊNCIA */}
-        <section id="experiencia" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
+        {/* 04 — A EXPERIÊNCIA: três passos em uma faixa contínua, sem caixas */}
+        <section id="experiencia" className="scroll-mt-16 px-6 py-28">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="Leva menos de um minuto." lead="Três passos. Nenhum conhecimento técnico." />
-            <ol className="grid gap-4 md:grid-cols-3">
-              <li className="scroll-in panel flex flex-col">
-                <p className="num text-sm text-gold">1</p>
-                <h3 className="mt-1 text-xl">Selecione uma modalidade simulada</h3>
-                <div className="mt-5 flex flex-1 flex-col justify-end gap-2">
+            <header className="mb-16 max-w-2xl">
+              <h2 className={h2}>Leva menos de um minuto.</h2>
+              <p className="mt-4 text-lg text-mute">Três passos. Nenhum conhecimento técnico.</p>
+            </header>
+            <ol className="grid gap-14 md:grid-cols-3 md:gap-10">
+              <li className="flex flex-col">
+                <p className="text-5xl font-light text-gold">1</p>
+                <h3 className="mt-3 text-xl">Selecione uma modalidade simulada</h3>
+                <div className="mt-6 flex flex-1 flex-col justify-end">
                   {["Mega-Sena", "Lotofácil", "Quina"].map((m, i) => (
-                    <div key={m} className={`flex items-center justify-between rounded-xl border px-4 py-3 ${i === 0 ? "border-gold text-ivory" : "border-line text-mute"}`}>
+                    <div key={m} className={`flex items-center justify-between border-b border-line py-3 ${i === 0 ? "text-ivory" : "text-mute"}`}>
                       {m}<span className={`h-2.5 w-2.5 rounded-full ${i === 0 ? "bg-gold" : "border border-line"}`} aria-hidden="true" />
                     </div>
                   ))}
                 </div>
               </li>
-              <li className="scroll-in panel flex flex-col">
-                <p className="num text-sm text-gold">2</p>
-                <h3 className="mt-1 text-xl">Inicie a Sequência Laplace</h3>
-                <div className="mt-2 flex flex-1 flex-col items-center justify-end">
-                  <Sphere stage={2} className="w-48" />
-                  <p className="num text-xs tracking-[0.12em] text-gold">ESTÁGIO II · CHRONOS</p>
-                </div>
+              <li className="flex flex-col">
+                <p className="text-5xl font-light text-gold">2</p>
+                <h3 className="mt-3 text-xl">Inicie a Sequência Laplace</h3>
+                <div className="flex flex-1 items-end justify-center"><Sphere stage={2} className="-mb-6 w-56" /></div>
               </li>
-              <li className="scroll-in panel flex flex-col">
-                <p className="num text-sm text-gold">3</p>
-                <h3 className="mt-1 text-xl">Visualize e registre o resultado</h3>
-                <div className="mt-5 flex flex-1 flex-col justify-end gap-3 text-center">
-                  <p className="num combination-glow whitespace-nowrap text-[min(1.5rem,5.6vw)] font-light md:text-[min(1.5rem,1.9vw)]">
+              <li className="flex flex-col">
+                <p className="text-5xl font-light text-gold">3</p>
+                <h3 className="mt-3 text-xl">Visualize e registre o resultado</h3>
+                <div className="mt-6 flex flex-1 flex-col justify-end gap-3">
+                  <p className="num combination-glow whitespace-nowrap text-[min(1.6rem,5.8vw)] font-light md:text-[min(1.6rem,2vw)]">
                     {COMBINATION_EXAMPLE.map((n, i) => <span key={n}>{i > 0 && <span className="mx-[0.2em] text-gold">·</span>}{n}</span>)}
                   </p>
                   <p className="text-sm text-mute">Combinação simulada</p>
-                  <p className="confirm justify-center">Registro salvo</p>
+                  <p className="confirm self-start">Registro salvo</p>
                 </div>
               </li>
             </ol>
 
-            <h3 className="scroll-in mb-8 mt-24 text-center text-[1.75rem] font-light tracking-tight sm:text-4xl">Cada consulta, um registro.</h3>
-            <div className="scroll-in mx-auto max-w-2xl rounded-2xl border border-gold/30 bg-surface p-5 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)] sm:p-7">
+            <h3 className="mb-8 mt-32 text-center text-[1.75rem] font-light tracking-tight sm:text-4xl">Cada consulta, um registro.</h3>
+            <div className="mx-auto max-w-2xl rounded-2xl border border-gold/30 bg-surface p-5 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)] sm:p-7">
               <p className="border-b border-line pb-3">Histórico de simulações</p>
               <ul>
                 {HISTORY_DEMO.map(([nums, date]) => (
@@ -191,12 +185,15 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         </section>
 
         {/* 05 — ACESSO FICCIONAL */}
-        <section id="acesso" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
+        <section id="acesso" className="scroll-mt-16 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="Durante décadas, isso ficou trancado em laboratório." lead="No universo Laplace, o acesso custa um único valor." />
-            <div className="scroll-in panel mx-auto max-w-md p-8 text-center">
+            <header className="mx-auto mb-12 max-w-2xl text-center">
+              <h2 className={h2}>Durante décadas, isso ficou trancado em laboratório.</h2>
+              <p className="mt-4 text-lg text-mute">No universo Laplace, o acesso custa um único valor.</p>
+            </header>
+            <div className="panel mx-auto max-w-md p-8 text-center">
               <p className="text-mute">Acesso à experiência ORÁCULO</p>
-              <p className="num mt-3 whitespace-nowrap text-5xl font-light tracking-tight sm:text-6xl">{ACCESS_PRICE}</p>
+              <p className="mt-3 whitespace-nowrap text-6xl font-light tracking-tight tabular-nums">{ACCESS_PRICE}</p>
               <ul className="mt-7 space-y-2.5 text-left text-mute">
                 {["A Sequência Laplace, do primeiro estágio à revelação", "Simulações em nove modalidades", "Seu histórico, com data e código de cada experimento", "O laboratório, para ver a teoria acontecer"].map((x) => (
                   <li key={x} className="flex items-start gap-3"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{x}</li>
@@ -210,38 +207,40 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
           </div>
         </section>
 
-        {/* 06 — A ESCOLHA */}
-        <section id="escolha" className="scroll-mt-16 border-t border-line/60 px-6 py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="scroll-in text-[2rem] font-light leading-tight tracking-tight sm:text-5xl">Agora, você tem duas escolhas.</h2>
-            <p className="scroll-in mx-auto mt-5 max-w-lg text-lg text-mute">
+        {/* 06 — A ESCOLHA: o clímax, em tela cheia e mais escuro que o resto da página */}
+        <section id="escolha" className="scroll-mt-16 overflow-hidden bg-black px-6 py-32 sm:py-40">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-[2.25rem] font-light leading-tight tracking-tight sm:text-6xl">Agora, você tem duas escolhas.</h2>
+            <p className="mx-auto mt-6 max-w-lg text-lg text-mute">
               Você pode fechar esta página e continuar jogando os mesmos números. Ou pode ver o que existe por trás deles.
             </p>
-            {/* Render oficial das cápsulas: vermelha à esquerda, azul à direita. Cada cápsula também é clicável. */}
-            <div className="scroll-in relative mx-auto mt-6 max-w-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <p className="mt-12 text-5xl font-light tracking-tight tabular-nums sm:text-6xl">{ACCESS_PRICE}</p>
+            <p className="mt-2 text-mute">Acesso ao ORÁCULO</p>
+
+            {/* Render oficial das cápsulas; cada uma é o próprio botão, com o mesmo tamanho. */}
+            <div className="relative -mx-6 mt-2 sm:mx-0">
               <img src="/arte/capsulas.webp" width={1200} height={400} alt="" loading="lazy" className="art-fade w-full" />
-              <Link href={`/acesso${q}`} aria-hidden="true" tabIndex={-1} className="absolute left-[4.3%] top-[17.5%] h-[52.5%] w-[41.4%] rounded-full" />
-              <a href="#hero" aria-hidden="true" tabIndex={-1} className="absolute left-[54.3%] top-[17.5%] h-[52.5%] w-[41.4%] rounded-full" />
+              <Link href={`/acesso${q}`} data-choice="explorar" aria-label={`Explorar — ${ACCESS_PRICE}`}
+                className="absolute left-[4.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
+                Explorar
+              </Link>
+              <a href="#hero" data-choice="voltar"
+                className="absolute left-[54.3%] top-[17.5%] flex h-[52.5%] w-[41.4%] items-center justify-center rounded-full text-lg font-semibold text-ivory transition-[filter] duration-200 hover:brightness-125 sm:text-3xl sm:font-normal">
+                Voltar
+              </a>
             </div>
-            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-8">
-              <div className="flex flex-col">
-                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base"><span>Explorar — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></span></Link>
-                <p className="mt-4 text-sm text-mute sm:text-base">A pílula vermelha abre as portas do universo Laplace.</p>
-              </div>
-              <div className="flex flex-col">
-                <a href="#hero" className="btn btn-azul min-h-16 w-full px-2 text-sm sm:text-base">Voltar</a>
-                <p className="mt-4 text-sm text-mute sm:text-base">A pílula azul encerra sua experiência.</p>
-              </div>
+            <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 text-sm text-mute sm:text-base">
+              <p>A pílula vermelha abre as portas do universo Laplace.</p>
+              <p>A pílula azul encerra sua experiência.</p>
             </div>
-            <p className="mt-14 text-xl font-light text-ivory">A decisão é sua.</p>
+            <p className="mt-16 text-2xl font-light text-ivory">A decisão é sua.</p>
           </div>
         </section>
 
         {/* 07 — PERGUNTAS FREQUENTES */}
-        <section id="faq" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
+        <section id="faq" className="scroll-mt-16 px-6 py-28">
           <div className="mx-auto max-w-3xl">
-            <SectionTitle title="Perguntas frequentes." />
+            <h2 className={`${h2} mb-10`}>Perguntas frequentes.</h2>
             <div className="divide-y divide-line border-y border-line">
               {FAQ.map((f) => (
                 <details key={f.q} className="group">
@@ -254,18 +253,19 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
               ))}
             </div>
 
-            <h3 className="mb-1 mt-16 text-xl">Créditos e referências</h3>
-            <p className="mb-5 text-sm text-mute">
+            <h3 className="mb-2 mt-20 text-xl">Créditos e referências</h3>
+            <p className="mb-6 text-sm text-mute">
               O que é real tem fonte. As conquistas e os casos citados na VSL são reais em seus domínios e não têm vínculo
               com o ORÁCULO; nenhum deles demonstra previsão de sorteios.
             </p>
-            <ol className="grid gap-2 sm:grid-cols-2">
+            <ol className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2">
               {REFERENCES.map((r) => (
-                <li key={r.n}>
-                  <a href={r.url} target="_blank" rel="noreferrer noopener" className="panel block h-full transition-colors hover:border-gold">
-                    <span className="num text-sm text-gold">[{r.n}]</span> <span className="text-ivory">{r.title}</span>
-                    <span className="mt-1 block text-sm leading-snug text-mute">{r.note}</span>
-                  </a>
+                <li key={r.n} className="flex gap-3">
+                  <span className="num shrink-0 text-gold">[{r.n}]</span>
+                  <span>
+                    <a href={r.url} target="_blank" rel="noreferrer noopener" className="text-ivory underline decoration-line underline-offset-4 transition-colors hover:decoration-gold">{r.title}</a>
+                    <span className="mt-0.5 block leading-snug text-mute">{r.note}</span>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -273,7 +273,8 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         </section>
       </main>
 
-      <footer className="border-t border-line/60 px-6 py-10">
+      <footer className="px-6 pb-12 pt-4">
+        <div className="floor-light mb-12" aria-hidden="true" />
         <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-4 text-center">
           <Wordmark width={120} />
           <p className="text-sm text-mute">ORÁCULO — A Revolução Laplace. Uma obra de ficção científica.</p>

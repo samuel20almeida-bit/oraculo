@@ -16,14 +16,15 @@ probabilidades matemáticas reais.
 A raiz do site (`/`), para quem não tem sessão aberta, é a página comercial cenográfica de
 *ORÁCULO — A Revolução Laplace*, construída a partir do Manual Definitivo da Campanha:
 
-1. **Hero e VSL** — player com controles (reproduzir, pausar, posição, legendas, som ambiente, tela cheia,
-   salto por ato). Enquanto a VSL não é filmada, o player reproduz o **animatic do roteiro aprovado** em sete
+1. **Hero e VSL** — player com controles (reproduzir, pausar, linha do tempo dividida por ato, ato
+   anterior/próximo, legendas, som ambiente, tela cheia); os controles somem durante a reprodução. Enquanto a VSL não é filmada, o player reproduz o **animatic do roteiro aprovado** em sete
    atos (4:30), com a locução em legendas. Defina `NEXT_PUBLIC_VSL_URL` para tocar o vídeo final.
 2. **Projeto Laplace** — a origem ficcional, com a esfera se abrindo em camadas.
 3. **Conheça o ORÁCULO** — mockups animados de seis recursos.
 4. **A experiência** — os três passos de uso.
 5. **Acesso** — o valor do universo do filme, R$ 97,00.
-6. **A escolha** — pílula azul (*Voltar*) e vermelha (*Explorar — R$ 97,00*), com o mesmo peso.
+6. **A escolha** — em tela cheia: as cápsulas do render oficial são os próprios botões (*Explorar* e
+   *Voltar*), com o mesmo tamanho, e o valor R$ 97,00 logo acima.
 7. **Perguntas frequentes**, créditos e as oito referências documentais da VSL.
 
 As artes (capa da VSL, núcleo em camadas, smartphone, cápsulas), os logos em SVG e os ícones vêm do
@@ -94,7 +95,7 @@ Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `n
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 36 testes: combinatória exata, motor de simulação, Monte Carlo e integração em PostgreSQL real em memória |
+| `npm test` | 41 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL e integração em PostgreSQL real em memória |
 | `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
 | `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |

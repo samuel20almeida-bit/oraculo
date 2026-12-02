@@ -115,7 +115,7 @@ export function Showcase({ initial }: { initial?: string }) {
   const [active, setActive] = useState<FeatureId | null>(FEATURES.some((f) => f.id === initial) ? (initial as FeatureId) : null);
   const Mock = active ? MOCKS[active] : null;
   return (
-    <div className="grid items-center gap-6 md:grid-cols-[auto_1fr] md:gap-4">
+    <div className="grid items-center gap-2 md:grid-cols-[auto_1fr] md:gap-8">
       <div className="-mx-6 flex justify-center overflow-hidden md:mx-0">
         <div className="relative w-[420px] shrink-0" role="img"
           aria-label={active ? `Tela do aplicativo: ${FEATURES.find((f) => f.id === active)!.name}` : "O aplicativo ORÁCULO exibindo uma combinação simulada: 04, 11, 17, 28, 33, 52"}>
@@ -127,20 +127,19 @@ export function Showcase({ initial }: { initial?: string }) {
             <div className="fade-in absolute flex flex-col overflow-hidden rounded-[26px] bg-[#070707] px-3 pb-3 pt-4" style={{ left: "26.2%", right: "25.6%", top: "7.2%", bottom: "9.1%" }}>
               <div className="flex items-center justify-center gap-1.5 pb-2"><OracleMark size={16} /><span className="text-[0.6rem] tracking-[0.24em] text-ivory">ORÁCULO</span></div>
               <div key={active} className="min-h-0 flex-1"><Mock /></div>
-              <p className="pt-1 text-center text-[0.5rem] tracking-[0.3em] text-mute">DEMONSTRAÇÃO</p>
             </div>
           )}
         </div>
       </div>
-      <div role="tablist" aria-label="Recursos do ORÁCULO" className="grid gap-2 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+      <div role="tablist" aria-label="Recursos do ORÁCULO" className="border-t border-line">
         {FEATURES.map((f) => (
           <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive((cur) => (cur === f.id ? null : f.id))}
-            className={`flex items-start gap-3.5 rounded-2xl border p-4 text-left transition-colors ${active === f.id ? "border-gold bg-surface" : "border-line hover:border-mute"}`}>
+            className={`group flex w-full items-start gap-4 border-b border-line py-4 pl-4 pr-2 text-left transition-colors ${active === f.id ? "border-l-2 border-l-gold" : "border-l-2 border-l-transparent"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brand/${f.icon}.svg`} width={28} height={28} alt="" className="mt-0.5 shrink-0" />
+            <img src={`/brand/${f.icon}.svg`} width={28} height={28} alt="" className={`mt-0.5 shrink-0 transition-opacity ${active === f.id ? "" : "opacity-60 group-hover:opacity-100"}`} />
             <span>
-              <span className="block text-ivory">{f.name}</span>
-              <span className="mt-0.5 block text-sm leading-snug text-mute">{f.text}</span>
+              <span className={`block text-lg transition-colors ${active === f.id ? "text-ivory" : "text-mute group-hover:text-ivory"}`}>{f.name}</span>
+              <span className="mt-0.5 block leading-snug text-mute">{f.text}</span>
             </span>
           </button>
         ))}

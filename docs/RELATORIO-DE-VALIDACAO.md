@@ -24,7 +24,7 @@ Executado em 02/12/2026, Node 22, Next.js 16.4.
 
 ## 2. Testes
 
-- `npm test` → **36 de 36**.
+- `npm test` → **41 de 41**.
 - `npm run e2e` → **12 de 12 fluxos** (3 da página da campanha, 9 do aplicativo), sem erros no console.
 - `npm run typecheck`, `npm run lint`, `npm run build` → sem erros.
 

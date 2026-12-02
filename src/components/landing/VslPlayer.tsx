@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
-import { ACCESS_PRICE, COMBINATION_EXAMPLE, VSL_ACTS, VSL_DURATION, VSL_TIMELINE, type Visual } from "@/content/campanha";
+import { ACCESS_PRICE, COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, type Visual } from "@/content/campanha";
 import { Ambience } from "@/lib/sensory";
 
 /**
@@ -35,7 +35,7 @@ function Stage({ v }: { v: Visual }) {
     case "fact":
       return (
         <div className="max-w-md text-center">
-          <p className="num text-5xl font-light text-gold sm:text-7xl">{v.year}</p>
+          <p className="text-5xl font-light tabular-nums text-gold sm:text-7xl">{v.year}</p>
           <p className="mt-3 text-lg text-ivory sm:text-2xl">{v.title}</p>
           <p className="num mt-2 text-sm text-mute">fonte [{v.ref}]</p>
         </div>
@@ -43,13 +43,13 @@ function Stage({ v }: { v: Visual }) {
     case "case":
       return (
         <div className="max-w-md text-center">
-          <p className="num text-sm tracking-[0.14em] text-mute">{v.year} · {v.place.toUpperCase()}</p>
-          <p className="num mt-2 text-4xl font-light text-ivory sm:text-6xl">{v.value}</p>
+          <p className="text-sm text-mute">{v.place}, {v.year}</p>
+          <p className="mt-2 text-4xl font-light tabular-nums text-ivory sm:text-6xl">{v.value}</p>
           <p className="num mt-2 text-sm text-mute">fonte [{v.ref}]</p>
         </div>
       );
     case "statement":
-      return <Sphere className="w-[min(46%,220px)] opacity-60" />;
+      return <Sphere orbit={false} className="w-[min(46%,220px)] opacity-70" />;
     case "transition":
       return (
         <div className="text-center">
@@ -84,7 +84,7 @@ function Stage({ v }: { v: Visual }) {
     case "price":
       return (
         <div className="text-center">
-          <p className="num text-5xl font-light text-ivory sm:text-7xl">{ACCESS_PRICE}</p>
+          <p className="text-5xl font-light tabular-nums text-ivory sm:text-7xl">{ACCESS_PRICE}</p>
           <p className="mt-3 text-mute">Acesso à experiência ORÁCULO.</p>
         </div>
       );
@@ -116,6 +116,8 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
   const [started, setStarted] = useState(Boolean(startAct));
   const [captions, setCaptions] = useState(true);
   const [sound, setSound] = useState(false);
+  const [active, setActive] = useState(true);
+  const hideTimer = useRef<number | null>(null);
   const frame = useRef<HTMLDivElement>(null);
   const ambience = useRef<Ambience | null>(null);
 
@@ -141,6 +143,14 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
     else { ambience.current?.stop(); ambience.current = null; }
   }, [sound, playing]);
   useEffect(() => () => { ambience.current?.stop(); }, []);
+
+  // Os controles somem durante a reprodução e voltam ao menor gesto.
+  const wake = useCallback(() => {
+    setActive(true);
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setActive(false), 2600);
+  }, []);
+  useEffect(() => () => { if (hideTimer.current) clearTimeout(hideTimer.current); }, []);
 
   const seek = useCallback((s: number, play?: boolean) => {
     setTime(Math.max(0, Math.min(VSL_DURATION, s)));
@@ -169,13 +179,20 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
     setStarted(true);
     setPlaying((p) => !p);
   };
-  const cue = VSL_TIMELINE.find((c) => time < c.end) ?? VSL_TIMELINE[VSL_TIMELINE.length - 1];
+  const cue = cueAt(time);
   const act = VSL_ACTS[cue.act];
+  const showControls = !playing || active;
+  const jump = (delta: number) => {
+    const target = VSL_ACTS[Math.max(0, Math.min(VSL_ACTS.length - 1, cue.act + delta))];
+    seek(target.start, true);
+    wake();
+  };
 
   return (
     <figure>
       <div ref={frame} className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-obsidian sm:aspect-video"
         tabIndex={0} role="group" aria-label="VSL: A Revolução Laplace"
+        onPointerMove={wake} onPointerDown={wake} onFocus={wake}
         onKeyDown={(e) => {
           if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
           if (e.key === "ArrowRight") seek(time + 5);
@@ -186,6 +203,7 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
             {/* Capa: render oficial do Núcleo Laplace (kit de referências da PV). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/arte/capa-vsl.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="light-sweep" />
             <span className="absolute flex h-16 w-16 items-center justify-center rounded-full border border-ivory/60 bg-obsidian/50 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="#f4f2ea" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             </span>
@@ -193,57 +211,68 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
           </button>
         ) : (
           <>
-            <button className="absolute inset-0 flex items-center justify-center px-5 pb-24 pt-8 sm:pb-16" onClick={toggle} aria-label={playing ? "Pausar" : "Reproduzir"}>
+            {/* Com os controles ocultos, o primeiro toque só os traz de volta. */}
+            <button className="absolute inset-0 flex items-center justify-center px-5 pb-24 pt-8 sm:pb-16" onClick={() => { if (playing && !active) wake(); else toggle(); }} aria-label={playing ? "Pausar" : "Reproduzir"}>
               <div key={visualKey(cue.visual)} className="fade-in flex w-full items-center justify-center"><Stage v={cue.visual} /></div>
             </button>
             {captions && cue.text && (
-              <p className="pointer-events-none absolute inset-x-0 bottom-14 mx-auto max-w-2xl px-4 text-center text-[0.8rem] leading-snug text-ivory sm:bottom-16 sm:text-base" aria-live="off">
+              <p className="pointer-events-none absolute inset-x-0 bottom-[4.6rem] mx-auto max-w-2xl px-4 text-center text-[0.8rem] leading-snug text-ivory sm:bottom-20 sm:text-base" aria-live="off">
                 <span className="rounded bg-obsidian/80 box-decoration-clone px-2 py-0.5">{cue.text}</span>
               </p>
             )}
-            <p className="num pointer-events-none absolute left-4 top-3 text-xs tracking-[0.14em] text-mute">ATO {act.numeral} · {act.title.toUpperCase()}</p>
+            <p className={`pointer-events-none absolute left-4 top-3 text-sm text-mute transition-opacity duration-300 ${showControls ? "" : "opacity-0"}`}>Ato {act.numeral}: {act.title}</p>
           </>
         )}
 
         {started && (
-          <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-obsidian via-obsidian/90 to-transparent px-3 pb-2 pt-6 sm:gap-3 sm:px-4">
-            <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ivory hover:bg-surface" onClick={toggle} aria-label={playing ? "Pausar" : "Reproduzir"}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{playing ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}</svg>
-            </button>
-            <span className="num shrink-0 text-xs text-mute sm:text-sm">{clock(time)} / {clock(VSL_DURATION)}</span>
-            <input type="range" min={0} max={VSL_DURATION} step={0.5} value={time} onChange={(e) => seek(Number(e.target.value))}
-              className="h-11 min-w-0 flex-1 accent-[#d9bc75]" aria-label="Posição" aria-valuetext={`${clock(time)}, ato ${act.numeral}`} />
-            <button className={`num hidden h-11 shrink-0 rounded-lg px-2 text-xs hover:bg-surface sm:block ${captions ? "text-gold" : "text-mute"}`} aria-pressed={captions} onClick={() => setCaptions((c) => !c)}>Legendas</button>
-            <button className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-surface ${sound ? "text-gold" : "text-mute"}`} aria-pressed={sound} aria-label={sound ? "Desativar som" : "Ativar som ambiente"} onClick={() => setSound((s) => !s)}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z" />{sound ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5m0-5-5 5" />}
-              </svg>
-            </button>
-            <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-surface hover:text-ivory" aria-label="Tela cheia"
-              onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void frame.current?.requestFullscreen?.().catch(() => undefined); }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
-            </button>
+          <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian via-obsidian/90 to-transparent px-3 pb-2 pt-8 transition-opacity duration-300 sm:px-4 ${showControls ? "" : "pointer-events-none opacity-0"}`}>
+            {/* Linha do tempo: um trecho por ato, proporcional à duração. */}
+            <div className="relative h-5">
+              <div className="absolute inset-x-0 top-2 flex h-1 gap-[3px]" aria-hidden="true">
+                {VSL_ACTS.map((a) => {
+                  const fill = Math.max(0, Math.min(1, (time - a.start) / (a.end - a.start)));
+                  return (
+                    <span key={a.numeral} className="relative h-full overflow-hidden rounded-full bg-line" style={{ flexGrow: a.end - a.start, flexBasis: 0 }}>
+                      <span className="absolute inset-y-0 left-0 bg-gold" style={{ width: `${fill * 100}%` }} />
+                    </span>
+                  );
+                })}
+              </div>
+              <input type="range" min={0} max={VSL_DURATION} step={0.5} value={time} onChange={(e) => { seek(Number(e.target.value)); wake(); }}
+                className="absolute inset-0 h-5 w-full cursor-pointer opacity-0" aria-label="Posição" aria-valuetext={`${clock(time)}, ato ${act.numeral}: ${act.title}`} />
+            </div>
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ivory hover:bg-surface" onClick={toggle} aria-label={playing ? "Pausar" : "Reproduzir"}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{playing ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}</svg>
+              </button>
+              <button className="flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-surface hover:text-ivory disabled:opacity-30" onClick={() => jump(-1)} disabled={cue.act === 0} aria-label="Ato anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12l-10-6z" /></svg>
+              </button>
+              <button className="flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-surface hover:text-ivory disabled:opacity-30" onClick={() => jump(1)} disabled={cue.act === VSL_ACTS.length - 1} aria-label="Próximo ato">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6v12l10-6z" /></svg>
+              </button>
+              <span className="num ml-1 shrink-0 text-xs text-mute sm:text-sm">{clock(time)} / {clock(VSL_DURATION)}</span>
+              <span className="flex-1" />
+              <button className={`h-11 shrink-0 rounded-lg px-2 text-xs hover:bg-surface sm:text-sm ${captions ? "text-gold" : "text-mute"}`} aria-pressed={captions} onClick={() => setCaptions((c) => !c)}>Legendas</button>
+              <button className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-surface ${sound ? "text-gold" : "text-mute"}`} aria-pressed={sound} aria-label={sound ? "Desativar som" : "Ativar som ambiente"} onClick={() => setSound((x) => !x)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z" />{sound ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5m0-5-5 5" />}
+                </svg>
+              </button>
+              <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-surface hover:text-ivory" aria-label="Tela cheia"
+                onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void frame.current?.requestFullscreen?.().catch(() => undefined); }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+              </button>
+            </div>
           </div>
         )}
       </div>
 
-      <figcaption className="mt-3">
-        <ol className="flex flex-wrap justify-center gap-1.5" aria-label="Atos da VSL">
-          {VSL_ACTS.map((a, i) => (
-            <li key={a.numeral}>
-              <button onClick={() => seek(a.start, true)} aria-current={started && cue.act === i ? "true" : undefined}
-                className={`num min-h-11 rounded-lg border px-3 text-xs transition-colors ${started && cue.act === i ? "border-gold text-ivory" : "border-line text-mute hover:text-ivory"}`}>
-                {a.numeral}<span className="hidden sm:inline"> · {a.title}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        {showNote && (
-          <p className="mt-3 text-center text-sm text-mute">
-            Animatic do roteiro aprovado, com a locução em legendas. A VSL filmada substitui este player quando estiver pronta.
-          </p>
-        )}
-      </figcaption>
+      {showNote && (
+        <figcaption className="mt-3 text-center text-sm text-mute">
+          Animatic do roteiro aprovado, com a locução em legendas. A VSL filmada substitui este player quando estiver pronta.
+        </figcaption>
+      )}
     </figure>
   );
 }

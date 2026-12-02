@@ -68,4 +68,5 @@ limite de requisições em login, cadastro, simulação e laboratório.
 Brand Kit ORÁCULO 2.0 (Dark Tech Minimalism), tokens em `src/app/globals.css`: fundo `#050505`,
 superfícies `#141414`, bordas `#282828`, ouro `#D9BC75`, texto `#F4F2EA` / `#A1A1A1`; verde só para
 confirmação. Open Sans nos textos, DejaVu Sans Mono em números e códigos. Marca em `public/brand/`
-(arquivos do kit). A esfera negra com luz dourada de recorte é desenhada em SVG.
+(vetores do kit). A esfera é uma só em todo o produto: `Sphere.tsx` usa os renders oficiais
+(`public/arte/esfera.webp` e `esfera-aberta.webp`) como base e sobrepõe, em SVG, o que reage aos estágios.

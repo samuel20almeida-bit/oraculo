@@ -16,7 +16,7 @@ const email = `e2e-${Date.now()}@oraculo.test`;
 const shot = async (page, name, fullPage = true) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage });
 const step = (msg) => console.log(`✓ ${msg}`);
 const combination = async (page) =>
-  (await page.getAttribute("section[aria-label='Combinação'] p[aria-label]", "aria-label")).split(": ")[1].split(", ").map(Number);
+  page.$$eval("section[aria-label='Combinação'] ul[aria-label='Dezenas'] li", (els) => els.map((li) => Number(li.textContent)));
 
 const browser = await chromium.launch();
 const errors = [];
@@ -34,31 +34,37 @@ try {
   assert.ok((await page.locator("text=CONCEITO FICCIONAL >> visible=true").count()) > 0, "marcação de ficção visível");
   await shot(page, "p1-pagina");
   await page.click("[aria-label='Assistir à VSL']");
-  await page.waitForSelector("text=ATO I · O IMPOSSÍVEL");
+  await page.waitForSelector("text=Ato I: O impossível");
   await page.waitForSelector("text=22:04");
-  await page.click("[aria-label='Atos da VSL'] button >> nth=2");
-  await page.waitForSelector("text=ATO III · A DESCOBERTA");
+  await page.click("[aria-label='Próximo ato']");
+  await page.click("[aria-label='Próximo ato']");
+  await page.waitForSelector("text=Ato III: A descoberta");
   await page.waitForSelector("text=1 em 10");
   await shot(page, "p2-vsl-ato3", false);
-  await page.click("[aria-label='Atos da VSL'] button >> nth=4");
+  await page.locator("[aria-label='VSL: A Revolução Laplace']").hover(); // os controles reaparecem ao gesto
+  await page.waitForTimeout(250);
+  await page.click("[aria-label='Próximo ato']");
+  await page.click("[aria-label='Próximo ato']");
   await page.waitForSelector("text=HORIZON — Combinação gerada.", { timeout: 20000 });
-  await page.click("[aria-label='Pausar'] >> nth=0");
+  await page.locator("[aria-label='VSL: A Revolução Laplace']").hover(); // os controles reaparecem ao gesto
+  await page.waitForTimeout(250);
+  await page.click("[aria-label='Pausar'] >> nth=-1");
   await shot(page, "p3-vsl-ato5", false);
   step("página da campanha: 7 seções; VSL reproduz, pausa e salta entre atos");
 
-  await page.click("[role=tab]:has-text('Comparador de resultados')");
+  await page.locator("#oraculo [role=tab]:has-text('Comparador de resultados')").click();
   await page.waitForSelector("text=números em comum");
   await page.locator("#oraculo").scrollIntoViewIfNeeded();
   await shot(page, "p4-conheca", false);
   await page.locator("#escolha").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await shot(page, "p5-escolha", false);
-  const [azul, rubro] = await Promise.all(["Voltar", "Explorar"].map((t) => page.locator(`#escolha a.btn:has-text('${t}')`).boundingBox()));
+  const [azul, rubro] = await Promise.all(["voltar", "explorar"].map((t) => page.locator(`#escolha a[data-choice=${t}]`).boundingBox()));
   assert.deepEqual([Math.round(azul.width), Math.round(azul.height)], [Math.round(rubro.width), Math.round(rubro.height)], "escolhas com o mesmo peso visual");
   assert.ok(await page.isVisible("text=Cada consulta, um registro."));
   assert.equal(await page.locator("#faq a[target=_blank]").count(), 8, "oito referências com link");
 
-  await page.click("#escolha a.btn:has-text('Explorar')");
+  await page.click("#escolha a[data-choice=explorar]");
   await page.waitForURL("**/acesso");
   await page.waitForSelector("text=Ícaro Valente");
   assert.equal(await page.locator("input, select, textarea").count(), 0, "nenhum campo de dados na tela de acesso");

@@ -18,13 +18,13 @@ const STAGE_MS = 1600;
 const OPENING_MS = 1900;
 
 /** A combinação em uma linha tipográfica: 04 · 11 · 17 · 28 · 33 · 52 */
-function Combination({ modality, combination, animate, size }: { modality: Modality; combination: Game; animate?: boolean; size: "hero" | "page" }) {
+function Combination({ modality, combination, animate }: { modality: Modality; combination: Game; animate?: boolean }) {
   if (combination[0].length > 8) return <Dezenas modality={modality} game={combination} animate={animate} />;
   let k = 0;
   // Tamanho que mantém o grupo principal em uma única linha em qualquer largura de tela:
   // cada número ocupa ~1,21em e cada separador ~1em.
   const n = combination[0].length;
-  const fontSize = `min(${size === "hero" ? 3 : 2.5}rem, calc((100vw - ${size === "hero" ? 3 : 5.6}rem) / ${(n * 1.21 + (n - 1)).toFixed(2)}))`;
+  const fontSize = `min(3rem, calc((100vw - 3rem) / ${(n * 1.21 + (n - 1)).toFixed(2)}))`;
   return (
     <div className="space-y-3">
       {modality.pools.map((p, i) => (
@@ -109,9 +109,9 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
         </button>
       </div>
 
-      <Sphere stage={phase} className="mt-2 w-[min(74vw,300px)] shrink-0" />
+      <Sphere stage={phase} className="-my-4 w-[min(92vw,380px)] shrink-0" />
 
-      <div className="flex min-h-44 w-full max-w-md shrink-0 flex-col items-center text-center" aria-live="polite">
+      <div className="relative z-10 flex min-h-44 w-full max-w-md shrink-0 flex-col items-center text-center" aria-live="polite">
         {phase <= 4 && (
           <div key={phase} className="rise-in">
             <p className="num text-sm tracking-[0.14em] text-gold">ESTÁGIO {stage.numeral} · {stage.module}</p>
@@ -125,7 +125,7 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
         {phase === 6 && (
           <div className="w-full">
             <p className="rise-in text-mute">Simulação concluída.</p>
-            <div className="mt-4"><Combination modality={modality} combination={simulation.combination} animate size="hero" /></div>
+            <div className="mt-4"><Combination modality={modality} combination={simulation.combination} animate /></div>
             <p className="rise-in mt-4 text-sm text-mute" style={{ animationDelay: "900ms" }}>
               {modality.name}. Experimento <span className="num">{simulation.code}</span>.
             </p>
@@ -201,8 +201,8 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
         </p>
       </header>
 
-      <section className="panel py-8" aria-label="Combinação">
-        <Combination modality={m} combination={s.combination} size="page" />
+      <section className="flex justify-center py-2" aria-label="Combinação">
+        <Dezenas modality={m} game={s.combination} />
       </section>
 
       <div className="space-y-2.5">
