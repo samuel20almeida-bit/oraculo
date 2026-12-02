@@ -51,19 +51,24 @@ somem da tela, e a tecla **G** abre o painel do diretor com estados predefinidos
 No modo de gravação o protocolo de confirmação é fixo (`LPX-2204-AC97`), para continuidade entre tomadas.
 Com sessão aberta, `/?pagina=1` mostra a página em vez do aplicativo.
 
-### Editor da página
+### Edição da página
 
-Em **Minha conta → Painel da campanha → Editar página** (`/painel/pagina`) é possível alterar, sem
-novo deploy: título e subtítulo, o texto abaixo do vídeo, Projeto Laplace, os seis recursos, os três
-passos, a oferta e o **preço exibido**, os textos das duas pílulas, as perguntas frequentes, os dados
-do personagem da tela de acesso e o endereço do vídeo final da VSL.
+Quem administra o site edita a página de dois jeitos:
 
-- O que é salvo vale na hora para a página, a tela de acesso e a VSL.
-- Cada gravação fica no histórico: há *Desfazer a última alteração salva* e *Restaurar o texto original*.
-- Campos têm limite de tamanho; um dado inválido é recusado, e um dado salvo corrompido faz só aquela
-  seção voltar ao original, sem derrubar a página.
-- Só quem administra o site edita (mesma regra do painel).
-- Não são editáveis pelo painel: o roteiro aprovado da VSL, as imagens e as marcações de ficção.
+- **Direto na página** (`/?editar=1`, ou o botão *Editar página* que aparece no canto para a conta
+  administradora): todo texto ganha um contorno e pode ser alterado no lugar — títulos, parágrafos,
+  menu, recursos, passos, preço, o que vai escrito nas pílulas, perguntas e respostas, rodapé. As
+  imagens da capa da VSL e do Projeto Laplace ganham *Trocar imagem*. Uma barra fixa salva ou descarta.
+- **Formulário completo** (`/painel/pagina`): os mesmos textos, mais o que não cabe na página:
+  acrescentar e remover parágrafos, itens e perguntas; as **legendas da VSL**, fala por fala; os textos
+  e o personagem da **tela de acesso**; o endereço do vídeo final.
+
+Regras: o que é salvo vale na hora, sem deploy; cada gravação fica no histórico (*desfazer* e
+*restaurar o texto original*); cada campo tem limite de tamanho; imagens até 3 MB, em PNG, JPEG ou
+WebP, conferidas pelo conteúdo do arquivo.
+
+Não são editáveis: a marcação "CONCEITO FICCIONAL" e os avisos de adereço (somem só no modo de
+gravação), o logo, e as artes que têm encaixe fixo com a interface (esfera, smartphone e cápsulas).
 
 ### Rastreamento próprio
 
@@ -127,7 +132,7 @@ Defina `DATABASE_URL` (ou `POSTGRES_URL`) e `ORACULO_AUTO_MIGRATE=1`, ou rode `n
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 49 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento, editor da página e integração em PostgreSQL real em memória |
+| `npm test` | 54 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento, editor da página e integração em PostgreSQL real em memória |
 | `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
 | `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |

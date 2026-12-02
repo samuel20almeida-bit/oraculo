@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { OracleMark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
 import { COMBINATION_EXAMPLE } from "@/content/campanha";
+import { E, useEditing } from "./Edit";
 
 /** Seção 03: mockups animados do aplicativo, um por recurso. */
 const ICONS = {
@@ -107,7 +108,8 @@ const MOCKS: Record<FeatureId, () => React.ReactNode> = {
   sequencia: SequenceMock, simulacoes: MathMock, assistente: AssistantMock, historico: HistoryMock, comparador: CompareMock, laboratorio: LabMock,
 };
 
-export function Showcase({ initial, features: FEATURES }: { initial?: string; features: Feature[] }) {
+export function Showcase({ initial, features: FEATURES }: { initial?: string; features: Feature[]; label?: string }) {
+  const editing = useEditing();
   // Sem recurso selecionado, o smartphone mostra o render oficial (combinação simulada).
   const [active, setActive] = useState<FeatureId | null>(FEATURES.some((f) => f.id === initial) ? (initial as FeatureId) : null);
   const Mock = active ? MOCKS[active] : null;
@@ -129,17 +131,23 @@ export function Showcase({ initial, features: FEATURES }: { initial?: string; fe
         </div>
       </div>
       <div role="tablist" aria-label="Recursos do ORÁCULO" className="border-t border-line">
-        {FEATURES.map((f) => (
-          <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive((cur) => (cur === f.id ? null : f.id))}
-            className={`group flex w-full items-start gap-4 border-b border-line py-4 pl-4 pr-2 text-left transition-colors ${active === f.id ? "border-l-2 border-l-gold" : "border-l-2 border-l-transparent"}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brand/${ICONS[f.id]}.svg`} width={28} height={28} alt="" className={`mt-0.5 shrink-0 transition-opacity ${active === f.id ? "" : "opacity-60 group-hover:opacity-100"}`} />
-            <span>
-              <span className={`block text-lg transition-colors ${active === f.id ? "text-ivory" : "text-mute group-hover:text-ivory"}`}>{f.name}</span>
-              <span className="mt-0.5 block leading-snug text-mute">{f.text}</span>
-            </span>
-          </button>
-        ))}
+        {FEATURES.map((f, i) => {
+          const body = (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/brand/${ICONS[f.id]}.svg`} width={28} height={28} alt="" className={`mt-0.5 shrink-0 transition-opacity ${active === f.id ? "" : "opacity-60 group-hover:opacity-100"}`} />
+              <span>
+                <span className={`block text-lg transition-colors ${active === f.id ? "text-ivory" : "text-mute group-hover:text-ivory"}`}><E k={`oraculo.features.${i}.name`} v={f.name} /></span>
+                <span className="mt-0.5 block leading-snug text-mute"><E k={`oraculo.features.${i}.text`} v={f.text} /></span>
+              </span>
+            </>
+          );
+          const cls = `group flex w-full items-start gap-4 border-b border-line py-4 pl-4 pr-2 text-left transition-colors ${active === f.id ? "border-l-2 border-l-gold" : "border-l-2 border-l-transparent"}`;
+          // No modo de edição a linha deixa de ser botão, para o texto poder ser editado.
+          return editing
+            ? <div key={f.id} className={cls}>{body}</div>
+            : <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive((cur) => (cur === f.id ? null : f.id))} className={cls}>{body}</button>;
+        })}
       </div>
     </div>
   );

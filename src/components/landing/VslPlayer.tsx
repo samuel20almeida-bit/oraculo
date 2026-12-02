@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
-import { COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, type Visual } from "@/content/campanha";
+import { COMBINATION_EXAMPLE, cueAt, VSL_ACTS, VSL_DURATION, VSL_TIMELINE, type Visual } from "@/content/campanha";
 import { Ambience } from "@/lib/sensory";
 import { track } from "@/lib/track";
+import { EditableImage, useEditing } from "./Edit";
 
 /**
  * Player da VSL "A Revolução Laplace".
@@ -108,7 +109,22 @@ function Stage({ v, price }: { v: Visual; price: string }) {
 
 const visualKey = (v: Visual) => JSON.stringify(v);
 
-export function VslPlayer({ videoUrl, startAct, showNote, price }: { videoUrl?: string; startAct?: number; showNote: boolean; price: string }) {
+interface Props {
+  videoUrl?: string;
+  startAct?: number;
+  showNote: boolean;
+  price: string;
+  /** Legendas na ordem das falas do roteiro (editáveis no painel). */
+  captions: string[];
+  cover: string;
+  coverCustom: boolean;
+}
+
+// Posição de cada fala com texto dentro da linha do tempo, para casar com `captions`.
+const CAPTION_INDEX = new Map(VSL_TIMELINE.filter((c) => c.text).map((c, i) => [c.start, i]));
+
+export function VslPlayer({ videoUrl, startAct, showNote, price, captions: captionTexts, cover, coverCustom }: Props) {
+  const editing = useEditing();
   const initial = startAct && VSL_ACTS[startAct - 1] ? VSL_ACTS[startAct - 1].start : 0;
   const [time, setTime] = useState(initial);
   const [playing, setPlaying] = useState(false);
@@ -192,6 +208,7 @@ export function VslPlayer({ videoUrl, startAct, showNote, price }: { videoUrl?: 
     setPlaying((p) => !p);
   };
   const cue = cueAt(time);
+  const caption = cue.text ? captionTexts[CAPTION_INDEX.get(cue.start) ?? -1] ?? cue.text : "";
   const act = VSL_ACTS[cue.act];
   const showControls = !playing || active;
   const jump = (delta: number) => {
@@ -211,25 +228,31 @@ export function VslPlayer({ videoUrl, startAct, showNote, price }: { videoUrl?: 
           if (e.key === "ArrowLeft") seek(time - 5);
         }}>
         {!started ? (
-          <button className="absolute inset-0 flex flex-col items-center justify-center" onClick={toggle} aria-label="Assistir à VSL">
-            {/* Capa: render oficial do Núcleo Laplace (kit de referências da PV). */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/arte/capa-vsl.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <span className="light-sweep" />
-            <span className="absolute flex h-16 w-16 items-center justify-center rounded-full border border-ivory/60 bg-obsidian/50 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#f4f2ea" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            </span>
-            <span className="absolute top-[62%] text-[0.65rem] tracking-[0.42em] text-ivory sm:text-sm">PROJETO LAPLACE</span>
-          </button>
+          editing ? (
+            // No modo de edição a capa não inicia o vídeo: fica disponível para troca.
+            <div className="absolute inset-0 flex items-center justify-center" data-edit-allow>
+              <EditableImage assetKey="capa-vsl" src={cover} custom={coverCustom} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+          ) : (
+            <button className="absolute inset-0 flex flex-col items-center justify-center" onClick={toggle} aria-label="Assistir à VSL">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cover} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="light-sweep" />
+              <span className="absolute flex h-16 w-16 items-center justify-center rounded-full border border-ivory/60 bg-obsidian/50 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#f4f2ea" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span className="absolute top-[62%] text-[0.65rem] tracking-[0.42em] text-ivory sm:text-sm">PROJETO LAPLACE</span>
+            </button>
+          )
         ) : (
           <>
             {/* Com os controles ocultos, o primeiro toque só os traz de volta. */}
             <button className="absolute inset-0 flex items-center justify-center px-5 pb-24 pt-8 sm:pb-16" onClick={() => { if (playing && !active) wake(); else toggle(); }} aria-label={playing ? "Pausar" : "Reproduzir"}>
               <div key={visualKey(cue.visual)} className="fade-in flex w-full items-center justify-center"><Stage v={cue.visual} price={price} /></div>
             </button>
-            {captions && cue.text && (
+            {captions && caption && (
               <p className="pointer-events-none absolute inset-x-0 bottom-[4.6rem] mx-auto max-w-2xl px-4 text-center text-[0.8rem] leading-snug text-ivory sm:bottom-20 sm:text-base" aria-live="off">
-                <span className="rounded bg-obsidian/80 box-decoration-clone px-2 py-0.5">{cue.text}</span>
+                <span className="rounded bg-obsidian/80 box-decoration-clone px-2 py-0.5">{caption}</span>
               </p>
             )}
             <p className={`pointer-events-none absolute left-4 top-3 text-sm text-mute transition-opacity duration-300 ${showControls ? "" : "opacity-0"}`}>Ato {act.numeral}: {act.title}</p>

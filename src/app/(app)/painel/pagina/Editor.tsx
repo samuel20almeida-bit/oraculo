@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { PageContent } from "@/content/pagina";
@@ -185,6 +186,48 @@ export function Editor({ initial, original, edited, canUndo }: { initial: PageCo
           {c.faq.items.length < 12 && <button type="button" className="btn btn-secondary min-h-11 text-sm" onClick={() => patch("faq", { items: [...c.faq.items, { q: "", a: "" }] })}>Acrescentar pergunta</button>}
         </Group>
 
+        <Group title="Tela de acesso">
+          <Field id="ta-titulo" label="Título" value={c.telaAcesso.titulo} max={60} onChange={(v) => patch("telaAcesso", { titulo: v })} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id="ta-voltar" label="Botão de voltar" value={c.telaAcesso.voltar} max={18} onChange={(v) => patch("telaAcesso", { voltar: v })} />
+            <Field id="ta-confirmar" label="Botão de confirmar" value={c.telaAcesso.confirmar} max={18} onChange={(v) => patch("telaAcesso", { confirmar: v })} />
+          </div>
+          <Field id="ta-proc" label="Texto durante o processamento" value={c.telaAcesso.processando} max={60} onChange={(v) => patch("telaAcesso", { processando: v })} />
+          <Field id="ta-marca" label="Linha acima da confirmação" value={c.telaAcesso.marca} max={40} onChange={(v) => patch("telaAcesso", { marca: v })} />
+          <Field id="ta-conf" label="Mensagem de confirmação" value={c.telaAcesso.confirmado} max={60} onChange={(v) => patch("telaAcesso", { confirmado: v })} />
+          <Field id="ta-lib" label="Frase após o nome do personagem" value={c.telaAcesso.liberado} max={120} onChange={(v) => patch("telaAcesso", { liberado: v })} />
+          <Field id="ta-entrar" label="Botão final" value={c.telaAcesso.entrar} max={40} onChange={(v) => patch("telaAcesso", { entrar: v })} />
+        </Group>
+
+        <Group title="Legendas da VSL">
+          <p className="text-sm text-mute">As falas do animatic, na ordem do roteiro. O tempo de cada fala não muda.</p>
+          {c.vsl.legendas.map((text, i) => (
+            <Field key={i} id={`leg-${i}`} label={`Fala ${i + 1}`} value={text} max={400} area onChange={(v) => patch("vsl", { legendas: c.vsl.legendas.map((x, j) => (j === i ? v : x)) })} />
+          ))}
+          <button type="button" className="min-h-11 text-sm text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={() => set("vsl", original.vsl)}>Voltar ao roteiro aprovado</button>
+        </Group>
+
+        <Group title="Menu, rótulos e rodapé">
+          {c.detalhes.nav.map((x, i) => (
+            <Field key={i} id={`nav-${i}`} label={`Item ${i + 1} do menu`} value={x} max={30} onChange={(v) => patch("detalhes", { nav: c.detalhes.nav.map((y, j) => (j === i ? v : y)) })} />
+          ))}
+          <Field id="det-entrar" label="Link de entrada" value={c.detalhes.entrar} max={20} onChange={(v) => patch("detalhes", { entrar: v })} />
+          {c.detalhes.camadas.map((layer, i) => (
+            <div key={i} className="grid gap-4 sm:grid-cols-2">
+              <Field id={`cam-n-${i}`} label={`Camada ${i + 1}: nome`} value={layer.nome} max={30} onChange={(v) => patch("detalhes", { camadas: c.detalhes.camadas.map((y, j) => (j === i ? { ...y, nome: v } : y)) })} />
+              <Field id={`cam-o-${i}`} label="Legenda" value={layer.onde} max={40} onChange={(v) => patch("detalhes", { camadas: c.detalhes.camadas.map((y, j) => (j === i ? { ...y, onde: v } : y)) })} />
+            </div>
+          ))}
+          <Field id="det-nucleos" label="Frase dos sete núcleos" value={c.detalhes.nucleos} max={120} onChange={(v) => patch("detalhes", { nucleos: v })} />
+          <Field id="det-telas" label="Nota abaixo das telas" value={c.detalhes.notaTelas} max={160} onChange={(v) => patch("detalhes", { notaTelas: v })} />
+          <Field id="det-rotulo" label="Rótulo das combinações" value={c.detalhes.rotuloCombinacao} max={40} onChange={(v) => patch("detalhes", { rotuloCombinacao: v })} />
+          <Field id="det-salvo" label="Selo de registro" value={c.detalhes.registroSalvo} max={40} onChange={(v) => patch("detalhes", { registroSalvo: v })} />
+          <Field id="det-hist" label="Título do painel de histórico" value={c.detalhes.historicoPainel} max={60} onChange={(v) => patch("detalhes", { historicoPainel: v })} />
+          <Field id="det-histr" label="Rodapé do painel de histórico" value={c.detalhes.historicoRodape} max={60} onChange={(v) => patch("detalhes", { historicoRodape: v })} />
+          <Field id="det-nota" label="Nota do cartão de acesso" value={c.detalhes.notaAcesso} max={160} onChange={(v) => patch("detalhes", { notaAcesso: v })} />
+          <Field id="det-rodape" label="Assinatura do rodapé" value={c.detalhes.rodape} max={160} onChange={(v) => patch("detalhes", { rodape: v })} />
+        </Group>
+
         <Group title="Personagem da tela de acesso">
           <p className="text-sm text-mute">Dados fictícios exibidos no checkout de cena. Não use dados de uma pessoa real.</p>
           <Field id="per-name" label="Nome" value={c.personagem.name} max={60} onChange={(v) => patch("personagem", { name: v })} />
@@ -195,7 +238,8 @@ export function Editor({ initial, original, edited, canUndo }: { initial: PageCo
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
-        <a href="/?pagina=1" target="_blank" rel="noreferrer" className="flex min-h-11 items-center text-ivory underline underline-offset-4">Abrir a página em outra aba</a>
+        <Link href="/?editar=1" className="flex min-h-11 items-center text-ivory underline underline-offset-4">Editar direto na página</Link>
+        <a href="/?pagina=1" target="_blank" rel="noreferrer" className="flex min-h-11 items-center text-mute underline underline-offset-4 hover:text-ivory">Abrir a página em outra aba</a>
         {canUndo && <button type="button" className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={() => act("desfazer", "Voltar à versão salva anterior?")}>Desfazer a última alteração salva</button>}
         {edited && <button type="button" className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={() => act("restaurar-original", "Voltar toda a página ao texto original?")}>Restaurar o texto original</button>}
       </div>

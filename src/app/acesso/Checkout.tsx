@@ -17,7 +17,7 @@ export type CheckoutState = "resumo" | "processando" | "confirmado";
 const PROCESSING_MS = 3200;
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
-export function Checkout({ recording, initial, character: CHARACTER, price: ACCESS_PRICE, cardLabel }: { recording: boolean; initial: CheckoutState; character: PageContent["personagem"]; price: string; cardLabel: string }) {
+export function Checkout({ recording, initial, character: CHARACTER, price: ACCESS_PRICE, cardLabel, text: t }: { recording: boolean; initial: CheckoutState; character: PageContent["personagem"]; price: string; cardLabel: string; text: PageContent["telaAcesso"] }) {
   const [state, setState] = useState<CheckoutState>(initial);
   const q = recording ? "?gravacao=1" : "";
   // Protocolo de cena: fixo no modo de gravação, para continuidade entre tomadas.
@@ -47,7 +47,7 @@ export function Checkout({ recording, initial, character: CHARACTER, price: ACCE
         {state === "resumo" && (
           <div className="page-in">
             <Sphere orbit={false} className="mx-auto -mb-10 w-44" />
-            <h1 className="relative z-10 text-center text-3xl font-light">Confirmar acesso</h1>
+            <h1 className="relative z-10 text-center text-3xl font-light">{t.titulo}</h1>
             <div className="mt-8 rounded-2xl border border-gold/30 bg-surface p-6 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)]">
               <p className="text-sm text-mute">{cardLabel}</p>
               <p className="mt-1 text-2xl font-light">{CHARACTER.name}</p>
@@ -58,8 +58,8 @@ export function Checkout({ recording, initial, character: CHARACTER, price: ACCE
               </div>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <Link href={`/${q}#escolha`} className="btn btn-azul">Voltar</Link>
-              <button className="btn btn-rubro" data-track="checkout_confirm" onClick={() => setState("processando")}>Confirmar</button>
+              <Link href={`/${q}#escolha`} className="btn btn-azul">{t.voltar}</Link>
+              <button className="btn btn-rubro" data-track="checkout_confirm" onClick={() => setState("processando")}>{t.confirmar}</button>
             </div>
             {!recording && (
               <p className="mt-6 text-center text-sm leading-snug text-mute">
@@ -72,8 +72,8 @@ export function Checkout({ recording, initial, character: CHARACTER, price: ACCE
         {state === "processando" && (
           <div className="fade-in flex flex-col items-center text-center" role="status">
             <Sphere stage={2} className="-mb-6 w-72" />
-            <p className="relative z-10 text-sm tracking-[0.34em] text-gold">PROJETO LAPLACE</p>
-            <p className="caret mt-3 text-xl font-light">Estabelecendo acesso</p>
+            <p className="relative z-10 text-sm tracking-[0.34em] text-gold">{t.marca}</p>
+            <p className="caret mt-3 text-xl font-light">{t.processando}</p>
           </div>
         )}
 
@@ -81,13 +81,13 @@ export function Checkout({ recording, initial, character: CHARACTER, price: ACCE
           <div className="flex flex-col items-center text-center">
             {/* A esfera se abre (render em camadas) e o texto entra em seguida. */}
             <Sphere stage={5} orbit={false} className="fade-in -mb-4 w-72 sm:w-80" />
-            <p className="rise-in relative z-10 text-sm tracking-[0.34em] text-gold" style={{ animationDelay: "500ms" }}>PROJETO LAPLACE</p>
-            <h1 className="number-in mt-4 text-[1.75rem] font-light leading-tight tracking-wide sm:text-4xl" style={{ animationDelay: "900ms" }}>ACESSO SIMULADO CONFIRMADO</h1>
+            <p className="rise-in relative z-10 text-sm tracking-[0.34em] text-gold" style={{ animationDelay: "500ms" }}>{t.marca}</p>
+            <h1 className="number-in mt-4 text-[1.75rem] font-light leading-tight tracking-wide sm:text-4xl" style={{ animationDelay: "900ms" }}>{t.confirmado}</h1>
             <div className="rise-in flex flex-col items-center" style={{ animationDelay: "1500ms" }}>
               <p className="confirm mt-7"><span className="num">{protocol}</span></p>
-              <p className="mt-4 text-mute">{CHARACTER.name}, sua experiência está liberada.</p>
+              <p className="mt-4 text-mute">{CHARACTER.name}{t.liberado ? `, ${t.liberado}` : ""}</p>
             </div>
-            <Link href="/entrar" data-track="app_enter" className="btn btn-primary rise-in mt-8 w-full" style={{ animationDelay: "1900ms" }}>Acessar o ORÁCULO</Link>
+            <Link href="/entrar" data-track="app_enter" className="btn btn-primary rise-in mt-8 w-full" style={{ animationDelay: "1900ms" }}>{t.entrar}</Link>
             {!recording && <p className="mt-5 text-sm text-mute">Nenhuma cobrança foi feita. O protocolo é fictício.</p>}
           </div>
         )}

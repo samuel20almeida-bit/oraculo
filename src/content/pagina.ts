@@ -5,6 +5,10 @@
  * Em parágrafos, **texto entre asteriscos** aparece em destaque.
  */
 import { z } from "zod";
+import { VSL_TIMELINE } from "./campanha";
+
+/** Falas do roteiro aprovado, na ordem em que aparecem (só as que têm texto). */
+export const SCRIPT_CAPTIONS: string[] = VSL_TIMELINE.filter((c) => c.text).map((c) => c.text);
 
 const line = (max: number) => z.string().trim().min(1, "não pode ficar vazio").max(max);
 const optional = (max: number) => z.string().trim().max(max);
@@ -27,6 +31,28 @@ export const pageContentSchema = z.object({
   }),
   faq: z.object({ title: line(80), items: z.array(z.object({ q: line(160), a: line(900) })).max(12) }),
   personagem: z.object({ name: line(60), email: line(80), method: line(60), methodDetail: optional(40) }),
+  /** Textos menores espalhados pela página. */
+  detalhes: z.object({
+    nav: z.array(line(30)).length(5),
+    entrar: line(20),
+    camadas: z.array(z.object({ nome: line(30), onde: optional(40) })).length(3),
+    nucleos: optional(120),
+    notaTelas: optional(160),
+    rotuloCombinacao: line(40),
+    registroSalvo: line(40),
+    historicoPainel: line(60),
+    historicoRodape: optional(60),
+    notaAcesso: optional(160),
+    rodape: optional(160),
+  }),
+  /** Tela de acesso (checkout de cena). */
+  telaAcesso: z.object({
+    titulo: line(60), voltar: line(18), confirmar: line(18),
+    processando: line(60), marca: line(40), confirmado: line(60),
+    liberado: optional(120), entrar: line(40),
+  }),
+  /** Legendas da VSL, na ordem das falas do roteiro. */
+  vsl: z.object({ legendas: z.array(line(400)) }),
   /** Endereço do vídeo final da VSL (https). Vazio: o player reproduz o animatic do roteiro. */
   vslUrl: z.union([z.literal(""), z.url({ protocol: /^https$/ }).max(300)]),
 });
@@ -104,6 +130,25 @@ export const DEFAULT_PAGE_CONTENT: PageContent = {
       { q: "O que acontece se eu escolher Explorar?", a: "Nada é cobrado. O valor de R$ 97,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
     ],
   },
+  detalhes: {
+    nav: ["Projeto Laplace", "O ORÁCULO", "A experiência", "Acesso", "Perguntas"],
+    entrar: "Entrar",
+    camadas: [{ nome: "Simulação", onde: "camada externa" }, { nome: "Análise", onde: "camada intermediária" }, { nome: "Validação", onde: "núcleo" }],
+    nucleos: "Sete núcleos trabalham em conjunto, em uma única interface:",
+    notaTelas: "Telas demonstrativas. Todos os resultados exibidos são simulados.",
+    rotuloCombinacao: "Combinação simulada",
+    registroSalvo: "Registro salvo",
+    historicoPainel: "Histórico de simulações",
+    historicoRodape: "Dados de demonstração",
+    notaAcesso: "Experiência demonstrativa de simulação.",
+    rodape: "ORÁCULO — A Revolução Laplace. Uma obra de ficção científica.",
+  },
+  telaAcesso: {
+    titulo: "Confirmar acesso", voltar: "Voltar", confirmar: "Confirmar",
+    processando: "Estabelecendo acesso", marca: "PROJETO LAPLACE", confirmado: "ACESSO SIMULADO CONFIRMADO",
+    liberado: "sua experiência está liberada.", entrar: "Acessar o ORÁCULO",
+  },
+  vsl: { legendas: SCRIPT_CAPTIONS },
   personagem: { name: "Ícaro Valente", email: "icaro.valente@laplace.example", method: "Crédito de demonstração", methodDetail: "LPX •••• 2204" },
   vslUrl: "",
 };
@@ -120,8 +165,28 @@ export function mergePageContent(stored: unknown): PageContent {
       const value = (stored as Record<string, unknown>)[key];
       if (value === undefined) continue;
       const parsed = pageContentSchema.shape[key].safeParse(value);
-      if (parsed.success) out[key] = parsed.data;
+      if (!parsed.success) continue;
+      // As legendas acompanham o roteiro: com outra quantidade de falas, valem as originais.
+      if (key === "vsl" && (parsed.data as PageContent["vsl"]).legendas.length !== SCRIPT_CAPTIONS.length) continue;
+      out[key] = parsed.data;
     }
   }
   return out as PageContent;
+}
+
+/** Lê um valor do conteúdo por caminho, ex.: "faq.items.2.q". */
+export function getPath(content: PageContent, path: string): string {
+  let cur: unknown = content;
+  for (const part of path.split(".")) cur = (cur as Record<string, unknown> | undefined)?.[part];
+  return typeof cur === "string" ? cur : "";
+}
+
+/** Devolve uma cópia do conteúdo com o valor do caminho trocado. */
+export function setPath(content: PageContent, path: string, value: string): PageContent {
+  const out = structuredClone(content) as unknown as Record<string, unknown>;
+  const parts = path.split(".");
+  let cur = out;
+  for (const part of parts.slice(0, -1)) cur = cur[part] as Record<string, unknown>;
+  cur[parts[parts.length - 1]] = value;
+  return out as unknown as PageContent;
 }

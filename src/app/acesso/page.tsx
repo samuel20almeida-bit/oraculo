@@ -11,5 +11,5 @@ export default async function AcessoPage({ searchParams }: { searchParams: Promi
   const recording = sp.gravacao === "1";
   const initial = recording && STATES.includes(sp.estado as CheckoutState) ? (sp.estado as CheckoutState) : "resumo";
   const content = await getPageContent(await getDb());
-  return <Checkout recording={recording} initial={initial} character={content.personagem} price={content.acesso.price} cardLabel={content.acesso.cardLabel} />;
+  return <Checkout recording={recording} initial={initial} character={content.personagem} price={content.acesso.price} cardLabel={content.acesso.cardLabel} text={content.telaAcesso} />;
 }

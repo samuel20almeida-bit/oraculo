@@ -224,11 +224,47 @@ try {
   await page.click("text=Ver demonstração");
   await page.waitForSelector("text=Dados de demonstração");
   await shot(page, "16-painel-demo");
-  // Editor da página: salvar muda a página de vendas na hora; restaurar volta ao original.
+  // Edição direto na página: clicar no texto, digitar, salvar.
   await page.goto(BASE + "/painel");
   await page.click("text=Editar página");
-  await page.waitForURL("**/painel/pagina");
-  await page.waitForSelector("text=A página está com o texto original.");
+  await page.waitForURL("**/?editar=1");
+  await page.waitForSelector("text=Modo de edição: clique em qualquer texto para alterar.");
+  assert.equal(await page.locator("[aria-label='Aviso de cookies']").count(), 0, "sem aviso de cookies na edição");
+  assert.ok((await page.locator("[data-edit]").count()) > 60, "todos os textos da página são editáveis");
+  const titulo = page.locator("[data-edit='hero.title']");
+  await titulo.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("Título editado na própria página.");
+  const pilula = page.locator("[data-edit='escolha.explorar']");
+  await pilula.click(); // clicar na pílula edita o texto; não navega
+  assert.ok(page.url().includes("editar=1"), "links não navegam no modo de edição");
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("Entrar");
+  await page.locator("[data-edit='faq.title']").click(); // tira o foco: grava o campo
+  await page.waitForSelector("text=Alterações não salvas");
+  await shot(page, "17a-edicao-na-pagina", false);
+  await page.click("[data-editbar] >> text=Salvar alterações");
+  await page.waitForSelector("text=Página atualizada");
+  // Trocar a imagem do Projeto Laplace por um PNG mínimo e voltar à original.
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+  await page.setInputFiles("[aria-label='Arquivo da imagem projeto']", { name: "teste.png", mimeType: "image/png", buffer: png });
+  await page.waitForSelector("#projeto img[src^='/api/asset/projeto']");
+  await page.setInputFiles("[aria-label='Arquivo da imagem projeto']", { name: "falso.png", mimeType: "image/png", buffer: Buffer.from("<svg onload=alert(1)>") });
+  await page.waitForSelector("text=Envie uma imagem PNG, JPEG ou WebP.");
+  // A recusa (HTTP 400) é o comportamento esperado; o navegador a registra no console.
+  const esperado = errors.findIndex((e) => e.includes("400"));
+  assert.ok(esperado >= 0, "o envio do arquivo falso foi recusado pelo servidor");
+  errors.splice(esperado, 1);
+  await page.click("#projeto >> text=Voltar à original");
+  await page.waitForSelector("#projeto img[src='/arte/nucleo-camadas.webp']");
+  await page.goto(BASE + "/?pagina=1");
+  await page.waitForSelector("h1:has-text('Título editado na própria página.')");
+  assert.equal((await page.locator("#escolha a[data-choice=explorar]").textContent()).trim(), "Entrar");
+  step("edição na página: texto e pílula alterados no lugar; imagem trocada, arquivo falso recusado, original restaurada");
+
+  // Formulário completo: salvar muda a página de vendas na hora; restaurar volta ao original.
+  await page.goto(BASE + "/painel/pagina");
+  await page.waitForSelector("text=Última alteração em");
   assert.ok(await page.isDisabled("button:has-text('Salvar alterações')"), "sem mudanças, nada a salvar");
   await page.fill("#hero-sub", "Subtítulo editado pelo painel.");
   await page.click("summary:has-text('Acesso e preço')");
