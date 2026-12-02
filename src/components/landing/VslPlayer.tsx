@@ -183,11 +183,13 @@ export function VslPlayer({ videoUrl, startAct, showNote }: { videoUrl?: string;
         }}>
         {!started ? (
           <button className="absolute inset-0 flex flex-col items-center justify-center" onClick={toggle} aria-label="Assistir à VSL">
-            <Sphere className="h-[86%]" />
+            {/* Capa: render oficial do Núcleo Laplace (kit de referências da PV). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/arte/capa-vsl.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute flex h-16 w-16 items-center justify-center rounded-full border border-ivory/60 bg-obsidian/50 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="#f4f2ea" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             </span>
-            <span className="num absolute bottom-[14%] text-xs tracking-[0.3em] text-mute sm:text-sm">PROJETO LAPLACE</span>
+            <span className="absolute top-[62%] text-[0.65rem] tracking-[0.42em] text-ivory sm:text-sm">PROJETO LAPLACE</span>
           </button>
         ) : (
           <>

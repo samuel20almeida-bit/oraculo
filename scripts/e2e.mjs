@@ -31,7 +31,7 @@ try {
   await page.goto(BASE);
   await page.waitForSelector("h1:has-text('Além dos limites do acaso.')");
   assert.equal(await page.locator("main > section").count(), 7, "sete seções");
-  assert.ok((await page.locator("text=UNIVERSO LAPLACE / FICÇÃO >> visible=true").count()) > 0, "marcação de ficção visível");
+  assert.ok((await page.locator("text=CONCEITO FICCIONAL >> visible=true").count()) > 0, "marcação de ficção visível");
   await shot(page, "p1-pagina");
   await page.click("[aria-label='Assistir à VSL']");
   await page.waitForSelector("text=ATO I · O IMPOSSÍVEL");
@@ -53,11 +53,12 @@ try {
   await page.locator("#escolha").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await shot(page, "p5-escolha", false);
-  const [azul, rubro] = await Promise.all(["Voltar", "Simular acesso"].map((t) => page.locator(`#escolha a:has-text('${t}')`).boundingBox()));
-  assert.equal(Math.round(azul.width), Math.round(rubro.width), "pílulas com o mesmo peso visual");
+  const [azul, rubro] = await Promise.all(["Voltar", "Simular acesso"].map((t) => page.locator(`#escolha a.btn:has-text('${t}')`).boundingBox()));
+  assert.deepEqual([Math.round(azul.width), Math.round(azul.height)], [Math.round(rubro.width), Math.round(rubro.height)], "escolhas com o mesmo peso visual");
+  assert.ok(await page.isVisible("text=Cada consulta, um registro."));
   assert.equal(await page.locator("#faq a[target=_blank]").count(), 8, "oito referências com link");
 
-  await page.click("text=Simular acesso — R$ 97,00");
+  await page.click("#escolha a.btn:has-text('Simular acesso')");
   await page.waitForURL("**/acesso");
   await page.waitForSelector("text=Ícaro Valente");
   assert.equal(await page.locator("input, select, textarea").count(), 0, "nenhum campo de dados na tela de acesso");
@@ -75,7 +76,7 @@ try {
   // Modo de gravação: sem marcações de produção, estados predefinidos pela URL e painel na tecla G.
   await page.goto(BASE + "/?gravacao=1&cena=escolha");
   await page.waitForSelector("#escolha");
-  assert.equal(await page.locator("text=UNIVERSO LAPLACE / FICÇÃO").count(), 0);
+  assert.equal(await page.locator("text=CONCEITO FICCIONAL").count(), 0);
   assert.ok((await page.evaluate(() => window.scrollY)) > 1000, "abre já posicionada na cena");
   await page.keyboard.press("g");
   await page.waitForSelector("text=MODO DE GRAVAÇÃO");

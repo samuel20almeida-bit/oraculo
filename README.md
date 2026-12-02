@@ -26,13 +26,17 @@ A raiz do site (`/`), para quem não tem sessão aberta, é a página comercial 
 6. **A escolha** — pílula azul (*Voltar*) e vermelha (*Simular acesso — R$ 97,00*), com o mesmo peso.
 7. **Perguntas frequentes**, créditos e as oito referências documentais da VSL.
 
+As artes (capa da VSL, núcleo em camadas, smartphone, cápsulas), os logos em SVG e os ícones vêm do
+Kit de Referências da PV e ficam em `public/arte` e `public/brand`; a composição segue as duas pranchas
+aprovadas.
+
 `/acesso` é a tela de aquisição **cenográfica**: mostra dados sintéticos do personagem
 (`src/content/campanha.ts`), não tem nenhum campo de formulário, não chama gateway e não envia nada a
 servidor algum. Termina em "PROJETO LAPLACE / ACESSO SIMULADO CONFIRMADO" e leva ao aplicativo.
 
 ### Modo de gravação
 
-Acrescente `?gravacao=1` à URL. As marcações de produção ("UNIVERSO LAPLACE / FICÇÃO", notas de adereço)
+Acrescente `?gravacao=1` à URL. As marcações de produção ("CONCEITO FICCIONAL", notas de adereço)
 somem da tela, e a tecla **G** abre o painel do diretor com estados predefinidos.
 
 | URL | Estado |

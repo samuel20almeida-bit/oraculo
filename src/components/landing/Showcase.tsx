@@ -6,12 +6,12 @@ import { COMBINATION_EXAMPLE } from "@/content/campanha";
 
 /** Seção 03: mockups animados do aplicativo, um por recurso. */
 const FEATURES = [
-  { id: "sequencia", name: "Sequência Laplace", text: "Quatro estágios conduzem cada simulação, da validação das regras à revelação." },
-  { id: "simulacoes", name: "Simulações matemáticas", text: "O espaço de possibilidades e a probabilidade de cada resultado, calculados com exatidão." },
-  { id: "assistente", name: "Assistente Oráculo", text: "Explica cada número em linguagem simples." },
-  { id: "historico", name: "Histórico", text: "Cada combinação fica registrada com data, identificador e probabilidade." },
-  { id: "comparador", name: "Comparador de resultados", text: "Coloca duas simulações lado a lado e mostra o que têm em comum." },
-  { id: "laboratorio", name: "Laboratório de probabilidades", text: "Milhares de simulações para ver a teoria acontecer." },
+  { id: "sequencia", icon: "simbolo", name: "Sequência Laplace", text: "Quatro estágios conduzem cada simulação, da validação das regras à revelação." },
+  { id: "simulacoes", icon: "icones/simulacoes", name: "Simulações matemáticas", text: "O espaço de possibilidades e a probabilidade de cada resultado, calculados com exatidão." },
+  { id: "assistente", icon: "icones/assistente", name: "Assistente Oráculo", text: "Explica cada número em linguagem simples." },
+  { id: "historico", icon: "icones/historico", name: "Histórico", text: "Cada combinação fica registrada com data, identificador e probabilidade." },
+  { id: "comparador", icon: "icones/comparador", name: "Comparador de resultados", text: "Coloca duas simulações lado a lado e mostra o que têm em comum." },
+  { id: "laboratorio", icon: "icones/analise-estatistica", name: "Laboratório de probabilidades", text: "Milhares de simulações para ver a teoria acontecer." },
 ] as const;
 type FeatureId = (typeof FEATURES)[number]["id"];
 
@@ -38,7 +38,7 @@ function SequenceMock() {
 
 function Combo({ nums, common }: { nums: string[]; common?: Set<string> }) {
   return (
-    <p className="num whitespace-nowrap text-[0.95rem] text-ivory">
+    <p className="num whitespace-nowrap text-[0.78rem] text-ivory">
       {nums.map((x, i) => <span key={x} className={common?.has(x) ? "text-gold" : ""}>{i > 0 && <span className="mx-[0.18em] text-mute">·</span>}{x}</span>)}
     </p>
   );
@@ -71,7 +71,7 @@ function HistoryMock() {
   return (
     <ul className="flex h-full flex-col justify-center gap-2">
       {rows.map(([code, nums], i) => (
-        <li key={code} className="fade-in rounded-xl border border-line bg-surface px-3 py-2.5" style={{ animationDelay: `${i * 180}ms` }}>
+        <li key={code} className="fade-in rounded-xl border border-line bg-surface px-2 py-2.5 text-center" style={{ animationDelay: `${i * 180}ms` }}>
           <Combo nums={[...nums]} />
           <p className="num mt-1 text-[0.58rem] text-mute">{code} · simulada</p>
         </li>
@@ -111,23 +111,37 @@ const MOCKS: Record<FeatureId, () => React.ReactNode> = {
 };
 
 export function Showcase({ initial }: { initial?: string }) {
-  const [active, setActive] = useState<FeatureId>(FEATURES.some((f) => f.id === initial) ? (initial as FeatureId) : "sequencia");
-  const Mock = MOCKS[active];
+  // Sem recurso selecionado, o smartphone mostra o render oficial (combinação simulada).
+  const [active, setActive] = useState<FeatureId | null>(FEATURES.some((f) => f.id === initial) ? (initial as FeatureId) : null);
+  const Mock = active ? MOCKS[active] : null;
   return (
-    <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
-      <div className="mx-auto w-[236px] shrink-0 rounded-[38px] border border-gold/40 bg-obsidian p-2.5 shadow-[0_30px_80px_-30px_rgb(217_188_117/.45)]" role="img" aria-label={`Tela do aplicativo: ${FEATURES.find((f) => f.id === active)!.name}`}>
-        <div className="flex h-[460px] flex-col rounded-[30px] border border-line bg-[#080808] px-3.5 pb-4 pt-3">
-          <div className="mx-auto mb-2 h-1 w-14 rounded-full bg-line" />
-          <div className="flex items-center justify-center gap-1.5 pb-2"><OracleMark size={16} /><span className="text-[0.6rem] tracking-[0.24em] text-ivory">ORÁCULO</span></div>
-          <div key={active} className="min-h-0 flex-1"><Mock /></div>
+    <div className="grid items-center gap-6 md:grid-cols-[auto_1fr] md:gap-4">
+      <div className="-mx-6 flex justify-center overflow-hidden md:mx-0">
+        <div className="relative w-[420px] shrink-0" role="img"
+          aria-label={active ? `Tela do aplicativo: ${FEATURES.find((f) => f.id === active)!.name}` : "O aplicativo ORÁCULO exibindo uma combinação simulada: 04, 11, 17, 28, 33, 52"}>
+          {/* Render oficial do smartphone (kit de referências da PV). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/arte/smartphone.webp" width={800} height={941} alt="" loading="lazy" className="art-fade w-full" />
+          {/* A tela animada ocupa exatamente a área de tela do aparelho no render. */}
+          {Mock && (
+            <div className="fade-in absolute flex flex-col overflow-hidden rounded-[26px] bg-[#070707] px-3 pb-3 pt-4" style={{ left: "26.2%", right: "25.6%", top: "7.2%", bottom: "9.1%" }}>
+              <div className="flex items-center justify-center gap-1.5 pb-2"><OracleMark size={16} /><span className="text-[0.6rem] tracking-[0.24em] text-ivory">ORÁCULO</span></div>
+              <div key={active} className="min-h-0 flex-1"><Mock /></div>
+              <p className="pt-1 text-center text-[0.5rem] tracking-[0.3em] text-mute">DEMONSTRAÇÃO</p>
+            </div>
+          )}
         </div>
       </div>
       <div role="tablist" aria-label="Recursos do ORÁCULO" className="grid gap-2 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
         {FEATURES.map((f) => (
-          <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive(f.id)}
-            className={`rounded-2xl border p-4 text-left transition-colors ${active === f.id ? "border-gold bg-surface" : "border-line hover:border-mute"}`}>
-            <span className="block text-ivory">{f.name}</span>
-            <span className="mt-0.5 block text-sm leading-snug text-mute">{f.text}</span>
+          <button key={f.id} role="tab" aria-selected={active === f.id} onClick={() => setActive((cur) => (cur === f.id ? null : f.id))}
+            className={`flex items-start gap-3.5 rounded-2xl border p-4 text-left transition-colors ${active === f.id ? "border-gold bg-surface" : "border-line hover:border-mute"}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/brand/${f.icon}.svg`} width={28} height={28} alt="" className="mt-0.5 shrink-0" />
+            <span>
+              <span className="block text-ivory">{f.name}</span>
+              <span className="mt-0.5 block text-sm leading-snug text-mute">{f.text}</span>
+            </span>
           </button>
         ))}
       </div>

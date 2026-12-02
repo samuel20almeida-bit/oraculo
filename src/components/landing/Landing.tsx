@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
 import { ACCESS_PRICE, COMBINATION_EXAMPLE, FAQ, NUCLEI, REFERENCES } from "@/content/campanha";
-import { LayeredSphere } from "./LayeredSphere";
 import { RecordingPanel } from "./RecordingPanel";
 import { Showcase } from "./Showcase";
 import { VslPlayer } from "./VslPlayer";
@@ -15,6 +14,12 @@ export interface LandingProps {
   feature?: string;
   videoUrl?: string;
 }
+
+const HISTORY_DEMO: [string[], string][] = [
+  [COMBINATION_EXAMPLE, "25 de jan. de 2025"],
+  [["07", "12", "19", "26", "41", "49"], "22 de jan. de 2025"],
+  [["03", "09", "18", "27", "34", "60"], "18 de jan. de 2025"],
+];
 
 const NAV = [["projeto", "Projeto Laplace"], ["oraculo", "O ORÁCULO"], ["experiencia", "A experiência"], ["acesso", "Acesso"], ["faq", "Perguntas"]] as const;
 
@@ -30,7 +35,7 @@ function SectionTitle({ title, lead }: { title: string; lead?: string }) {
 /** Marcação de obra de ficção: visível ao público, oculta no modo de gravação. */
 function FictionMark({ recording, className = "" }: { recording: boolean; className?: string }) {
   if (recording) return null;
-  return <span className={`num text-xs tracking-[0.18em] text-mute ${className}`}>UNIVERSO LAPLACE / FICÇÃO</span>;
+  return <span className={`text-[0.7rem] tracking-[0.32em] text-mute ${className}`}>CONCEITO FICCIONAL</span>;
 }
 
 export function Landing({ recording, scene, act, feature, videoUrl }: LandingProps) {
@@ -66,9 +71,17 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         {/* 02 — PROJETO LAPLACE */}
         <section id="projeto" className="scroll-mt-16 border-t border-line/60 px-6 py-24">
           <div className="mx-auto max-w-[1120px]">
-            <SectionTitle title="O Projeto Laplace." lead="Tudo começou com uma pergunta simples." />
+            <SectionTitle title="O Projeto Laplace." lead="Explore a ciência por trás das probabilidades." />
             <div className="grid items-center gap-12 md:grid-cols-2">
-              <LayeredSphere className="mx-auto w-[min(80vw,380px)]" />
+              <figure className="scroll-in mx-auto w-full max-w-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/arte/nucleo-camadas.webp" width={940} height={941} alt="O Núcleo Laplace aberto em três camadas" loading="lazy" className="art-fade w-full" />
+                <figcaption className="-mt-4 grid grid-cols-3 gap-2 text-center text-sm">
+                  {[["Simulação", "camada externa"], ["Análise", "camada intermediária"], ["Validação", "núcleo"]].map(([name, where]) => (
+                    <span key={name}><span className="block text-ivory">{name}</span><span className="block text-mute">{where}</span></span>
+                  ))}
+                </figcaption>
+              </figure>
               <div className="scroll-in space-y-5 text-lg leading-relaxed text-mute">
                 <p>
                   Imagine dez caixas. Apenas uma contém o objeto que você procura. Sem nenhuma informação, todas parecem
@@ -143,6 +156,21 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
                 </div>
               </li>
             </ol>
+
+            <h3 className="scroll-in mb-8 mt-24 text-center text-[1.75rem] font-light tracking-tight sm:text-4xl">Cada consulta, um registro.</h3>
+            <div className="scroll-in mx-auto max-w-2xl rounded-2xl border border-gold/30 bg-surface p-5 shadow-[0_24px_60px_-28px_rgb(217_188_117/.5)] sm:p-7">
+              <p className="border-b border-line pb-3">Histórico de simulações</p>
+              <ul>
+                {HISTORY_DEMO.map(([nums, date]) => (
+                  <li key={date} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-3">
+                    <span className="text-sm text-mute">Combinação simulada</span>
+                    <span className="flex gap-1.5">{nums.map((n) => <span key={n} className="dezena h-8 w-8 text-sm text-ivory">{n}</span>)}</span>
+                    <span className="num text-sm text-mute">{date}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-3 text-right text-xs text-mute">Dados de demonstração</p>
+            </div>
           </div>
         </section>
 
@@ -170,16 +198,21 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
         <section id="escolha" className="scroll-mt-16 border-t border-line/60 px-6 py-28">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="scroll-in text-[2rem] font-light leading-tight tracking-tight sm:text-5xl">Agora, você tem duas escolhas.</h2>
-            <div className="mt-16 grid gap-14 sm:grid-cols-2 sm:gap-10">
-              <div className="scroll-in flex flex-col items-center">
-                <div className="capsule capsule-azul" aria-hidden="true" />
-                <p className="mb-5 mt-8 text-mute sm:min-h-12">A pílula azul encerra sua experiência.</p>
-                <a href="#hero" className="btn btn-azul w-full">Voltar</a>
+            {/* Render oficial das cápsulas: vermelha à esquerda, azul à direita. Cada cápsula também é clicável. */}
+            <div className="scroll-in relative mx-auto mt-6 max-w-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/arte/capsulas.webp" width={1200} height={400} alt="" loading="lazy" className="art-fade w-full" />
+              <Link href={`/acesso${q}`} aria-hidden="true" tabIndex={-1} className="absolute left-[4.3%] top-[17.5%] h-[52.5%] w-[41.4%] rounded-full" />
+              <a href="#hero" aria-hidden="true" tabIndex={-1} className="absolute left-[54.3%] top-[17.5%] h-[52.5%] w-[41.4%] rounded-full" />
+            </div>
+            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-8">
+              <div className="flex flex-col">
+                <Link href={`/acesso${q}`} className="btn btn-rubro min-h-16 w-full px-2 text-center text-sm leading-tight sm:text-base">Simular acesso — <span className="whitespace-nowrap">{ACCESS_PRICE}</span></Link>
+                <p className="mt-4 text-sm text-mute sm:text-base">A pílula vermelha abre as portas do universo Laplace.</p>
               </div>
-              <div className="scroll-in flex flex-col items-center">
-                <div className="capsule capsule-rubro" aria-hidden="true" />
-                <p className="mb-5 mt-8 text-mute sm:min-h-12">A pílula vermelha abre as portas do universo Laplace.</p>
-                <Link href={`/acesso${q}`} className="btn btn-rubro w-full">Simular acesso — {ACCESS_PRICE}</Link>
+              <div className="flex flex-col">
+                <a href="#hero" className="btn btn-azul min-h-16 w-full px-2 text-sm sm:text-base">Voltar</a>
+                <p className="mt-4 text-sm text-mute sm:text-base">A pílula azul encerra sua experiência.</p>
               </div>
             </div>
             <p className="mt-14 text-xl font-light text-ivory">A decisão é sua.</p>
