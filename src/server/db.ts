@@ -44,8 +44,19 @@ export async function createPgliteDb(dataDir?: string): Promise<Db> {
   };
 }
 
-async function createPostgresDb(url: string): Promise<Db> {
+/** DATABASE_URL, ou as variáveis que a integração Supabase/Postgres da Vercel injeta. */
+export function databaseUrl(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING || undefined;
+}
+
+async function createPostgresDb(rawUrl: string): Promise<Db> {
   const { Pool } = await import("pg");
+  // `sslmode` na URL sobrepõe a opção `ssl` abaixo e faz o pg exigir a cadeia completa,
+  // que o pooler do Supabase não apresenta. O TLS continua ligado pela opção `ssl`.
+  const parsed = new URL(rawUrl);
+  parsed.searchParams.delete("sslmode");
+  parsed.searchParams.delete("supa");
+  const url = parsed.toString();
   const pool = new Pool({ connectionString: url, max: process.env.VERCEL ? 2 : 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
   return {
     driver: "postgres",
@@ -60,7 +71,7 @@ const g = globalThis as unknown as { __oraculoDb?: Promise<Db> };
 export function getDb(): Promise<Db> {
   if (!g.__oraculoDb) {
     g.__oraculoDb = (async () => {
-      const url = process.env.DATABASE_URL;
+      const url = databaseUrl();
       if (url) {
         const db = await createPostgresDb(url);
         if (process.env.ORACULO_AUTO_MIGRATE === "1") await migrate(db);
