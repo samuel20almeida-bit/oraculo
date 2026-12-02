@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/OracleMark";
 import { Sphere } from "@/components/Sphere";
-import { ACCESS_PRICE, COMBINATION_EXAMPLE, FAQ, NUCLEI, REFERENCES } from "@/content/campanha";
+import { ACCESS_PRICE, COMBINATION_EXAMPLE, FAQ, NUCLEI } from "@/content/campanha";
 import { RecordingPanel } from "./RecordingPanel";
 import { Showcase } from "./Showcase";
 import { Tracker } from "./Tracker";
@@ -254,23 +254,6 @@ export function Landing({ recording, scene, act, feature, videoUrl }: LandingPro
                 </details>
               ))}
             </div>
-
-            <h3 className="mb-2 mt-20 text-xl">Créditos e referências</h3>
-            <p className="mb-6 text-sm text-mute">
-              O que é real tem fonte. As conquistas e os casos citados na VSL são reais em seus domínios e não têm vínculo
-              com o ORÁCULO; nenhum deles demonstra previsão de sorteios.
-            </p>
-            <ol className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2">
-              {REFERENCES.map((r) => (
-                <li key={r.n} className="flex gap-3">
-                  <span className="num shrink-0 text-gold">[{r.n}]</span>
-                  <span>
-                    <a href={r.url} target="_blank" rel="noreferrer noopener" className="text-ivory underline decoration-line underline-offset-4 transition-colors hover:decoration-gold">{r.title}</a>
-                    <span className="mt-0.5 block leading-snug text-mute">{r.note}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
       </main>

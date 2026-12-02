@@ -38,7 +38,6 @@ function Stage({ v }: { v: Visual }) {
         <div className="max-w-md text-center">
           <p className="text-5xl font-light tabular-nums text-gold sm:text-7xl">{v.year}</p>
           <p className="mt-3 text-lg text-ivory sm:text-2xl">{v.title}</p>
-          <p className="num mt-2 text-sm text-mute">fonte [{v.ref}]</p>
         </div>
       );
     case "case":
@@ -46,7 +45,6 @@ function Stage({ v }: { v: Visual }) {
         <div className="max-w-md text-center">
           <p className="text-sm text-mute">{v.place}, {v.year}</p>
           <p className="mt-2 text-4xl font-light tabular-nums text-ivory sm:text-6xl">{v.value}</p>
-          <p className="num mt-2 text-sm text-mute">fonte [{v.ref}]</p>
         </div>
       );
     case "statement":

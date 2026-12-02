@@ -25,7 +25,8 @@ A raiz do site (`/`), para quem não tem sessão aberta, é a página comercial 
 5. **Acesso** — o valor do universo do filme, R$ 97,00.
 6. **A escolha** — em tela cheia: as cápsulas do render oficial são os próprios botões (*Explorar* e
    *Voltar*), com o mesmo tamanho, e o valor R$ 97,00 logo acima.
-7. **Perguntas frequentes**, créditos e as oito referências documentais da VSL.
+7. **Perguntas frequentes.** (As referências documentais da VSL saíram da página a pedido; continuam
+   registradas em `src/content/campanha.ts`.)
 
 As artes (capa da VSL, núcleo em camadas, smartphone, cápsulas), os logos em SVG e os ícones vêm do
 Kit de Referências da PV e ficam em `public/arte` e `public/brand`; a composição segue as duas pranchas

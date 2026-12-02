@@ -54,7 +54,7 @@ parcela observada a menos de 1 ponto percentual da teórica; reproduzível pela 
 ## 4. Página da campanha
 
 Conferido pelo e2e: sete seções; marcação de ficção visível; VSL reproduz, pausa e salta entre atos;
-as duas pílulas têm a mesma largura; oito referências com link; a tela de acesso não contém nenhum
+as duas pílulas têm o mesmo tamanho; a tela de acesso não contém nenhum
 campo de formulário; a confirmação exibe "PROJETO LAPLACE / ACESSO SIMULADO CONFIRMADO" e leva ao
 aplicativo; no modo de gravação as marcações somem, a cena abre pela URL e o protocolo é fixo.
 

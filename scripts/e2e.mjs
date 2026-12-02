@@ -70,7 +70,6 @@ try {
   const [azul, rubro] = await Promise.all(["voltar", "explorar"].map((t) => page.locator(`#escolha a[data-choice=${t}]`).boundingBox()));
   assert.deepEqual([Math.round(azul.width), Math.round(azul.height)], [Math.round(rubro.width), Math.round(rubro.height)], "escolhas com o mesmo peso visual");
   assert.ok(await page.isVisible("text=Cada consulta, um registro."));
-  assert.equal(await page.locator("#faq a[target=_blank]").count(), 8, "oito referências com link");
 
   await page.click("#escolha a[data-choice=explorar]");
   await page.waitForURL("**/acesso");
