@@ -69,10 +69,11 @@ Nenhum modelo superou o acaso. O ambiente real permanece em amostragem uniforme.
 
 ## 4. O que não foi validado
 
-- **API de resultados da Caixa.** O ambiente de construção bloqueia `servicebus2.caixa.gov.br`. O
-  cliente e o interpretador (`src/server/official.ts`) foram escritos a partir do formato conhecido da
-  API e **nunca rodaram contra o serviço real**. Sem a API, a aplicação pede o número do concurso e o
-  resultado digitado — esse caminho está testado.
+- **API de resultados da Caixa.** `servicebus2.caixa.gov.br` respondeu **403** tanto do ambiente de
+  construção (EUA) quanto da Vercel em São Paulo (`gru1`, 02/12/2026): o operador recusa chamadas de
+  servidores em nuvem. O cliente (`src/server/official.ts`) segue no código e **nunca recebeu uma
+  resposta válida**; por decisão do projeto, o caminho em uso é a entrada manual do número do concurso
+  e do resultado (marcado como "oficial (digitado)"), que está testado. `/api/health` mostra o estado atual.
 - **Supabase/PostgreSQL remoto.** Testado apenas em PGlite (mesmo dialeto). O driver `pg` e
   `npm run db:migrate` não foram exercitados contra um servidor.
 - **Preços das apostas.** Conferidos em notícias de 2026, não em tabela oficial da Caixa.
