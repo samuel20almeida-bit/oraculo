@@ -180,7 +180,7 @@ export function Lab({ modalities }: { modalities: { id: string; name: string }[]
             </table>
             <p>
               Só a medição exata, impossível fora da ficção, permite antecipar este sorteio de brinquedo. Com qualquer erro, o
-              resultado cai até a linha do acaso. Num sorteio real ninguém mede o estado inicial: por isso o ORÁCULO apenas simula.
+              resultado cai até a linha do acaso. Num sorteio real ninguém mede o estado inicial.
             </p>
           </div>
         );

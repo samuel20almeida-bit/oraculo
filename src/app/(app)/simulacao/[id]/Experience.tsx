@@ -127,7 +127,7 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
             <p className="rise-in text-mute">Simulação concluída.</p>
             <div className="mt-4"><Combination modality={modality} combination={simulation.combination} animate size="hero" /></div>
             <p className="rise-in mt-4 text-sm text-mute" style={{ animationDelay: "900ms" }}>
-              Combinação simulada, {modality.name}. Experimento <span className="num">{simulation.code}</span>.
+              {modality.name}. Experimento <span className="num">{simulation.code}</span>.
             </p>
           </div>
         )}
@@ -182,7 +182,7 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
 
   async function copy() {
     const text = m.pools.map((p, i) => `${i > 0 ? `${p.label}: ` : ""}${s.combination[i].map((n) => p.valueLabels?.[n] ?? formatNumber(p, n)).join(" · ")}`).join("\n");
-    await navigator.clipboard.writeText(`${m.name}, combinação simulada (${s.code})\n${text}`);
+    await navigator.clipboard.writeText(`${m.name} (${s.code})\n${text}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -195,21 +195,15 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
         : <div className="fixed inset-0 z-50 bg-obsidian" />)}
 
       <header className="text-center">
-        <p className="text-sm text-mute">Combinação simulada</p>
-        <h1 className="mt-1 text-3xl font-light">{m.name}</h1>
+        <h1 className="text-3xl font-light">{m.name}</h1>
         <p className="mt-1 text-sm text-mute">
           Experimento <span className="num">{s.code}</span>, {dateTime(s.created_at)}
         </p>
       </header>
 
-      <section className="panel py-8" aria-label="Combinação simulada">
+      <section className="panel py-8" aria-label="Combinação">
         <Combination modality={m} combination={s.combination} size="page" />
       </section>
-
-      <p className="text-center text-mute">
-        Sem vantagem preditiva comprovada. Esta combinação tem a mesma chance de qualquer outra:{" "}
-        <span className="num text-ivory">1 em {formatBig(s.one_in)}</span>.
-      </p>
 
       <div className="space-y-2.5">
         {s.saved

@@ -59,6 +59,14 @@ export interface SimulationResult {
 
 export class SimulationError extends Error {}
 
+/** log₂ do número de combinações: a informação necessária para apontar uma delas. */
+export function entropyBits(space: bigint): string {
+  const digits = space.toString();
+  // log2(x) = log2(mantissa) + expoente·log2(10), estável para inteiros muito grandes.
+  const bits = Math.log2(Number(digits.slice(0, 15))) + Math.max(0, digits.length - 15) * Math.log2(10);
+  return bits.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
 const rangeText = (p: Pool) => `${formatNumber(p, p.min)} a ${formatNumber(p, p.max)}`;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -118,7 +126,7 @@ export function runSimulation(m: Modality, rng: Rng): SimulationResult {
     id: "horizon", numeral: "III", module: "HORIZON", operation: "Geração uniforme da combinação",
     lines: [
       `Sorteio sem reposição, ${rng.kind === "csprng" ? "gerador criptográfico do sistema" : "gerador semeado (reproduzível)"}`,
-      "Toda combinação tem exatamente a mesma chance",
+      `Entropia do espaço: ${entropyBits(math.space)} bits`,
     ],
   });
 

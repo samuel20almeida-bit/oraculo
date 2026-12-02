@@ -3,7 +3,7 @@ import { choose, formatBig, rankCombination, unrankCombination } from "@/core/ma
 import { seededRng, systemRng } from "@/core/math/rng";
 import { getModality, listModalities, validateGame } from "@/core/modalities";
 import { monteCarlo } from "@/core/montecarlo";
-import { hitsDistribution, modalityMath, runSimulation } from "@/core/simulation";
+import { entropyBits, hitsDistribution, modalityMath, runSimulation } from "@/core/simulation";
 
 describe("combinatória exata — C(n, k)", () => {
   it("valores conhecidos", () => {
@@ -86,6 +86,9 @@ describe("simulação — quatro estágios reais", () => {
     expect(r.stages[0].lines[0]).toBe("6 números distintos de 01 a 60");
     expect(r.stages[1].lines).toEqual(["C(60, 6) = 50.063.860", "Probabilidade teórica: 1 em 50.063.860"]);
     expect(r.stages[2].lines[0]).toMatch(/semeado/);
+    expect(r.stages[2].lines[1]).toBe("Entropia do espaço: 25,6 bits"); // log2(50.063.860) = 25,58
+    expect(entropyBits(1024n)).toBe("10,0");
+    expect(entropyBits(2n ** 96n)).toBe("96,0");
     expect(runSimulation(getModality("mega-sena"), seededRng("texto")).combination).toEqual(r.combination);
   });
   it("a amostragem é uniforme sobre o espaço inteiro (posições espalhadas)", () => {

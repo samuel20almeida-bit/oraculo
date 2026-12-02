@@ -16,7 +16,7 @@ Executado em 02/12/2026, Node 22, Next.js 16.4.
 | Registro dos resultados | Atendido | integração: campos, imutabilidade, cadeia de hashes |
 | Sequência Laplace em 4 estágios reais | Atendido | e2e lê na tela `C(60, 6) = 50.063.860` e a posição calculada |
 | "Simulação concluída." e revelar agora | Atendido | e2e cobre a sequência completa e o atalho |
-| Combinação identificada como simulada | Atendido | sequência, resultado, histórico e texto copiado |
+| Experiência imersiva, sem avisos em cena | Atendido | e2e confere que nenhuma tela do fluxo exibe avisos; eles estão em Minha conta → Sobre. O vocabulário de "simulação" permanece ("Iniciar simulação", "Simulação concluída.") |
 | Redução de movimento e som desligável | Atendido | e2e: com movimento reduzido o resultado aparece direto |
 | Histórico com os 5 campos | Atendido | e2e e integração |
 | Mobile-first, responsivo | Atendido | e2e em iPhone 13 e 1280×860 |

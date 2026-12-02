@@ -27,7 +27,7 @@ function requireModality(id: string) {
 export interface SimulationRow {
   id: string;
   user_id: string;
-  /** Identificador do experimento (fictício). */
+  /** Identificador do experimento. */
   code: string;
   modality_id: string;
   created_at: Date;

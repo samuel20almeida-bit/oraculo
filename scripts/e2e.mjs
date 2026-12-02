@@ -16,7 +16,7 @@ const email = `e2e-${Date.now()}@oraculo.test`;
 const shot = async (page, name, fullPage = true) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage });
 const step = (msg) => console.log(`✓ ${msg}`);
 const combination = async (page) =>
-  (await page.getAttribute("section[aria-label='Combinação simulada'] p[aria-label]", "aria-label")).split(": ")[1].split(", ").map(Number);
+  (await page.getAttribute("section[aria-label='Combinação'] p[aria-label]", "aria-label")).split(": ")[1].split(", ").map(Number);
 
 const browser = await chromium.launch();
 const errors = [];
@@ -73,7 +73,8 @@ try {
   assert.equal(new Set(mega).size, 6);
   assert.ok(mega.every((n) => Number.isInteger(n) && n >= 1 && n <= 60));
   assert.deepEqual([...mega].sort((a, b) => a - b), mega);
-  assert.ok(await page.isVisible("text=Sem vantagem preditiva comprovada"));
+  // Experiência imersiva: nenhuma tela do fluxo exibe avisos; eles ficam em "Sobre".
+  assert.equal(await page.locator("text=/vantagem preditiva|fict[íi]ci|ficcional|não prevê/i").count(), 0);
   assert.ok(await page.isVisible("text=/Experimento/"));
   step(`Sequência Laplace completa; combinação simulada ${mega.map((n) => String(n).padStart(2, "0")).join(" · ")}`);
 
@@ -93,7 +94,7 @@ try {
   await page.waitForSelector("text=Ver registro");
   await page.click("text=Ver registro");
   await page.waitForSelector("text=Salvar combinação");
-  assert.equal(await page.locator("section[aria-label='Combinação simulada'] ul[aria-label='Dezenas'] li").count(), 15);
+  assert.equal(await page.locator("section[aria-label='Combinação'] ul[aria-label='Dezenas'] li").count(), 15);
   step("Lotofácil: resultado revelado imediatamente, 15 números");
 
   // Histórico: dois registros; um salvo.
@@ -119,7 +120,7 @@ try {
   await page.click("text=Iniciar simulação");
   await page.waitForSelector("text=Salvar combinação");
   assert.equal(await page.locator("text=Revelar agora").count(), 0);
-  assert.equal(await page.locator("section[aria-label='Combinação simulada'] ul[aria-label='Dezenas'] li").count(), 50);
+  assert.equal(await page.locator("section[aria-label='Combinação'] ul[aria-label='Dezenas'] li").count(), 50);
   step("movimento reduzido: Lotomania direto no resultado, 50 números");
 
   // Laboratório (área secundária, dentro de Minha conta).
@@ -131,6 +132,9 @@ try {
   await shot(page, "12-laboratorio");
   step("laboratório Monte Carlo: distribuição compatível com a teórica");
 
+  await page.goto(BASE + "/conta");
+  await page.click("text=Sobre");
+  await page.waitForSelector("text=não prevê sorteios reais");
   await page.goto(BASE + "/conta");
   await page.click("text=Sair da conta");
   await page.waitForURL("**/entrar");

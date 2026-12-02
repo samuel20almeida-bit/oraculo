@@ -69,11 +69,6 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
           })}
         </div>
       </section>
-
-      <p className="text-sm text-mute">
-        Simulação combinatória em experimentos fictícios. O ORÁCULO não prevê sorteios reais: toda combinação tem
-        exatamente a mesma chance.
-      </p>
     </div>
   );
 }

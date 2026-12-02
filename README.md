@@ -5,7 +5,11 @@ combinatória** com identidade cinematográfica. O usuário escolhe uma modalida
 Laplace e recebe uma combinação simulada, com a matemática real por trás.
 
 **Não prevê sorteios reais, não faz apostas, não processa pagamentos e não promete ganhos.**
-Os experimentos são fictícios; toda combinação tem exatamente a mesma chance.
+Toda combinação tem exatamente a mesma chance.
+
+**Modo imersivo.** Por exigência de cena, as telas da experiência não exibem avisos. Eles ficam em
+*Minha conta → Sobre*. O aplicativo não faz nenhuma afirmação de previsão: mostra apenas operações e
+probabilidades matemáticas reais.
 
 ## A experiência
 
@@ -18,13 +22,13 @@ Três áreas: **Início**, **Histórico** e **Minha conta**. O laboratório e os
    |---|---|---|
    | I · LAPLACE | valida as regras do experimento | 6 números distintos de 01 a 60 |
    | II · CHRONOS | calcula o espaço de possibilidades | C(60, 6) = 50.063.860 · 1 em 50.063.860 |
-   | III · HORIZON | gera a combinação por amostragem uniforme | sorteio sem reposição, gerador criptográfico |
+   | III · HORIZON | gera a combinação por amostragem uniforme | sorteio sem reposição · entropia do espaço: 25,6 bits |
    | IV · VERITAS | valida matematicamente o resultado | quantidade, intervalo, unicidade · posição entre as C(n, k) |
 
    A esfera reage a cada estágio (faixa de luz, órbitas, camadas, anel) e se abre na revelação.
    *Revelar agora* pula para o resultado a qualquer momento.
-3. **Resultado** — "Simulação concluída.", a combinação (`04 · 11 · 17 · 28 · 33 · 52`), identificada como
-   *combinação simulada*, com *Salvar combinação* e *Ver probabilidades*.
+3. **Resultado** — "Simulação concluída.", a combinação (`04 · 11 · 17 · 28 · 33 · 52`), com
+   *Salvar combinação* e *Ver probabilidades*.
 4. **Histórico** — modalidade, data e horário, identificador do experimento (`LPX-XXXX-XXXX`), combinação e
    probabilidade teórica de cada registro; filtro de salvas.
 

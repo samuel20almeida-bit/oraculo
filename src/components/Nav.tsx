@@ -12,7 +12,7 @@ const ICONS: Record<string, React.ReactNode> = {
 const NAV = [
   { href: "/", key: "inicio", label: "Início", match: ["/simulacao"] },
   { href: "/historico", key: "historico", label: "Histórico", match: [] as string[] },
-  { href: "/conta", key: "conta", label: "Minha conta", match: ["/laboratorio"] },
+  { href: "/conta", key: "conta", label: "Minha conta", match: ["/laboratorio", "/sobre"] },
 ];
 
 function Icon({ name }: { name: string }) {

@@ -36,9 +36,7 @@ export default async function ContaPage() {
         </div>
       </section>
 
-      <p className="text-sm text-mute">
-        ORÁCULO é um conceito ficcional do Projeto Laplace. Não realiza apostas, não processa pagamentos e não promete ganhos.
-      </p>
+      <Link href="/sobre" className="inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Sobre</Link>
     </div>
   );
 }

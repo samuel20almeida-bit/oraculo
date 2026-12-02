@@ -13,7 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <Link href="/" aria-label="ORÁCULO, início"><Wordmark /></Link>
         <div className="mt-10"><Nav variant="rail" /></div>
         <p className="mt-auto text-sm leading-snug text-mute">
-          Projeto Laplace, conceito ficcional. Simulação combinatória: não prevê sorteios reais.
+          Projeto Laplace
         </p>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
