@@ -8,6 +8,7 @@ const schema = z.object({
   reduceMotion: z.boolean().optional(),
   sound: z.boolean().optional(),
   haptics: z.boolean().optional(),
+  remindEmail: z.boolean().optional(),
 });
 
 export const PUT = handler({ schema }, async ({ db, user, body }) => {

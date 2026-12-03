@@ -1,0 +1,138 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { BetForm } from "@/components/bets/BetForm";
+import { splitByQuotas } from "@/core/bets";
+import type { Modality } from "@/core/modalities";
+import { api, dateTime, money, parseMoney } from "@/lib/format";
+import type { SyndicateDetail } from "@/server/bets";
+
+const pct = (f: number) => `${(f * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
+const link = "min-h-11 text-sm text-mute underline-offset-4 hover:text-ivory hover:underline";
+
+/** Edição do bolão: participantes, pagamentos, prêmio, link de consulta e jogos. */
+export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetail; modalities: Modality[]; today: string; haptics: boolean }) {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [quotas, setQuotas] = useState("1");
+  const [prize, setPrize] = useState(s.prizeCents === null ? "" : (s.prizeCents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const shares = splitByQuotas(s.members.map((m) => m.quotas), s.prizeCents ?? 0);
+  const shareUrl = s.shareToken && typeof window !== "undefined" ? `${window.location.origin}/bolao/${s.shareToken}` : null;
+
+  async function act(body: Record<string, unknown>, after?: () => void) {
+    setBusy(true);
+    setError(null);
+    try {
+      await api("/api/syndicates", { method: "POST", body });
+      after?.();
+      router.refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {error && <p role="alert" className="text-rubro">{error}</p>}
+
+      <section aria-labelledby="participantes" className="panel space-y-4">
+        <h2 id="participantes" className="text-lg">Participantes</h2>
+        {s.members.length > 0 && (
+          <ul className="border-t border-line">
+            {s.members.map((m, i) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-2.5">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{m.name}</span>
+                  <span className="block text-sm text-mute">
+                    <span className="num">{m.quotas}</span> {m.quotas === 1 ? "cota" : "cotas"} · {pct(shares[i].fraction)}
+                    {s.prizeCents !== null && <> · <span className="text-gold">{money(shares[i].cents)}</span></>}
+                    {m.paid && m.paidAt && <> · pagou em {dateTime(m.paidAt)}</>}
+                  </span>
+                </span>
+                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+                  <input type="checkbox" className="h-5 w-5 accent-[#d9bc75]" checked={m.paid} disabled={busy}
+                    onChange={(e) => act({ action: "member-update", memberId: m.id, paid: e.target.checked })} />
+                  Pagou
+                </label>
+                <button className={`${link} hover:text-rubro`} disabled={busy} aria-label={`Remover ${m.name}`}
+                  onClick={() => { if (window.confirm(`Remover ${m.name} do bolão?`)) act({ action: "member-remove", memberId: m.id }); }}>
+                  Remover
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form className="grid gap-3 sm:grid-cols-[1fr_7rem_auto] sm:items-end" aria-label="Adicionar participante"
+          onSubmit={(e) => { e.preventDefault(); act({ action: "member-add", id: s.id, name, quotas: Number(quotas) }, () => { setName(""); setQuotas("1"); }); }}>
+          <div>
+            <label className="label" htmlFor="membro-nome">Nome</label>
+            <input id="membro-nome" className="field" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div>
+            <label className="label" htmlFor="membro-cotas">Cotas</label>
+            <input id="membro-cotas" className="field num" type="number" min={1} max={10000} required value={quotas} onChange={(e) => setQuotas(e.target.value)} />
+          </div>
+          <button className="btn btn-secondary" disabled={busy || !name.trim()}>Adicionar</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="premio" className="panel space-y-3">
+        <h2 id="premio" className="text-lg">Divisão do prêmio</h2>
+        <p className="text-sm text-mute">Informe o valor recebido. A parte de cada um aparece ao lado do nome, proporcional às cotas.</p>
+        <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); act({ action: "update", id: s.id, prizeCents: parseMoney(prize) }); }}>
+          <div className="min-w-40 flex-1">
+            <label className="label" htmlFor="bolao-premio">Prêmio (R$)</label>
+            <input id="bolao-premio" className="field num" inputMode="decimal" value={prize} onChange={(e) => setPrize(e.target.value)} />
+          </div>
+          <button className="btn btn-secondary" disabled={busy}>Calcular divisão</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="consulta" className="panel space-y-3">
+        <h2 id="consulta" className="text-lg">Link de consulta</h2>
+        {s.shareToken ? (
+          <>
+            <p className="text-sm text-mute">Quem tiver este endereço vê participantes, pagamentos, jogos e o registro de alterações. Ninguém altera nada por ele.</p>
+            <p className="num break-all text-sm text-gold" data-share-url>{shareUrl ?? `/bolao/${s.shareToken}`}</p>
+            <div className="flex flex-wrap gap-x-5">
+              <button className={link} onClick={async () => { if (shareUrl) { await navigator.clipboard?.writeText(shareUrl).catch(() => undefined); setCopied(true); } }}>
+                {copied ? "Copiado" : "Copiar endereço"}
+              </button>
+              <button className={`${link} hover:text-rubro`} disabled={busy} onClick={() => act({ action: "share", id: s.id, on: false })}>Desativar link</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-mute">Crie um endereço para os participantes acompanharem o bolão sem precisar de conta.</p>
+            <button className="btn btn-secondary" disabled={busy} onClick={() => act({ action: "share", id: s.id, on: true })}>Criar link de consulta</button>
+          </>
+        )}
+      </section>
+
+      <details className="panel" open={s.bets.length === 0}>
+        <summary className="flex min-h-11 cursor-pointer items-center text-lg">Registrar jogo do bolão</summary>
+        <div className="mt-4"><BetForm modalities={modalities} today={today} syndicateId={s.id} haptics={haptics} /></div>
+      </details>
+    </div>
+  );
+}
+
+export function DeleteSyndicate({ id, name }: { id: string; name: string }) {
+  const router = useRouter();
+  return (
+    <button className={`${link} hover:text-rubro`}
+      onClick={async () => {
+        if (!window.confirm(`Apagar o bolão “${name}” com participantes e jogos?`)) return;
+        await api("/api/syndicates", { method: "POST", body: { action: "delete", id } });
+        router.push("/boloes");
+        router.refresh();
+      }}>
+      Apagar bolão
+    </button>
+  );
+}

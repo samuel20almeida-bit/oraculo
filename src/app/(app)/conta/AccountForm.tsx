@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/format";
 
-interface Props { name: string; playSequence: boolean; reduceMotion: boolean; sound: boolean; haptics: boolean }
+interface Props { name: string; playSequence: boolean; reduceMotion: boolean; sound: boolean; haptics: boolean; remindEmail: boolean }
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -54,6 +54,10 @@ export function AccountForm(props: Props) {
           <Toggle label="Reduzir movimento" hint="Sem animações: o resultado aparece direto." checked={v.reduceMotion} onChange={(x) => set({ reduceMotion: x })} />
           <Toggle label="Som ambiente" hint="Ambiência discreta durante a sequência. Desligado por padrão." checked={v.sound} onChange={(x) => set({ sound: x })} />
           <Toggle label="Vibração" hint="Toque breve a cada estágio, em aparelhos compatíveis." checked={v.haptics} onChange={(x) => set({ haptics: x })} />
+        </fieldset>
+        <fieldset className="space-y-3">
+          <legend className="mb-2 text-lg">Lembretes</legend>
+          <Toggle label="Avisar por e-mail" hint="Quando um jogo está sem conferir ou um prêmio está perto do prazo de resgate." checked={v.remindEmail} onChange={(x) => set({ remindEmail: x })} />
         </fieldset>
         {error && <p role="alert" className="text-rubro">{error}</p>}
         {state === "saved"

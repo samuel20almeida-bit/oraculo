@@ -327,6 +327,10 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
       )}
 
       <nav aria-label="Explorar este resultado" className="grid gap-2.5 sm:grid-cols-2">
+        <Link href={`/jogos?de=${s.id}`} transitionTypes={["nav-forward"]} className="panel block transition-colors hover:border-gold sm:col-span-2">
+          <span className="block text-lg">Fiz este jogo</span>
+          <span className="block text-sm text-mute">Anote o sorteio para conferir e acompanhar o prazo de resgate</span>
+        </Link>
         <Link href={`/e-se?de=${s.id}`} transitionTypes={["nav-forward"]} className="panel block transition-colors hover:border-gold">
           <span className="block text-lg">E se eu tivesse jogado?</span>
           <span className="block text-sm text-mute">Estes números contra milhares de sorteios</span>

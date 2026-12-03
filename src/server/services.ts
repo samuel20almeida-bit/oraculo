@@ -121,14 +121,17 @@ export interface Preferences {
   reduceMotion?: boolean;
   sound?: boolean;
   haptics?: boolean;
+  /** Lembretes de prazo por e-mail. */
+  remindEmail?: boolean;
 }
 
 export async function updateAccount(db: Db, userId: string, p: Preferences): Promise<void> {
   await db.query(
     `update users set name = coalesce($2, name), play_sequence = coalesce($3, play_sequence),
-            reduce_motion = coalesce($4, reduce_motion), sound = coalesce($5, sound), haptics = coalesce($6, haptics)
+            reduce_motion = coalesce($4, reduce_motion), sound = coalesce($5, sound), haptics = coalesce($6, haptics),
+            remind_email = coalesce($7, remind_email)
       where id = $1`,
-    [userId, p.name?.trim() || null, p.playSequence ?? null, p.reduceMotion ?? null, p.sound ?? null, p.haptics ?? null]);
+    [userId, p.name?.trim() || null, p.playSequence ?? null, p.reduceMotion ?? null, p.sound ?? null, p.haptics ?? null, p.remindEmail ?? null]);
 }
 
 // ───────────────────────── Laboratório ─────────────────────────

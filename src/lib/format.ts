@@ -32,3 +32,17 @@ export async function api<T>(url: string, init?: { method?: string; body?: unkno
   if (!res.ok) throw new Error(data?.error?.message ?? "Não foi possível concluir a operação.");
   return data as T;
 }
+
+/** "2026-12-03" → "03/12/2026". */
+export function brDay(day: string): string {
+  return `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
+}
+
+/** Lê um valor digitado ("12", "12,50", "R$ 1.200,00") em centavos; null se vazio ou inválido. */
+export function parseMoney(text: string): number | null {
+  const clean = text.replace(/[^\d.,]/g, "");
+  if (!clean) return null;
+  const normalized = clean.includes(",") ? clean.replace(/\./g, "").replace(",", ".") : clean;
+  const value = Number(normalized);
+  return Number.isFinite(value) && value >= 0 ? Math.round(value * 100) : null;
+}

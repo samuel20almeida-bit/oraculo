@@ -19,7 +19,7 @@ export default async function ContaPage() {
         <p className="mt-2 break-words text-mute">{user.email}, desde {dateTime(user.created_at)}.</p>
       </header>
 
-      <AccountForm name={user.name} playSequence={user.play_sequence} reduceMotion={user.reduce_motion} sound={user.sound} haptics={user.haptics} />
+      <AccountForm name={user.name} playSequence={user.play_sequence} reduceMotion={user.reduce_motion} sound={user.sound} haptics={user.haptics} remindEmail={user.remind_email} />
 
       <section aria-labelledby="avancado" className="space-y-2.5">
         <h2 id="avancado" className="text-xl">Para quem quer ir além</h2>

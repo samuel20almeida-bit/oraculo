@@ -11,13 +11,18 @@ export interface ModalityCard { id: string; name: string; rule: string; oneIn: s
 
 const KEY = "oraculo:modalidade";
 const TOOLS = [
+  { href: "/jogos", icon: "simulacoes", title: "Meus jogos", text: "Anote, confira e acompanhe o prazo de resgate" },
+  { href: "/boloes", icon: "controle-orcamento", title: "Bolões", text: "Cotas, pagamentos e divisão do prêmio" },
   { href: "/e-se", icon: "analise-estatistica", title: "E se eu tivesse jogado?", text: "Seus números contra milhares de sorteios" },
   { href: "/comparar", icon: "comparador", title: "Comparar", text: "Duas combinações lado a lado" },
   { href: "/assistente", icon: "assistente", title: "Assistente", text: "Pergunte sobre qualquer número" },
 ];
 const subscribe = () => () => undefined;
 
-export function Home({ firstName, modalities, cinematic }: { firstName: string; modalities: ModalityCard[]; cinematic: boolean }) {
+/** Jogos com algo a fazer antes do prazo de resgate. */
+export interface HomeAlert { claim: number; check: number; daysLeft: number | null }
+
+export function Home({ firstName, modalities, cinematic, alert }: { firstName: string; modalities: ModalityCard[]; cinematic: boolean; alert?: HomeAlert | null }) {
   const router = useRouter();
   // Lembra a última modalidade neste aparelho (conveniência; funciona sem isso).
   const remembered = useSyncExternalStore(subscribe, () => { try { return localStorage.getItem(KEY); } catch { return null; } }, () => null);
@@ -46,6 +51,17 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
   return (
     <div className="space-y-8">
       <Welcome />
+      {alert && (
+        <Link href="/jogos" transitionTypes={["nav-forward"]} data-alerta className={`panel block transition-colors hover:border-gold ${alert.daysLeft !== null && alert.daysLeft <= 7 ? "border-rubro" : "border-gold"}`}>
+          <span className="block">
+            {alert.claim > 0
+              ? `${alert.claim} ${alert.claim === 1 ? "prêmio" : "prêmios"} a resgatar`
+              : `${alert.check} ${alert.check === 1 ? "jogo" : "jogos"} para conferir`}
+            {alert.daysLeft !== null && <span className="num text-gold">{alert.daysLeft === 0 ? " · o prazo termina hoje" : alert.daysLeft === 1 ? " · falta 1 dia" : ` · faltam ${alert.daysLeft} dias`}</span>}
+          </span>
+          <span className="block text-sm text-mute">Abrir meus jogos</span>
+        </Link>
+      )}
       <section className="text-center">
         <p className="text-mute">Olá, {firstName}.</p>
         <h1 className="mt-1 text-[2.5rem] font-light leading-[1.15] tracking-tight sm:text-6xl">Além dos limites do acaso.</h1>

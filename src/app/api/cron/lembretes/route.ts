@@ -1,0 +1,26 @@
+import { timingSafeEqual } from "node:crypto";
+import { NextResponse, type NextRequest } from "next/server";
+import { runReminders } from "@/server/bets";
+import { getDb } from "@/server/db";
+import { emailConfigured } from "@/server/email";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+/** Endereço público do site, para os links dos e-mails. */
+function baseUrl(req: NextRequest): string {
+  const fixed = process.env.ORACULO_PUBLIC_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  return (fixed || req.nextUrl.origin).replace(/\/$/, "");
+}
+
+/** Chamada diária do agendador da Vercel, que envia `Authorization: Bearer $CRON_SECRET`. */
+export async function GET(req: NextRequest) {
+  const secret = process.env.CRON_SECRET;
+  const given = Buffer.from(req.headers.get("authorization") ?? "");
+  const expected = Buffer.from(`Bearer ${secret}`);
+  if (!secret || given.length !== expected.length || !timingSafeEqual(given, expected)) {
+    return NextResponse.json({ error: { message: "Não autorizado.", code: "auth" } }, { status: 401 });
+  }
+  if (!emailConfigured()) return NextResponse.json({ error: { message: "Envio de e-mail não configurado.", code: "email" } }, { status: 503 });
+  return NextResponse.json(await runReminders(await getDb(), baseUrl(req)));
+}

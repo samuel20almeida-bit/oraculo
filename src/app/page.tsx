@@ -1,11 +1,12 @@
 import { AppShell } from "@/components/AppShell";
-import { Home, type ModalityCard } from "@/components/Home";
+import { Home, type HomeAlert, type ModalityCard } from "@/components/Home";
 import { EditProvider, EditShortcut } from "@/components/landing/Edit";
 import { Landing } from "@/components/landing/Landing";
 import { formatBig } from "@/core/math/combinatorics";
 import { formatNumber, listModalities } from "@/core/modalities";
 import { modalityMath } from "@/core/simulation";
 import { currentUser } from "@/server/auth";
+import { openBets } from "@/server/bets";
 import { ASSET_DEFAULTS, assetUrls } from "@/server/assets";
 import { getPageContent } from "@/server/content";
 import { getDb } from "@/server/db";
@@ -53,9 +54,15 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
     rule: m.pools.map((p, i) => `${p.pick} ${i === 0 ? "números" : p.label.toLowerCase()} de ${formatNumber(p, p.min)} a ${p.max}`).join(" + "),
     oneIn: formatBig(modalityMath(m).oneIn),
   }));
+  const open = await openBets(await getDb(), user.id);
+  const claim = open.filter((b) => b.status === "resgatar");
+  const alert: HomeAlert | null = open.length === 0 ? null : {
+    claim: claim.length, check: open.length - claim.length,
+    daysLeft: (claim.length ? claim : open).reduce<number | null>((min, b) => (b.daysLeft === null ? min : min === null ? b.daysLeft : Math.min(min, b.daysLeft)), null),
+  };
   return (
     <AppShell reduceMotion={user.reduce_motion}>
-      <Home firstName={user.name.split(" ")[0]} modalities={modalities} cinematic={user.play_sequence} />
+      <Home firstName={user.name.split(" ")[0]} modalities={modalities} cinematic={user.play_sequence} alert={alert} />
     </AppShell>
   );
 }

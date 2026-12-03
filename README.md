@@ -163,3 +163,9 @@ configuração em `src/core/modalities/registry.ts`.
 - **Esqueci a senha**: link de uso único, válido por 30 minutos, enviado pelo Resend (`RESEND_API_KEY`, `ORACULO_EMAIL_FROM`, `ORACULO_PUBLIC_URL`). Em desenvolvimento, `ORACULO_EMAIL_OUTBOX` grava o e-mail em arquivo.
 - **Núcleo em 3D** (`src/components/Nucleus.tsx`): Three.js carregado sob demanda; arrasto, cursor e giroscópio. Com movimento reduzido, economia de dados, aparelho modesto ou sem WebGL, fica a esfera em imagem.
 - **Aplicativo instalável** (`src/app/manifest.ts`), transições entre telas (View Transitions), primeira visita guiada e cartão em PNG para compartilhar (`/simulacao/[id]/cartao`).
+
+## Meus jogos, lembretes e bolões
+
+- `/jogos`: registro dos jogos feitos, conferência de todos os jogos de um sorteio a partir do resultado digitado e acompanhamento do prazo de resgate (90 dias depois do sorteio nas modalidades da Caixa).
+- Lembretes por e-mail: a Vercel chama `/api/cron/lembretes` todo dia às 9h de Brasília (`vercel.json`). A rota exige `CRON_SECRET` e envia um aviso 3 dias depois do sorteio para jogo sem conferir e quando faltam 30, 7 e 1 dia para o prazo. Cada pessoa pode desligar em Minha conta.
+- `/boloes`: participantes, cotas, pagamentos, divisão do prêmio e registro de alterações. O link de consulta (`/bolao/<token>`) é só leitura e pode ser desativado.

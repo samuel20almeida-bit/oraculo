@@ -370,6 +370,89 @@ try {
   await page.waitForSelector("text=O que não registramos");
   step("rastreamento: eventos só após o aceite; painel com a jornada; privacidade");
 
+  // ── Meus jogos: registrar, conferir de uma vez, prazo de resgate ──
+  const past = new Date(Date.now() - 10 * 86_400_000).toISOString().slice(0, 10);
+  await page.goto(BASE + "/jogos");
+  const form = page.locator("form[aria-label='Registrar jogo']");
+  for (const n of ["01", "02", "03", "04", "05", "06"]) await form.locator(`button.pick >> text="${n}"`).click();
+  assert.equal(await form.locator("button.pick:not(.pick-on):disabled").count(), 54, "com 6 marcados, o resto trava");
+  await page.fill("#jogo-data", past);
+  await page.fill("#jogo-concurso", "2950");
+  await form.locator("button:has-text('Registrar jogo')").click();
+  await page.waitForSelector("section[aria-label='Para conferir'] li");
+  // Depois do primeiro registro o formulário se recolhe; abre de novo para o segundo.
+  await page.waitForFunction(() => !document.querySelector("form[aria-label='Registrar jogo']").closest("details").open);
+  await page.click("summary:has-text('Registrar jogo')");
+  for (const n of ["11", "12", "13", "14", "15", "16"]) await form.locator(`button.pick >> text="${n}"`).click();
+  await page.fill("#jogo-data", past);
+  await form.locator("button:has-text('Registrar jogo')").click();
+  await page.waitForFunction(() => document.querySelectorAll("section[aria-label='Para conferir'] li.panel").length === 2);
+  await page.waitForSelector("text=Se houver prêmio, o resgate vai até");
+  await shot(page, "15-jogos-conferir");
+  await page.goto(BASE + "/");
+  await page.waitForSelector("[data-alerta] >> text=2 jogos para conferir");
+  await page.goto(BASE + "/jogos");
+  const first = page.locator("section[aria-label='Para conferir'] li.panel").first();
+  await first.locator("button:has-text('Conferir resultado')").click();
+  for (const n of ["01", "02", "03", "04", "59", "60"]) await first.locator(`button.pick >> text="${n}"`).click();
+  await first.locator("button:has-text('Conferir 2 jogos')").click();
+  const claim = page.locator("section[aria-label='Prêmio a resgatar'] li.panel");
+  await claim.waitFor();
+  assert.match(await claim.innerText(), /4 acertos\./);
+  assert.match(await claim.innerText(), /faltam 80 dias/);
+  assert.equal(await claim.locator(".dezena-hit").count(), 4);
+  await shot(page, "16-jogos-premio");
+  await page.goto(BASE + "/");
+  await page.waitForSelector("[data-alerta] >> text=1 prêmio a resgatar");
+  await shot(page, "17-inicio-alerta", false);
+  await page.goto(BASE + "/jogos");
+  await page.click("button:has-text('Já resgatei')");
+  await page.waitForFunction(() => document.querySelectorAll("li[data-status='resgatado']").length === 1 && document.querySelectorAll("li[data-status='sem-premio']").length === 1);
+  await page.goto(BASE + "/");
+  await page.waitForSelector("text=Iniciar simulação");
+  assert.equal(await page.locator("[data-alerta]").count(), 0, "sem pendência, sem aviso");
+  const cron = await page.request.get(BASE + "/api/cron/lembretes");
+  assert.equal(cron.status(), 401, "a rota de lembretes exige o segredo");
+  step("meus jogos: 2 registrados, conferidos de uma vez, 4 acertos com prazo de resgate, aviso no início");
+
+  // ── Bolão: cotas, pagamento, divisão e link de consulta ──
+  await page.goto(BASE + "/boloes");
+  await page.fill("#bolao-nome", "Bolão da firma");
+  await page.fill("#bolao-cota", "10,00");
+  await page.click("button:has-text('Criar bolão')");
+  await page.waitForURL("**/boloes/*-*");
+  for (const [nome, cotas] of [["Carlos", "2"], ["Dora", "1"]]) {
+    await page.fill("#membro-nome", nome);
+    await page.fill("#membro-cotas", cotas);
+    await page.click("button:has-text('Adicionar')");
+    await page.waitForSelector(`section[aria-labelledby=participantes] li >> text=${nome}`);
+  }
+  await page.locator("section[aria-labelledby=participantes] li", { hasText: "Carlos" }).locator("input[type=checkbox]").click();
+  await page.waitForSelector("text=2 de 3");
+  await page.fill("#bolao-premio", "900,00");
+  await page.click("button:has-text('Calcular divisão')");
+  await page.waitForFunction(() => /R\$\s600,00/.test(document.body.innerText) && /R\$\s300,00/.test(document.body.innerText));
+  await page.click("button:has-text('Criar link de consulta')");
+  const shareUrl = (await page.locator("[data-share-url]").innerText()).trim();
+  assert.match(shareUrl, /\/bolao\/[\w-]{20,}$/);
+  await shot(page, "18-bolao");
+  const guest = await browser.newContext({ ...devices["iPhone 13"], locale: "pt-BR" });
+  const g = await guest.newPage();
+  g.on("pageerror", (e) => errors.push(String(e)));
+  await g.goto(shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl);
+  await g.waitForSelector("h1:has-text('Bolão da firma')");
+  const sheet = await g.locator("main").innerText();
+  assert.match(sheet, /Carlos[\s\S]*Pagou em/);
+  assert.match(sheet, /Dora[\s\S]*Não pagou/);
+  assert.match(sheet, /Carlos pagou 2 cota\(s\)\./);
+  assert.equal(await g.locator("button").count(), 0, "a consulta não tem nenhum botão");
+  await shot(g, "19-bolao-consulta");
+  await page.click("button:has-text('Desativar link')");
+  await page.waitForSelector("button:has-text('Criar link de consulta')");
+  assert.equal((await g.goto(shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl)).status(), 404);
+  await guest.close();
+  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, consulta sem conta e link desativado");
+
   await page.goto(BASE + "/conta");
   await page.click("main a[href='/sobre']");
   await page.waitForSelector("text=não prevê sorteios reais");
