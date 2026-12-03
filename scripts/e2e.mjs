@@ -453,6 +453,60 @@ try {
   await guest.close();
   step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, consulta sem conta e link desativado");
 
+  // ── Estatísticas: histórico real, gerador com filtros e conferência contra todos os concursos ──
+  await page.goto(BASE + "/");
+  await page.click("a[href='/estatisticas']");
+  await page.waitForSelector("h1:has-text('Estatísticas da Mega-Sena')");
+  assert.equal(await page.locator("[data-mapa] li").count(), 60, "as 60 dezenas no mapa");
+  const sumCounts = async () => (await page.$$eval("[data-mapa] li span:last-child", (els) => els.map((e) => Number(e.textContent)))).reduce((a, b) => a + b, 0);
+  assert.ok((await sumCounts()) >= 3093 * 6, "todas as dezenas de todos os concursos contadas");
+  await page.click("button[role=radio]:has-text('Últimos 100')");
+  assert.equal(await sumCounts(), 600);
+  await page.click("button[role=radio]:has-text('Todos')");
+  await shot(page, "19-estatisticas");
+  await page.selectOption("#est-base", "mais-sorteadas");
+  for (const label of ["Três pares e três ímpares", "Ao menos duas acima de 31", "Sem dezenas vizinhas"]) await page.click(`label:has-text('${label}')`);
+  await page.click("button:has-text('Gerar jogo')");
+  await page.waitForSelector("[data-jogo] .dezena");
+  const gerado = await page.$$eval("[data-jogo] .dezena", (els) => els.map((e) => Number(e.textContent)));
+  assert.equal(new Set(gerado).size, 6);
+  assert.equal(gerado.filter((n) => n % 2 === 0).length, 3, "três pares");
+  assert.ok(gerado.filter((n) => n > 31).length >= 2 && gerado.every((n, i) => i === 0 || n - gerado[i - 1] > 1), "filtros respeitados");
+  assert.match(await page.locator("[data-jogo]").innerText(), /1 em 50\.063\.860, a mesma de qualquer jogo/);
+  await shot(page, "20-estatisticas-jogo");
+  await page.click("text=Testar nos concursos reais");
+  await page.waitForURL("**/e-se?n=**");
+  assert.equal(await page.locator(".pick-on").count(), 6, "abre com o jogo gerado");
+  await page.click("button:has-text('Conferir nos concursos reais')");
+  await page.waitForSelector("section[aria-label='Concursos reais'] >> text=Concursos por quantidade de acertos");
+  const reais = await page.$$eval("section[aria-label='Concursos reais'] tbody [data-count]", (els) => els.map((e) => Number(e.textContent.replace(/\./g, ""))));
+  assert.equal(reais.length, 7);
+  assert.ok(reais.reduce((a, b) => a + b, 0) >= 3093, "todos os concursos contados");
+  assert.equal(reais[6], 0, "o gerador só entrega combinação que nunca saiu");
+  // A combinação da Mega da Virada de 2023 (concurso 2670) acerta as seis naquele concurso.
+  await page.goto(BASE + "/e-se?n=21-24-33-41-48-56&reais=1");
+  await page.click("button:has-text('Conferir nos concursos reais')");
+  await page.waitForSelector("[data-concurso='2670'] >> text=6 acertos");
+  assert.equal(await page.locator("[data-concurso='2670'] .dezena-hit").count(), 6);
+  await page.waitForTimeout(1100);
+  await shot(page, "21-e-se-reais");
+  // Quem administra registra o concurso seguinte; a busca automática fica desligada no ambiente de teste.
+  await page.goto(BASE + "/painel/sorteios");
+  const proximo = Number((await page.locator("form[aria-label='Registrar concurso'] h2 .num").textContent()).trim());
+  await page.click("button:has-text('Buscar agora')");
+  await page.waitForSelector("[role=alert] >> text=Busca de resultados desligada");
+  const desligada = errors.findIndex((e) => e.includes("503"));
+  assert.ok(desligada >= 0);
+  errors.splice(desligada, 1);
+  for (const n of ["07", "14", "21", "28", "35", "42"]) await page.click(`form[aria-label='Registrar concurso'] .pick:text-is('${n}')`);
+  await page.click(`button:has-text('Registrar concurso ${proximo}')`);
+  await page.waitForSelector("[role=status] >> text=1 concurso registrado");
+  await page.goto(BASE + "/estatisticas");
+  await page.waitForSelector(`section[aria-label='Último concurso'] >> text=${proximo.toLocaleString("pt-BR")}`);
+  assert.deepEqual(await page.$$eval("section[aria-label='Último concurso'] .dezena", (els) => els.map((e) => Number(e.textContent))), [7, 14, 21, 28, 35, 42]);
+  assert.equal((await (await page.request.get(BASE + "/api/health")).json()).draws.lastContest, proximo);
+  step(`estatísticas: 60 dezenas em ${proximo - 1} concursos, jogo com filtros, conferência nos concursos reais e concurso ${proximo} registrado à mão`);
+
   await page.goto(BASE + "/conta");
   await page.click("main a[href='/sobre']");
   await page.waitForSelector("text=não prevê sorteios reais");

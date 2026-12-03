@@ -169,3 +169,10 @@ configuração em `src/core/modalities/registry.ts`.
 - `/jogos`: registro dos jogos feitos, conferência de todos os jogos de um sorteio a partir do resultado digitado e acompanhamento do prazo de resgate (90 dias depois do sorteio nas modalidades da Caixa).
 - Lembretes por e-mail: a Vercel chama `/api/cron/lembretes` todo dia às 9h de Brasília (`vercel.json`). A rota exige `CRON_SECRET` e envia um aviso 3 dias depois do sorteio para jogo sem conferir e quando faltam 30, 7 e 1 dia para o prazo. Cada pessoa pode desligar em Minha conta.
 - `/boloes`: participantes, cotas, pagamentos, divisão do prêmio e registro de alterações. O link de consulta (`/bolao/<token>`) é só leitura e pode ser desativado.
+
+## Histórico de sorteios (Mega-Sena)
+
+- `src/data/mega-sena.json` traz os concursos de 1996 em diante (dados públicos da Caixa, obtidos de `resultadomega.com.br` e conferidos contra `guilhermeasn/loteria.json`).
+- Concursos novos entram na tabela `draws`: a rota diária `/api/cron/lembretes` busca a lista pública (`ORACULO_DRAWS_URL`), compara com o que já existe e só grava o que continua a sequência. Em `/painel/sorteios` dá para buscar na hora ou registrar um concurso à mão.
+- `/estatisticas` mostra frequência, atraso e distribuição, e gera jogos com filtros. Os filtros descrevem o passado e não mudam a chance do jogo, que aparece junto de cada jogo gerado.
+- Em `/e-se`, "concursos reais" confere uma combinação contra todos os concursos.

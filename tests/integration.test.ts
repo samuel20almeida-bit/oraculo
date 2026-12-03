@@ -13,7 +13,7 @@ const makeUser = async (email: string) =>
 
 beforeAll(async () => {
   db = await createPgliteDb(); // PostgreSQL em memória, com as migrações reais
-  expect(await migrate(db)).toEqual(["0001_init.sql", "0002_oraculo_2.sql", "0003_rastreamento.sql", "0004_conteudo.sql", "0005_imagens.sql", "0006_senha_assistente.sql", "0007_jogos_boloes.sql"]);
+  expect(await migrate(db)).toEqual(["0001_init.sql", "0002_oraculo_2.sql", "0003_rastreamento.sql", "0004_conteudo.sql", "0005_imagens.sql", "0006_senha_assistente.sql", "0007_jogos_boloes.sql", "0008_sorteios.sql"]);
   expect(await migrate(db)).toEqual([]);
   userId = await makeUser("a@teste.dev");
   otherId = await makeUser("b@teste.dev");

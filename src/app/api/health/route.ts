@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getModality } from "@/core/modalities";
 import { getDb } from "@/server/db";
+import { loadDraws } from "@/server/draws";
 import { probeOfficial } from "@/server/official";
 import { assistantConfigured } from "@/server/assistant";
 import { emailConfigured } from "@/server/email";
@@ -16,6 +17,8 @@ export async function GET() {
     const db = await getDb();
     const { rows } = await db.query<{ n: number }>(`select count(*)::int as n from _oraculo_migrations`);
     out.database = { ok: true, driver: db.driver, migrations: rows[0].n };
+    const last = (await loadDraws(db)).at(-1)!;
+    out.draws = { modality: "mega-sena", lastContest: last.contest, lastDate: last.date };
   } catch (e) {
     // Só a classe do erro: mensagens de conexão podem conter host e usuário.
     const err = e as { code?: string; message?: string };

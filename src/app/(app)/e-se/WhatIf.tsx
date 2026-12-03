@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Dezenas } from "@/components/Dezenas";
+import type { Backtest } from "@/core/history";
 import { formatNumber, type Game, type Modality } from "@/core/modalities";
 import type { WhatIfReport } from "@/core/whatif";
-import { api, money } from "@/lib/format";
+import { api, brDay, money } from "@/lib/format";
 import { haptic } from "@/lib/sensory";
 
 const TRIALS = [1_000, 10_000, 100_000];
@@ -47,15 +48,22 @@ function randomPick(min: number, max: number, k: number): number[] {
 interface Props {
   modalities: Modality[];
   preset: { modalityId: string; game: Game; code: string } | null;
+  /** Modalidades com histórico de concursos reais e quantos concursos há. */
+  real?: { modalityIds: string[]; contests: number; start: boolean };
   haptics: boolean;
 }
 
-export function WhatIf({ modalities, preset, haptics }: Props) {
+/** `trials` = 0 significa "contra os concursos reais". */
+const REAL = 0;
+
+export function WhatIf({ modalities, preset, real, haptics }: Props) {
   const [modalityId, setModalityId] = useState(preset?.modalityId ?? modalities[0].id);
   const m = modalities.find((x) => x.id === modalityId)!;
   const [game, setGame] = useState<Game>(() => preset?.game ?? m.pools.map(() => []));
-  const [trials, setTrials] = useState(10_000);
+  const [trials, setTrials] = useState(real?.start && real.modalityIds.includes(modalityId) ? REAL : 10_000);
   const [report, setReport] = useState<WhatIfReport | null>(null);
+  const [past, setPast] = useState<Backtest | null>(null);
+  const hasReal = Boolean(real?.modalityIds.includes(modalityId));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const resultRef = useRef<HTMLElement>(null);
@@ -67,13 +75,16 @@ export function WhatIf({ modalities, preset, haptics }: Props) {
     const next = modalities.find((x) => x.id === id)!;
     setModalityId(id);
     setGame(next.pools.map(() => []));
+    if (trials === REAL && !real?.modalityIds.includes(id)) setTrials(10_000);
     setReport(null);
+    setPast(null);
     setError(null);
   }
 
   function toggle(pool: number, n: number) {
     const p = m.pools[pool];
     setReport(null);
+    setPast(null);
     setGame((cur) => m.pools.map((_, i) => {
       const g = cur[i] ?? [];
       if (i !== pool) return g;
@@ -88,8 +99,13 @@ export function WhatIf({ modalities, preset, haptics }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const res = await api<{ report: WhatIfReport }>("/api/whatif", { method: "POST", body: { modalityId, game, trials } });
-      setReport(res.report);
+      if (trials === REAL) {
+        const res = await api<{ report: Backtest }>("/api/history", { method: "POST", body: { action: "backtest", modalityId, game: game[0] } });
+        setPast(res.report);
+      } else {
+        const res = await api<{ report: WhatIfReport }>("/api/whatif", { method: "POST", body: { modalityId, game, trials } });
+        setReport(res.report);
+      }
       haptic(haptics, [12, 50, 18]);
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (e) {
@@ -132,12 +148,12 @@ export function WhatIf({ modalities, preset, haptics }: Props) {
             </div>
             <div className="mt-2 flex gap-5 text-sm">
               <button type="button" className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline"
-                onClick={() => { setReport(null); setGame((cur) => m.pools.map((_, j) => (j === i ? randomPick(p.min, p.max, p.pick) : cur[j] ?? []))); }}>
+                onClick={() => { setReport(null); setPast(null); setGame((cur) => m.pools.map((_, j) => (j === i ? randomPick(p.min, p.max, p.pick) : cur[j] ?? []))); }}>
                 Preencher ao acaso
               </button>
               {chosen.length > 0 && (
                 <button type="button" className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline"
-                  onClick={() => { setReport(null); setGame((cur) => m.pools.map((_, j) => (j === i ? [] : cur[j] ?? []))); }}>
+                  onClick={() => { setReport(null); setPast(null); setGame((cur) => m.pools.map((_, j) => (j === i ? [] : cur[j] ?? []))); }}>
                   Limpar
                 </button>
               )}
@@ -147,23 +163,86 @@ export function WhatIf({ modalities, preset, haptics }: Props) {
       })}
 
       <fieldset>
-        <legend className="label">Sorteios simulados</legend>
-        <div className="flex gap-2" role="radiogroup" aria-label="Sorteios simulados">
+        <legend className="label">Sorteios</legend>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Sorteios">
           {TRIALS.map((t) => (
-            <button key={t} type="button" role="radio" aria-checked={trials === t} onClick={() => { setTrials(t); setReport(null); }}
+            <button key={t} type="button" role="radio" aria-checked={trials === t} onClick={() => { setTrials(t); setReport(null); setPast(null); }}
               className={`num flex min-h-11 flex-1 items-center justify-center rounded-xl border transition-colors ${trials === t ? "border-gold text-ivory" : "border-line text-mute"}`}>
               {int(t)}
             </button>
           ))}
+          {hasReal && (
+            <button type="button" role="radio" aria-checked={trials === REAL} onClick={() => { setTrials(REAL); setReport(null); setPast(null); }}
+              className={`flex min-h-11 w-full items-center justify-center rounded-xl border transition-colors ${trials === REAL ? "border-gold text-ivory" : "border-line text-mute"}`}>
+              Os <span className="num mx-1.5">{int(real!.contests)}</span> concursos reais
+            </button>
+          )}
         </div>
       </fieldset>
 
       <button className="btn btn-primary w-full" onClick={run} disabled={!complete || busy}>
-        {busy ? "Simulando…" : complete ? `Simular ${int(trials)} sorteios` : `Escolha ${main.pick} números`}
+        {busy ? (trials === REAL ? "Conferindo…" : "Simulando…") : !complete ? `Escolha ${main.pick} números` : trials === REAL ? "Conferir nos concursos reais" : `Simular ${int(trials)} sorteios`}
       </button>
       {error && <p role="alert" className="text-rubro">{error}</p>}
 
-      {report && top && (
+      {past && trials === REAL && (
+        <section ref={resultRef} aria-label="Concursos reais" className="rise-in scroll-mt-6 space-y-6">
+          <p className="text-center" aria-live="polite">
+            <CountUp value={past.prized} className="block text-6xl font-light tabular-nums text-gold" />
+            <span className="text-lg">
+              {past.prized === 1 ? "concurso premiado" : "concursos premiados"} em <span className="num">{int(past.contests)}</span>
+            </span>
+            <span className="mt-1 block text-sm text-mute">De {brDay(past.first.date)} a {brDay(past.last.date)}. Melhor resultado: {past.best} {past.best === 1 ? "acerto" : "acertos"}.</span>
+          </p>
+
+          {past.top.length > 0 && (
+            <div className="panel space-y-4">
+              <h2 className="text-lg">{past.prized > 0 ? "Quando teria dado prêmio" : "Os concursos mais próximos"}</h2>
+              <ol className="space-y-4">
+                {past.top.map((t) => (
+                  <li key={t.contest} className="space-y-2 border-t border-line pt-3 first:border-0 first:pt-0" data-concurso={t.contest}>
+                    <p className="flex items-baseline justify-between gap-3 text-[0.95rem]">
+                      <span>Concurso <span className="num">{int(t.contest)}</span> <span className="text-mute">· {brDay(t.date)}</span></span>
+                      <span className="num text-gold">{t.hits} {t.hits === 1 ? "acerto" : "acertos"}</span>
+                    </p>
+                    <Dezenas modality={{ ...m, pools: [{ ...main, pick: main.drawn }] }} game={[t.numbers]} drawn={[game[0]]} />
+                  </li>
+                ))}
+              </ol>
+              {past.prized > past.top.length && <p className="text-sm text-mute">Mostrando os {past.top.length} melhores de {int(past.prized)}.</p>}
+            </div>
+          )}
+
+          <div className="panel">
+            <h2 className="text-lg">Concursos por quantidade de acertos</h2>
+            <table className="mt-3 w-full text-left text-[0.95rem]">
+              <caption className="sr-only">Concursos reais por quantidade de acertos, comparados à chance teórica</caption>
+              <thead className="text-sm text-mute">
+                <tr><th className="w-20 py-1 font-normal">Acertos</th><th className="font-normal">Concursos</th><th className="text-right font-normal">Real</th><th className="text-right font-normal">Teoria</th></tr>
+              </thead>
+              <tbody className="num">
+                {past.rows.map((r) => (
+                  <tr key={r.hits} className="border-t border-line">
+                    <td className="py-2">{r.hits}</td>
+                    <td data-count>{int(r.observed)}</td>
+                    <td className="text-right">{pct(r.observedShare)}</td>
+                    <td className="text-right text-mute">{pct(r.theoreticalShare)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <dl className="panel grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-[0.95rem]">
+            <dt className="text-mute">Média de acertos por concurso</dt>
+            <dd className="num text-right">{past.meanHits.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} <span className="text-mute">(teoria {past.theoreticalMean.toLocaleString("pt-BR", { maximumFractionDigits: 3 })})</span></dd>
+            <dt className="text-mute">Custo de jogar em todos, no preço de hoje</dt>
+            <dd className="num text-right">{money(past.costCents, m.currency)}</dd>
+          </dl>
+        </section>
+      )}
+
+      {report && top && trials !== REAL && (
         <section ref={resultRef} aria-label="Resultado" className="rise-in scroll-mt-6 space-y-6">
           <p className="text-center" aria-live="polite">
             <CountUp value={top.observed} className="block text-6xl font-light tabular-nums text-gold" />

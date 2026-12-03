@@ -2,22 +2,27 @@ import Link from "next/link";
 import { BetForm } from "@/components/bets/BetForm";
 import { BetList } from "@/components/bets/BetList";
 import { todayIn } from "@/core/bets";
+import { parseGameParam } from "@/core/history";
 import { hasModality, listModalities } from "@/core/modalities";
 import { money } from "@/lib/format";
 import { requireUser } from "@/server/auth";
 import { listBets } from "@/server/bets";
 import { getDb } from "@/server/db";
+import { historyRange } from "@/server/draws";
 import { getSimulation } from "@/server/services";
 
 export const metadata = { title: "Meus jogos" };
 
-export default async function JogosPage({ searchParams }: { searchParams: Promise<{ de?: string }> }) {
+export default async function JogosPage({ searchParams }: { searchParams: Promise<{ de?: string; n?: string }> }) {
   const user = await requireUser();
   const db = await getDb();
   const today = todayIn();
-  const from = (await searchParams).de;
+  const sp = await searchParams;
+  const from = sp.de;
+  const typed = parseGameParam(sp.n, historyRange("mega-sena"));
   const source = from ? await getSimulation(db, user.id, from) : null;
-  const preset = source && hasModality(source.modality_id) ? { modalityId: source.modality_id, game: source.combination } : null;
+  const preset = source && hasModality(source.modality_id) ? { modalityId: source.modality_id, game: source.combination }
+    : typed ? { modalityId: "mega-sena", game: [typed] } : null;
   const bets = await listBets(db, user.id, { today });
   const month = today.slice(0, 7);
   const sum = (list: typeof bets) => list.reduce((n, b) => n + (b.costCents ?? 0), 0);
