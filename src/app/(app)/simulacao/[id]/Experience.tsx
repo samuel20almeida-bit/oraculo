@@ -212,9 +212,10 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
         <button className="btn btn-secondary w-full" aria-expanded={showOdds} onClick={() => setShowOdds((v) => !v)}>
           {showOdds ? "Ocultar probabilidades" : "Ver probabilidades"}
         </button>
-        <div className="flex justify-center gap-6 pt-1 text-sm">
+        <div className="flex flex-wrap justify-center gap-x-6 pt-1 text-sm">
           <button className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={copy}>{copied ? "Copiado" : "Copiar"}</button>
           {s.saved && <button className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={toggleSaved} disabled={busy}>Remover dos salvos</button>}
+          <Link href={`/comparar?a=${s.id}`} className="flex min-h-11 items-center text-mute underline-offset-4 hover:text-ivory hover:underline">Comparar</Link>
           <Link href="/" className="flex min-h-11 items-center text-mute underline-offset-4 hover:text-ivory hover:underline">Nova simulação</Link>
         </div>
         {error && <p role="alert" className="text-center text-rubro">{error}</p>}

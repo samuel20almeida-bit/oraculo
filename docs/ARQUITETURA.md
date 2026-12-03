@@ -7,6 +7,7 @@ src/
     math/               combinatorics (C(n,k) em BigInt, posição lexicográfica), rng, stats
     simulation/         motor: os quatro estágios e a probabilidade teórica
     montecarlo/         laboratório Monte Carlo
+    compare/            comparador: números em comum e chance exata da coincidência
     laplace/ chronos/ athena/ quantum/ evolution/   experimentos avançados do laboratório
   server/               db (PGlite | pg), auth, serviços, helpers HTTP
   app/                  Next.js App Router: telas e rotas /api

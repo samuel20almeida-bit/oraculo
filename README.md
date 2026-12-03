@@ -108,6 +108,10 @@ Três áreas: **Início**, **Histórico** e **Minha conta**. O laboratório e os
 4. **Histórico** — modalidade, data e horário, identificador do experimento (`LPX-XXXX-XXXX`), combinação e
    probabilidade teórica de cada registro; filtro de salvas.
 
+5. **Comparar** (em Histórico, ou a partir de um resultado) — duas combinações da mesma modalidade lado
+   a lado, ou uma simulação contra números digitados: destaca o que têm em comum e mostra a chance
+   exata de duas combinações ao acaso coincidirem naquela quantidade.
+
 Opcionais, em Minha conta: Sequência Laplace, **reduzir movimento**, **som ambiente** (desligado por padrão)
 e **vibração**. `prefers-reduced-motion` do sistema também é respeitado. Não há recompensas aleatórias,
 contagens, sequências de dias nem estímulo a repetir.
@@ -135,7 +139,7 @@ Endereço de produção: `https://projetooraculo.vercel.app`. O site envia `noin
 
 | Comando | O que faz |
 |---|---|
-| `npm test` | 54 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento, editor da página e integração em PostgreSQL real em memória |
+| `npm test` | 59 testes: combinatória exata, motor de simulação, Monte Carlo, linha do tempo da VSL, rastreamento, editor da página, comparador e integração em PostgreSQL real em memória |
 | `npm run e2e` | Fluxo completo no navegador, celular e desktop (app no ar + Playwright) |
 | `npm run experiment -- [semente]` | Experimentos do laboratório em linha de comando |
 | `npm run typecheck` · `npm run lint` | Verificações estáticas |

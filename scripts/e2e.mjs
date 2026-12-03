@@ -187,6 +187,21 @@ try {
   assert.equal(await page.locator("main ul > li").count(), 1);
   step("histórico: 2 registros com identificador, data e probabilidade; 1 salvo");
 
+  // Comparador: a simulação de Mega-Sena contra "meus números" (cinco iguais, um trocado).
+  await page.goto(BASE + "/historico");
+  await page.click("nav[aria-label='Filtro'] >> text=Comparar");
+  await page.waitForURL("**/comparar");
+  await page.selectOption("#cmp-a", { label: await page.locator("#cmp-a option", { hasText: "Mega-Sena" }).first().textContent() });
+  const outro = [1, 2, 3, 4, 5, 6, 7].find((n) => !mega.includes(n));
+  await page.fill("#own-dezenas", [...mega.slice(0, 5), outro].join(" "));
+  await page.waitForSelector("text=números em comum");
+  assert.equal((await page.locator("section[aria-label='Resultado da comparação'] p >> nth=0").textContent()).trim().startsWith("5"), true);
+  assert.equal(await page.locator("section[aria-label='Resultado da comparação'] .dezena-hit").count(), 10, "cinco acertos destacados de cada lado");
+  await shot(page, "10b-comparar");
+  await page.fill("#own-dezenas", "1 2 3");
+  await page.waitForSelector("text=/esperados 6 números/");
+  step("comparador: 5 números em comum destacados; entrada inválida explicada");
+
   // Minha conta: reduzir movimento → o resultado aparece direto, sem sequência.
   await page.goto(BASE + "/conta");
   await page.check("label:has-text('Reduzir movimento') input");

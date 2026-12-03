@@ -23,6 +23,7 @@ export default async function HistoricoPage({ searchParams }: { searchParams: Pr
       <nav aria-label="Filtro" className="flex gap-2">
         <Link href="/historico" aria-current={!savedOnly ? "page" : undefined} className={tab(!savedOnly)}>Todas</Link>
         <Link href="/historico?salvos=1" aria-current={savedOnly ? "page" : undefined} className={tab(savedOnly)}>Salvas</Link>
+        <Link href="/comparar" className={tab(false)}>Comparar</Link>
       </nav>
 
       {records.length === 0 ? (
