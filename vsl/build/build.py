@@ -111,13 +111,15 @@ def a0():
     i = s.uid()
     s.clip("clock", 0, s.S("h1") - 0.1, f'<div class="ctr"><div id="{i}" class="mono" style="font-size:120px;letter-spacing:.08em;color:#F4F2EA">22<span id="{i}c">:</span>04</div></div>', fade_in=0)
     s.fx(f"#{i}c", 0.55, {"opacity": 1}, {"opacity": 0.15}, 0.3); s.to(f"#{i}c", 0.95, {"opacity": 1}, 0.2)
-    s.text_clip("q", ["h1"], ["Até onde uma máquina consegue compreender o *acaso?*"], "t-xl", end=s.S("h4") - 0.15)
+    s.text_clip("q", ["h1"], ["*E se,* numa noite dessas, os seus seis números saíssem?"], "t-xl", end=s.S("h5") - 0.15)
+    s.text_clip("f", ["h5", "h2"], ["Você confere uma vez. Confere de novo. E liga pra alguém.", "Quem joga conhece essa cena de cor, porque já imaginou ela mil vezes."], ["t-lg", "t-sm"], end=s.S("h3") - 0.15)
+    s.text_clip("es", ["h3"], ["Esse *“e se”* é a melhor parte do jogo."], "t-xl", end=s.S("h4") - 0.15)
     t0, t1 = s.S("h4"), s.E("h4"); d = t1 - t0
     names = ["Os fatos", "A descoberta", "A experiência", "A escolha"]; cues = [0.28, 0.47, 0.63, 0.86]
     chips = []
     for n, (nm, c) in enumerate(zip(names, cues)):
         chips.append(s.show(f'<span class="mono" style="color:#D9BC75;font-size:28px;letter-spacing:.2em">0{n+1}</span><div style="font-size:50px;margin-top:14px">{nm}</div>', t0 + d * c - 0.1, style="width:350px;flex:none;text-align:left;border-top:1px solid #8D6A29;padding-top:22px"))
-    s.clip("map", t0 - 0.12, s.D, f'<div class="ctr">{s.show("Em quatro minutos", t0, "k")}<div style="display:flex;gap:36px;margin-top:30px;justify-content:center;width:1536px">{"".join(chips)}</div></div>')
+    s.clip("map", t0 - 0.12, s.D, f'<div class="ctr">{s.show("Neste vídeo", t0, "k")}<div style="display:flex;gap:36px;margin-top:30px;justify-content:center;width:1536px">{"".join(chips)}</div></div>')
     s.write()
 
 # ---------------------------------------------------------------- a1: o impossível
@@ -389,43 +391,16 @@ def a6():
     s.fx(f"#{i}", S("q3") - 0.05, {"opacity": 0, "scale": 1.5, "filter": "blur(20px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.35, "power4.out")
     s.clip("no", S("q3") - 0.15, S("q4") - 0.15, f'<div class="ctr"><div id="{i}" class="o0" style="font-size:300px;line-height:1;letter-spacing:-0.03em">Não.</div></div>', fade_in=0.1)
     s.text_clip("q4", ["q4"], ["Ninguém pode garantir. Todo sorteio envolve *o acaso.*"], end=S("q5") - 0.15)
-    s.text_clip("q5", ["q5"], ["Mas o ORÁCULO pode te ajudar a ter *opções mais interessantes.*"], end=S("r1") - 0.15)
-    # as chances reais
-    t0 = S("r1") - 0.12; ph = s.uid("ph")
-    def stat(key, kick, num, note, gold=False):
-        return s.show(f'<div class="mono" style="font-size:28px;letter-spacing:.16em;color:#A1A1A1">{kick}</div><div style="font-size:112px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap;color:{"#D9BC75" if gold else "#F4F2EA"}"><span style="font-size:52px;color:#A1A1A1">1 em </span>{num}</div><div style="font-size:30px;color:#A1A1A1">{note}</div>', S(key) + 0.2)
-    s.fx(f"#{ph}", S("r3") - 0.1, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.6, "power3.out")
-    s.clip("odds", t0, S("r4") - 0.15, f'<div style="position:absolute;left:192px;top:140px;bottom:150px;width:1000px;display:flex;flex-direction:column;justify-content:center;gap:34px;text-align:left">{s.show("Mega-Sena · chance de acertar a sena", t0 + 0.1, "k")}'
-           f'{stat("r1", "6 NÚMEROS", "50.063.860", "o jogo simples")}{stat("r2", "7 NÚMEROS", "7.151.980", "custa sete vezes mais", True)}{s.line("r3", "O Laboratório mostra essa conta *antes de você jogar.*", "t-sm")}</div>'
-           f'<img id="{ph}" class="o0 tela" src="assets/img/tela-laboratorio.png" alt="" style="position:absolute;left:1280px;top:119px;width:446px;height:842px">')
-    # o detalhe das datas
-    t0 = S("r4") - 0.12; cells = ""; zone = s.uid("z"); zl = s.uid("z")
-    for n in range(1, 61):
-        c = s.uid("u")
-        cells += f'<div style="position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#8a8a8a" class="mono">{n:02d}<div id="{c}" class="o0" style="position:absolute;inset:6px;border-radius:50%;border:2px solid #D9BC75"></div></div>'
-        s.fx(f"#{c}", S("r7") + 0.3 + ((n * 37) % 60) * 0.022, {"opacity": 0, "scale": 1.4}, {"opacity": 0.9, "scale": 1}, 0.25)
-    s.fx(f"#{zone}", S("r5") + 0.4, {"opacity": 0}, {"opacity": 1}, 0.6); s.to(f"#{zone}", S("r7"), {"opacity": 0.25}, 0.5)
-    s.fx(f"#{zone}b", S("r5") + 0.4, {"opacity": 0}, {"opacity": 1}, 0.6); s.to(f"#{zone}b", S("r7"), {"opacity": 0.25}, 0.5)
-    s.fx(f"#{zl}", S("r5") + 0.6, {"opacity": 0}, {"opacity": 1}, 0.5); s.to(f"#{zl}", S("r7"), {"opacity": 0}, 0.4)
-    left = (s.line("r4", "Um detalhe que *pouca gente conhece.*", "t-lg") + s.line("r5", "Quem escolhe por data só usa números até 31.", "t-md")
-            + s.line("r6", "Quando eles saem, o prêmio costuma ser dividido entre mais gente.", "t-sm") + s.line("r7", "A combinação do ORÁCULO sai de 01 a 60, *sem preferência por nenhum.*", "t-md"))
-    grid = (f'<div style="position:absolute;left:1120px;top:300px;width:696px;padding:28px;border:1px solid #282828;border-radius:20px;background:#141414">'
-            f'<div id="{zone}" class="o0" style="position:absolute;left:28px;top:28px;width:640px;height:192px;background:rgba(240,68,76,.16);border:1px solid rgba(240,68,76,.55);border-radius:10px"></div>'
-            f'<div id="{zone}b" class="o0" style="position:absolute;left:28px;top:220px;width:64px;height:64px;background:rgba(240,68,76,.16);border:1px solid rgba(240,68,76,.55);border-radius:10px"></div>'
-            f'<div style="position:relative;display:grid;grid-template-columns:repeat(10,64px)">{cells}</div></div>'
-            f'<div id="{zl}" class="mono o0" style="position:absolute;left:1120px;top:248px;font-size:28px;letter-spacing:.14em;color:#F0444C">DATAS: 01 A 31</div>')
-    s.clip("dates", t0, S("r8") - 0.15, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:840px;display:flex;flex-direction:column;justify-content:center;gap:30px;text-align:left">{left}</div>{grid}')
-    s.text_clip("r8", ["r8"], ["A chance de ganhar é a mesma. Com quanta gente você dividiria, *pode ser outra.*"], end=S("q7") - 0.15)
+    s.text_clip("q5", ["q5"], ["Mas o ORÁCULO pode te ajudar a ter *opções mais interessantes.*"], end=S("q7") - 0.15)
     s.text_clip("q7", ["q7"], ["Você para de escolher no improviso, e passa a jogar *com critério,* dentro do seu orçamento."], end=S("i1") - 0.2)
-    # imagine
-    s.text_clip("i1", ["i1"], ["Agora imagina *a noite do sorteio.*"], "t-xl", end=S("i2") - 0.15)
+    # e se
+    s.text_clip("i1", ["i1"], ["Agora volta comigo *praquela noite.*"], "t-xl", end=S("i2") - 0.15)
     t0 = S("i2") - 0.12; ph2 = s.uid("ph")
     s.fx(f"#{ph2}", t0, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.7, "power3.out")
-    s.clip("night", t0, S("i4") - 0.15, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:36px;text-align:left">{s.line("i2", "Você abre o aplicativo e a sua combinação está lá. *Registrada, com a data e o concurso.*", "t-md")}'
-           f'{s.line("i3", "Você sabe quanto jogou no mês. Sabe quais eram as suas chances.", "t-md")}</div>'
+    s.clip("night", t0, S("i4") - 0.15, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:36px;text-align:left">{s.show("22:04", t0 + 0.1, "mono", style="font-size:72px;letter-spacing:.08em;color:#A1A1A1")}{s.line("i2", "Você abre o aplicativo e a sua combinação está lá. *Registrada, com a data e o concurso.*", "t-md")}</div>'
            f'<img id="{ph2}" class="o0 tela" src="assets/img/tela-registro.png" alt="" style="position:absolute;left:1240px;top:119px;width:446px;height:842px">')
     s.text_clip("i4", ["i4", "i5"], ["Enquanto o globo gira, você faz o que todo mundo faz: *imagina.*", "A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça."], ["t-lg", "t-md"], end=S("i6") - 0.15)
-    s.text_clip("i6", ["i6", "i7"], ["Ninguém pode te prometer essa noite.", "O ORÁCULO te deixa *pronto pra ela:* com o jogo registrado e o orçamento sob controle."], ["t-md", "t-lg"], end=s.D)
+    s.text_clip("i6", ["i6", "i7"], ["Pode ser que essa noite nunca chegue. Ninguém pode te prometer.", "Mas o *“e se”* é seu toda semana. Com o ORÁCULO, ele vem com o jogo registrado e o gasto sob controle."], ["t-md", "t-lg"], end=s.D)
     s.write()
 
 # ---------------------------------------------------------------- a7: a democratização
@@ -452,7 +427,7 @@ def a7():
         s.to(f"#{w}", S(k) + 0.75, {"opacity": 0.3}, 0.3)
     s.fx(f"#{pr}", S("m9") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
     s.clip("price", t0, S("g1") - 0.15, f'<div class="glow" style="top:300px"></div><div class="ctr" style="gap:30px">{s.line("m5", "Para você, o acesso foi estabelecido em *um único valor.*", "t-md")}<div style="display:flex;gap:70px">{anc}</div>'
-           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 49<span style="font-size:120px">,90</span></div>{s.show("Acesso à experiência ORÁCULO", S("m9") + 0.6, "src")}{s.line("m10", "Menos do que um jantar para dois.", "t-md")}</div>', fade_out=0.3)
+           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 49<span style="font-size:120px">,90</span></div>{s.show("Acesso à experiência ORÁCULO", S("m9") + 0.6, "src")}{s.line("m10", "Menos do que um jantar para dois.", "t-sm")}{s.line("m11", "Pelo melhor *“e se”* da sua semana.", "t-md")}</div>', fade_out=0.3)
     guarantee(s)
     s.write()
 

@@ -4,26 +4,44 @@
    "id": "a0",
    "title": "O gancho",
    "start": 0.0,
-   "dur": 10.26,
+   "dur": 21.52,
    "lines": [
     {
      "id": "h1",
-     "text": "Até onde uma máquina consegue compreender o acaso?",
+     "text": "E se, numa noite dessas, os seus seis números saíssem?",
      "s": 1.7,
-     "e": 4.665
+     "e": 4.824
+    },
+    {
+     "id": "h5",
+     "text": "Você confere uma vez. Confere de novo. E liga pra alguém.",
+     "s": 5.424,
+     "e": 8.793
+    },
+    {
+     "id": "h2",
+     "text": "Quem joga conhece essa cena de cor, porque já imaginou ela mil vezes.",
+     "s": 9.293,
+     "e": 13.543
+    },
+    {
+     "id": "h3",
+     "text": "Esse, e se, é a melhor parte do jogo.",
+     "s": 13.943,
+     "e": 16.15
     },
     {
      "id": "h4",
-     "text": "Em quatro minutos: os fatos, a descoberta, a experiência, e uma escolha.",
-     "s": 5.365,
-     "e": 9.562
+     "text": "Neste vídeo: os fatos, a descoberta, a experiência, e uma escolha.",
+     "s": 16.85,
+     "e": 20.823
     }
    ]
   },
   {
    "id": "a1",
    "title": "O impossível",
-   "start": 10.26,
+   "start": 21.52,
    "dur": 54.71,
    "lines": [
     {
@@ -85,7 +103,7 @@
   {
    "id": "a2",
    "title": "O poder do acaso",
-   "start": 64.97,
+   "start": 76.23,
    "dur": 56.18,
    "lines": [
     {
@@ -171,7 +189,7 @@
   {
    "id": "a3",
    "title": "A descoberta",
-   "start": 121.15,
+   "start": 132.41,
    "dur": 78.48,
    "lines": [
     {
@@ -281,7 +299,7 @@
   {
    "id": "a4",
    "title": "O nascimento",
-   "start": 199.63,
+   "start": 210.89,
    "dur": 31.32,
    "lines": [
     {
@@ -349,7 +367,7 @@
   {
    "id": "a5",
    "title": "A experiência",
-   "start": 230.95,
+   "start": 242.21,
    "dur": 39.28,
    "lines": [
     {
@@ -411,8 +429,8 @@
   {
    "id": "a6",
    "title": "A pergunta",
-   "start": 270.23,
-   "dur": 88.97,
+   "start": 281.49,
+   "dur": 50.6,
    "lines": [
     {
      "id": "q1",
@@ -445,108 +463,54 @@
      "e": 14.575
     },
     {
-     "id": "r1",
-     "text": "Na Mega-Sena, um jogo de seis números tem uma chance em cinquenta milhões.",
-     "s": 15.275,
-     "e": 19.694
-    },
-    {
-     "id": "r2",
-     "text": "Com sete números, uma em sete milhões. Só que o jogo custa sete vezes mais.",
-     "s": 20.094,
-     "e": 24.804
-    },
-    {
-     "id": "r3",
-     "text": "O Laboratório te mostra essa conta antes de você jogar.",
-     "s": 25.204,
-     "e": 28.698
-    },
-    {
-     "id": "r4",
-     "text": "E tem um detalhe que pouca gente conhece.",
-     "s": 29.498,
-     "e": 32.134
-    },
-    {
-     "id": "r5",
-     "text": "Quem escolhe por data só usa números até trinta e um.",
-     "s": 32.434,
-     "e": 35.707
-    },
-    {
-     "id": "r6",
-     "text": "Quando esses números saem, o prêmio costuma ser dividido entre mais gente.",
-     "s": 36.107,
-     "e": 40.415
-    },
-    {
-     "id": "r7",
-     "text": "A combinação do Oráculo sai de um a sessenta, sem preferência por nenhum.",
-     "s": 40.915,
-     "e": 45.129
-    },
-    {
-     "id": "r8",
-     "text": "A chance de ganhar é a mesma. Com quanta gente você dividiria, pode ser outra.",
-     "s": 45.529,
-     "e": 50.299
-    },
-    {
      "id": "q7",
      "text": "Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.",
-     "s": 51.199,
-     "e": 56.39
+     "s": 15.275,
+     "e": 20.466
     },
     {
      "id": "i1",
-     "text": "Agora imagina a noite do sorteio.",
-     "s": 57.39,
-     "e": 59.68
+     "text": "Agora volta comigo praquela noite.",
+     "s": 21.466,
+     "e": 23.756
     },
     {
      "id": "i2",
      "text": "Você abre o aplicativo, e a sua combinação está lá, registrada, com a data e o concurso.",
-     "s": 60.18,
-     "e": 65.274
-    },
-    {
-     "id": "i3",
-     "text": "Você sabe quanto jogou no mês, e sabe quais eram as suas chances.",
-     "s": 65.674,
-     "e": 69.397
+     "s": 24.256,
+     "e": 29.35
     },
     {
      "id": "i4",
      "text": "E, enquanto o globo gira, você faz o que todo mundo faz: imagina.",
-     "s": 69.997,
-     "e": 73.746
+     "s": 29.85,
+     "e": 33.599
     },
     {
      "id": "i5",
      "text": "A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.",
-     "s": 74.246,
-     "e": 78.756
+     "s": 34.099,
+     "e": 38.609
     },
     {
      "id": "i6",
-     "text": "Ninguém pode te prometer essa noite.",
-     "s": 79.556,
-     "e": 82.004
+     "text": "Pode ser que essa noite nunca chegue. Ninguém pode te prometer.",
+     "s": 39.409,
+     "e": 43.025
     },
     {
      "id": "i7",
-     "text": "O que o Oráculo faz é te deixar pronto pra ela, com o jogo registrado e o orçamento sob controle.",
-     "s": 82.304,
-     "e": 87.975
+     "text": "Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.",
+     "s": 43.525,
+     "e": 49.603
     }
    ]
   },
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 359.2,
-   "dur": 74.99,
+   "start": 332.09,
+   "dur": 77.45,
    "lines": [
     {
      "id": "m1",
@@ -645,23 +609,29 @@
      "e": 65.094
     },
     {
+     "id": "m11",
+     "text": "Pelo melhor, e se, da sua semana.",
+     "s": 65.494,
+     "e": 67.454
+    },
+    {
      "id": "g1",
      "text": "E você ainda tem sete dias para experimentar.",
-     "s": 65.894,
-     "e": 68.787
+     "s": 68.354,
+     "e": 71.247
     },
     {
      "id": "g2",
      "text": "Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.",
-     "s": 69.087,
-     "e": 73.686
+     "s": 71.547,
+     "e": 76.146
     }
    ]
   },
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 434.19,
+   "start": 409.54,
    "dur": 20.33,
    "lines": [
     {
@@ -709,5 +679,5 @@
    ]
   }
  ],
- "total": 454.52
+ "total": 429.87
 }

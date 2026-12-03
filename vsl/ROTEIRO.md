@@ -1,19 +1,22 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 7:34 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 7:09 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
 O texto abaixo é o que a narração fala. Números e alguns nomes estão escritos como se pronunciam ("Laplás", "Mêin") para a voz sintética acertar; na tela aparecem na grafia normal.
 
-## O gancho · 0:00 – 0:10
+## O gancho · 0:00 – 0:21
 
 **Novo.** Gancho nos primeiros 5 segundos + mapa do vídeo.
 
-- Até onde uma máquina consegue compreender o acaso?
-- Em quatro minutos: os fatos, a descoberta, a experiência, e uma escolha.
+- E se, numa noite dessas, os seus seis números saíssem?
+- Você confere uma vez. Confere de novo. E liga pra alguém.
+- Quem joga conhece essa cena de cor, porque já imaginou ela mil vezes.
+- Esse, e se, é a melhor parte do jogo.
+- Neste vídeo: os fatos, a descoberta, a experiência, e uma escolha.
 
-## O impossível · 0:10 – 1:04
+## O impossível · 0:21 – 1:16
 
 - Durante muito tempo, disseram que existiam coisas que uma máquina jamais seria capaz de fazer.
 - Em dois mil e dezesseis, uma inteligência artificial derrotou um dos maiores jogadores de Go do mundo.
@@ -25,7 +28,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Mas uma pergunta continua fascinando a humanidade.
 - Até onde conseguimos compreender o acaso?
 
-## O poder do acaso · 1:04 – 2:01
+## O poder do acaso · 1:16 – 2:12
 
 - Outubro de dois mil e dezoito. Carolina do Sul, Estados Unidos.
 - Uma pessoa ganhou um prêmio de loteria anunciado em cerca de um bilhão e meio de dólares.
@@ -41,7 +44,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Mas essa imprevisibilidade inspirou a pergunta central da nossa história.
 - Projeto Laplás.
 
-## A descoberta · 2:01 – 3:19
+## A descoberta · 2:12 – 3:30
 
 - E você, como escolhe os seus números?
 - Muita gente joga a data de aniversário do filho, o número da casa, ou pede a surpresinha na lotérica, e nem olha o que saiu.
@@ -61,7 +64,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Em cima desse princípio, os pesquisadores construíram uma inteligência artificial experimental.
 - E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.
 
-## O nascimento · 3:19 – 3:50
+## O nascimento · 3:30 – 4:02
 
 - Anos de pesquisa.
 - Uma nova arquitetura de inteligência artificial.
@@ -74,7 +77,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Não precisa conhecer matemática avançada.
 - Toda a complexidade acontece por trás da interface.
 
-## A experiência · 3:50 – 4:30
+## A experiência · 4:02 – 4:41
 
 - O funcionamento é simples.
 - Um: escolha uma modalidade.
@@ -86,7 +89,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.
 - Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.
 
-## A pergunta · 4:30 – 5:59
+## A pergunta · 4:41 – 5:32
 
 **Novo.** Bloco de objeção, tirado do FAQ da página.
 
@@ -95,24 +98,15 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Não.
 - Ninguém pode garantir. Todo sorteio envolve o acaso.
 - Mas o Oráculo pode te ajudar a ter opções mais interessantes.
-- Na Mega-Sena, um jogo de seis números tem uma chance em cinquenta milhões.
-- Com sete números, uma em sete milhões. Só que o jogo custa sete vezes mais.
-- O Laboratório te mostra essa conta antes de você jogar.
-- E tem um detalhe que pouca gente conhece.
-- Quem escolhe por data só usa números até trinta e um.
-- Quando esses números saem, o prêmio costuma ser dividido entre mais gente.
-- A combinação do Oráculo sai de um a sessenta, sem preferência por nenhum.
-- A chance de ganhar é a mesma. Com quanta gente você dividiria, pode ser outra.
 - Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.
-- Agora imagina a noite do sorteio.
+- Agora volta comigo praquela noite.
 - Você abre o aplicativo, e a sua combinação está lá, registrada, com a data e o concurso.
-- Você sabe quanto jogou no mês, e sabe quais eram as suas chances.
 - E, enquanto o globo gira, você faz o que todo mundo faz: imagina.
 - A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.
-- Ninguém pode te prometer essa noite.
-- O que o Oráculo faz é te deixar pronto pra ela, com o jogo registrado e o orçamento sob controle.
+- Pode ser que essa noite nunca chegue. Ninguém pode te prometer.
+- Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.
 
-## A democratização · 5:59 – 7:14
+## A democratização · 5:32 – 6:49
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
@@ -130,10 +124,11 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Nem centenas.
 - Quarenta e nove reais e noventa centavos.
 - Menos do que um jantar para dois.
+- Pelo melhor, e se, da sua semana.
 - E você ainda tem sete dias para experimentar.
 - Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.
 
-## A escolha · 7:14 – 7:34
+## A escolha · 6:49 – 7:09
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -149,7 +144,7 @@ Ganhou uma chamada para ação única ("toque em Explorar").
 
 Mudanças feitas com o método da skill `hormozi-vsl`:
 
-1. **Gancho nos primeiros 5 segundos.** A pergunta central abre o vídeo, logo depois do relógio 22:04, e volta no fim do Ato I.
+1. **Gancho nos primeiros 5 segundos.** A cena do "e se" abre o vídeo, logo depois do relógio 22:04. A pergunta "até onde conseguimos compreender o acaso?" fica no fim do Ato I.
 2. **Mapa do vídeo.** A narração diz o que vem ("os fatos, a descoberta, a experiência e uma escolha") e uma barra no rodapé mostra em que parte o espectador está.
 3. **Bloco de objeção** (ato "A pergunta"): "o Oráculo garante que eu vou ganhar?" → "Não. Ninguém pode garantir." → "mas pode te ajudar a ter opções mais interessantes" → o que ele entrega (combinações analisadas, histórico, estatística, controle de orçamento) → jogar com critério, dentro do orçamento.
 4. **Uma ideia por linha**, cada uma com imagem própria na tela.
@@ -157,7 +152,7 @@ Mudanças feitas com o método da skill `hormozi-vsl`:
 6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
 7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada "não são milhões, não são milhares, nem centenas", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço "de/por" inventado.
 7b. **Entrada no mecanismo único** (método Balaclava, texto revisado com o Humanizer): espelho (como a pessoa escolhe os números hoje) → problema sem culpar quem assiste (não lembra o que jogou nem quanto gastou) → as dez caixas → ponte ("o acaso vale igual pra todo mundo; o que dá pra mudar é como você chega até ele") → Protocolo Laplace em três etapas (analisar, simular, registrar) → a origem real do nome (Pierre-Simon Laplace, 1812). O nome "Reconstrução Causal" saiu: o mecanismo tem um nome só.
-7c. **Chances reais, o detalhe das datas e o bloco "imagine"** (skill copy-that-sells: especificidade como prova e imaginação sem promessa). Depois do "não garante": a chance real da sena com 6 e com 7 números; o fato de que quem joga por data só usa números até 31 e, quando eles saem, o prêmio costuma ser dividido entre mais gente; e a cena da noite do sorteio, que termina em "ninguém pode te prometer essa noite". Nenhuma fala diz que o ORÁCULO aumenta a chance de ganhar.
+7c. **Ângulo "o melhor 'e se' da semana"** (skill copy-that-sells). O gancho abre com a cena da noite do sorteio ("E se, numa noite dessas, os seus seis números saíssem?"); depois do bloco de objeção a cena volta (22:04, o app aberto, a combinação registrada, a casa quitada, o telefonema pra mãe) e fecha em "pode ser que essa noite nunca chegue; ninguém pode te prometer. Mas o 'e se' é seu toda semana"; e o preço fecha com "pelo melhor 'e se' da sua semana". Nenhuma fala diz que o ORÁCULO aumenta a chance de ganhar.
 8. **Oferta empilhada antes do preço.** "O que você recebe ao entrar": as cinco modalidades, o Laboratório, o histórico e o controle de orçamento, cada um com ícone, mais "no seu celular, acesso imediato".
 9. **Garantia de 7 dias depois do preço**, para tirar o risco da decisão logo antes da escolha das pílulas.
 10. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
