@@ -412,7 +412,7 @@
    "id": "a6",
    "title": "A pergunta",
    "start": 270.23,
-   "dur": 28.25,
+   "dur": 88.97,
    "lines": [
     {
      "id": "q1",
@@ -445,23 +445,107 @@
      "e": 14.575
     },
     {
-     "id": "q6",
-     "text": "Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.",
-     "s": 15.075,
-     "e": 21.657
+     "id": "r1",
+     "text": "Na Mega-Sena, um jogo de seis números tem uma chance em cinquenta milhões.",
+     "s": 15.275,
+     "e": 19.694
+    },
+    {
+     "id": "r2",
+     "text": "Com sete números, uma em sete milhões. Só que o jogo custa sete vezes mais.",
+     "s": 20.094,
+     "e": 24.804
+    },
+    {
+     "id": "r3",
+     "text": "O Laboratório te mostra essa conta antes de você jogar.",
+     "s": 25.204,
+     "e": 28.698
+    },
+    {
+     "id": "r4",
+     "text": "E tem um detalhe que pouca gente conhece.",
+     "s": 29.498,
+     "e": 32.134
+    },
+    {
+     "id": "r5",
+     "text": "Quem escolhe por data só usa números até trinta e um.",
+     "s": 32.434,
+     "e": 35.707
+    },
+    {
+     "id": "r6",
+     "text": "Quando esses números saem, o prêmio costuma ser dividido entre mais gente.",
+     "s": 36.107,
+     "e": 40.415
+    },
+    {
+     "id": "r7",
+     "text": "A combinação do Oráculo sai de um a sessenta, sem preferência por nenhum.",
+     "s": 40.915,
+     "e": 45.129
+    },
+    {
+     "id": "r8",
+     "text": "A chance de ganhar é a mesma. Com quanta gente você dividiria, pode ser outra.",
+     "s": 45.529,
+     "e": 50.299
     },
     {
      "id": "q7",
      "text": "Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.",
-     "s": 22.157,
-     "e": 27.348
+     "s": 51.199,
+     "e": 56.39
+    },
+    {
+     "id": "i1",
+     "text": "Agora imagina a noite do sorteio.",
+     "s": 57.39,
+     "e": 59.68
+    },
+    {
+     "id": "i2",
+     "text": "Você abre o aplicativo, e a sua combinação está lá, registrada, com a data e o concurso.",
+     "s": 60.18,
+     "e": 65.274
+    },
+    {
+     "id": "i3",
+     "text": "Você sabe quanto jogou no mês, e sabe quais eram as suas chances.",
+     "s": 65.674,
+     "e": 69.397
+    },
+    {
+     "id": "i4",
+     "text": "E, enquanto o globo gira, você faz o que todo mundo faz: imagina.",
+     "s": 69.997,
+     "e": 73.746
+    },
+    {
+     "id": "i5",
+     "text": "A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.",
+     "s": 74.246,
+     "e": 78.756
+    },
+    {
+     "id": "i6",
+     "text": "Ninguém pode te prometer essa noite.",
+     "s": 79.556,
+     "e": 82.004
+    },
+    {
+     "id": "i7",
+     "text": "O que o Oráculo faz é te deixar pronto pra ela, com o jogo registrado e o orçamento sob controle.",
+     "s": 82.304,
+     "e": 87.975
     }
    ]
   },
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 298.48,
+   "start": 359.2,
    "dur": 74.99,
    "lines": [
     {
@@ -577,7 +661,7 @@
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 373.47,
+   "start": 434.19,
    "dur": 20.33,
    "lines": [
     {
@@ -625,5 +709,5 @@
    ]
   }
  ],
- "total": 393.8
+ "total": 454.52
 }

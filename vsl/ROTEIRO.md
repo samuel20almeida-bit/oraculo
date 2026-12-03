@@ -1,6 +1,6 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 6:33 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 7:34 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
@@ -86,7 +86,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.
 - Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.
 
-## A pergunta · 4:30 – 4:58
+## A pergunta · 4:30 – 5:59
 
 **Novo.** Bloco de objeção, tirado do FAQ da página.
 
@@ -95,10 +95,24 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Não.
 - Ninguém pode garantir. Todo sorteio envolve o acaso.
 - Mas o Oráculo pode te ajudar a ter opções mais interessantes.
-- Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.
+- Na Mega-Sena, um jogo de seis números tem uma chance em cinquenta milhões.
+- Com sete números, uma em sete milhões. Só que o jogo custa sete vezes mais.
+- O Laboratório te mostra essa conta antes de você jogar.
+- E tem um detalhe que pouca gente conhece.
+- Quem escolhe por data só usa números até trinta e um.
+- Quando esses números saem, o prêmio costuma ser dividido entre mais gente.
+- A combinação do Oráculo sai de um a sessenta, sem preferência por nenhum.
+- A chance de ganhar é a mesma. Com quanta gente você dividiria, pode ser outra.
 - Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.
+- Agora imagina a noite do sorteio.
+- Você abre o aplicativo, e a sua combinação está lá, registrada, com a data e o concurso.
+- Você sabe quanto jogou no mês, e sabe quais eram as suas chances.
+- E, enquanto o globo gira, você faz o que todo mundo faz: imagina.
+- A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.
+- Ninguém pode te prometer essa noite.
+- O que o Oráculo faz é te deixar pronto pra ela, com o jogo registrado e o orçamento sob controle.
 
-## A democratização · 4:58 – 6:13
+## A democratização · 5:59 – 7:14
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
@@ -119,7 +133,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - E você ainda tem sete dias para experimentar.
 - Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.
 
-## A escolha · 6:13 – 6:33
+## A escolha · 7:14 – 7:34
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -143,6 +157,7 @@ Mudanças feitas com o método da skill `hormozi-vsl`:
 6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
 7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada "não são milhões, não são milhares, nem centenas", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço "de/por" inventado.
 7b. **Entrada no mecanismo único** (método Balaclava, texto revisado com o Humanizer): espelho (como a pessoa escolhe os números hoje) → problema sem culpar quem assiste (não lembra o que jogou nem quanto gastou) → as dez caixas → ponte ("o acaso vale igual pra todo mundo; o que dá pra mudar é como você chega até ele") → Protocolo Laplace em três etapas (analisar, simular, registrar) → a origem real do nome (Pierre-Simon Laplace, 1812). O nome "Reconstrução Causal" saiu: o mecanismo tem um nome só.
+7c. **Chances reais, o detalhe das datas e o bloco "imagine"** (skill copy-that-sells: especificidade como prova e imaginação sem promessa). Depois do "não garante": a chance real da sena com 6 e com 7 números; o fato de que quem joga por data só usa números até 31 e, quando eles saem, o prêmio costuma ser dividido entre mais gente; e a cena da noite do sorteio, que termina em "ninguém pode te prometer essa noite". Nenhuma fala diz que o ORÁCULO aumenta a chance de ganhar.
 8. **Oferta empilhada antes do preço.** "O que você recebe ao entrar": as cinco modalidades, o Laboratório, o histórico e o controle de orçamento, cada um com ícone, mais "no seu celular, acesso imediato".
 9. **Garantia de 7 dias depois do preço**, para tirar o risco da decisão logo antes da escolha das pílulas.
 10. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
