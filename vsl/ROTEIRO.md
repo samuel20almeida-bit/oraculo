@@ -1,6 +1,6 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 7:09 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 7:15 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
@@ -89,7 +89,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.
 - Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.
 
-## A pergunta · 4:41 – 5:32
+## A pergunta · 4:41 – 5:37
 
 **Novo.** Bloco de objeção, tirado do FAQ da página.
 
@@ -105,8 +105,9 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.
 - Pode ser que essa noite nunca chegue. Ninguém pode te prometer.
 - Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.
+- E te dando as probabilidades, os cálculos e as estatísticas que você nunca imaginou.
 
-## A democratização · 5:32 – 6:49
+## A democratização · 5:37 – 6:55
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
@@ -128,7 +129,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - E você ainda tem sete dias para experimentar.
 - Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.
 
-## A escolha · 6:49 – 7:09
+## A escolha · 6:55 – 7:15
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 

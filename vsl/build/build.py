@@ -400,7 +400,13 @@ def a6():
     s.clip("night", t0, S("i4") - 0.15, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:36px;text-align:left">{s.show("22:04", t0 + 0.1, "mono", style="font-size:72px;letter-spacing:.08em;color:#A1A1A1")}{s.line("i2", "Você abre o aplicativo e a sua combinação está lá. *Registrada, com a data e o concurso.*", "t-md")}</div>'
            f'<img id="{ph2}" class="o0 tela" src="assets/img/tela-registro.png" alt="" style="position:absolute;left:1240px;top:119px;width:446px;height:842px">')
     s.text_clip("i4", ["i4", "i5"], ["Enquanto o globo gira, você faz o que todo mundo faz: *imagina.*", "A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça."], ["t-lg", "t-md"], end=S("i6") - 0.15)
-    s.text_clip("i6", ["i6", "i7"], ["Pode ser que essa noite nunca chegue. Ninguém pode te prometer.", "Mas o *“e se”* é seu toda semana. Com o ORÁCULO, ele vem com o jogo registrado e o gasto sob controle."], ["t-md", "t-lg"], end=s.D)
+    s.text_clip("i6", ["i6", "i7"], ["Pode ser que essa noite nunca chegue. Ninguém pode te prometer.", "Mas o *“e se”* é seu toda semana. Com o ORÁCULO, ele vem com o jogo registrado e o gasto sob controle."], ["t-md", "t-lg"], end=S("i8") - 0.15)
+    t0 = S("i8") - 0.12; ph3 = s.uid("ph"); d8 = E("i8") - S("i8"); tags = ""
+    s.fx(f"#{ph3}", t0, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.7, "power3.out")
+    for tx, c in [("Probabilidades", 0.12), ("Cálculos", 0.38), ("Estatísticas", 0.55)]:
+        tags += s.show(tx, S("i8") + d8 * c, "chip", style="font-size:32px;border-color:#D9BC75")
+    s.clip("stats", t0, s.D, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:940px;display:flex;flex-direction:column;justify-content:center;gap:40px;text-align:left;align-items:flex-start">{s.line("i8", "E te dando as probabilidades, os cálculos e as estatísticas *que você nunca imaginou.*", "t-lg")}<div class="row">{tags}</div></div>'
+           f'<img id="{ph3}" class="o0 tela" src="assets/img/tela-laboratorio.png" alt="" style="position:absolute;left:1280px;top:119px;width:446px;height:842px">')
     s.write()
 
 # ---------------------------------------------------------------- a7: a democratização

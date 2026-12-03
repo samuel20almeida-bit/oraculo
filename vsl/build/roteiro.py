@@ -95,7 +95,8 @@ ATOS = [
   ("i4", "E, enquanto o globo gira, você faz o que todo mundo faz: imagina.", 0.5),
   ("i5", "A casa quitada. O telefonema pra sua mãe, que você já ensaiou de cabeça.", 0.8),
   ("i6", "Pode ser que essa noite nunca chegue. Ninguém pode te prometer.", 0.5),
-  ("i7", "Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.", 1.0),
+  ("i7", "Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.", 0.4),
+  ("i8", "E te dando as probabilidades, os cálculos e as estatísticas que você nunca imaginou.", 1.1),
  ]),
  ("a7", "A democratização", [
   ("m1", "Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.", 0.35),

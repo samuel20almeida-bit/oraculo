@@ -430,7 +430,7 @@
    "id": "a6",
    "title": "A pergunta",
    "start": 281.49,
-   "dur": 50.6,
+   "dur": 56.11,
    "lines": [
     {
      "id": "q1",
@@ -503,13 +503,19 @@
      "text": "Mas o, e se, é seu toda semana. E com o Oráculo, ele vem com o jogo registrado, e o gasto sob controle.",
      "s": 43.525,
      "e": 49.603
+    },
+    {
+     "id": "i8",
+     "text": "E te dando as probabilidades, os cálculos e as estatísticas que você nunca imaginou.",
+     "s": 50.003,
+     "e": 55.011
     }
    ]
   },
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 332.09,
+   "start": 337.6,
    "dur": 77.45,
    "lines": [
     {
@@ -631,7 +637,7 @@
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 409.54,
+   "start": 415.05,
    "dur": 20.33,
    "lines": [
     {
@@ -679,5 +685,5 @@
    ]
   }
  ],
- "total": 429.87
+ "total": 435.38
 }
