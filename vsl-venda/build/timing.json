@@ -1,0 +1,577 @@
+{
+ "acts": [
+  {
+   "id": "a1",
+   "title": "Gancho",
+   "start": 0.0,
+   "dur": 19.53,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "E se, numa noite dessas, os seus seis números saíssem?",
+     "s": 1.7,
+     "e": 4.857
+    },
+    {
+     "id": "g2",
+     "text": "Você confere uma vez. Confere de novo. E liga pra alguém.",
+     "s": 5.457,
+     "e": 8.731
+    },
+    {
+     "id": "g3",
+     "text": "Quem joga conhece essa cena de cor, porque já imaginou ela mil vezes.",
+     "s": 9.231,
+     "e": 13.334
+    },
+    {
+     "id": "g4",
+     "text": "Agora imagina essa mesma noite, só que com dez vezes mais chances de ela acontecer.",
+     "s": 13.834,
+     "e": 18.628
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "title": "Agenda",
+   "start": 19.53,
+   "dur": 11.88,
+   "lines": [
+    {
+     "id": "p1",
+     "text": "Nos próximos minutos, eu vou te mostrar duas coisas.",
+     "s": 0.35,
+     "e": 3.502
+    },
+    {
+     "id": "p2",
+     "text": "A regra de mil oitocentos e catorze que mudou o meu jeito de jogar.",
+     "s": 3.802,
+     "e": 7.553
+    },
+    {
+     "id": "p3",
+     "text": "E o erro que faz quase todo bolão jogar chance fora.",
+     "s": 7.903,
+     "e": 11.076
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "title": "Identificação",
+   "start": 31.41,
+   "dur": 26.05,
+   "lines": [
+    {
+     "id": "i1",
+     "text": "Mas antes, deixa eu te contar quem eu sou.",
+     "s": 0.35,
+     "e": 2.757
+    },
+    {
+     "id": "i2",
+     "text": "Eu não sou matemática. Não sou milionária. Eu jogo há anos.",
+     "s": 3.057,
+     "e": 6.587
+    },
+    {
+     "id": "i3",
+     "text": "Data de aniversário, número da casa, surpresinha. Uma aposta por vez, uma chance por vez.",
+     "s": 6.986,
+     "e": 12.381
+    },
+    {
+     "id": "i4",
+     "text": "E já paguei por método. Prometiam uma inteligência artificial que acertava os números.",
+     "s": 12.881,
+     "e": 18.175
+    },
+    {
+     "id": "i5",
+     "text": "Quando eu entrei, não tinha sistema nenhum.",
+     "s": 18.475,
+     "e": 20.704
+    },
+    {
+     "id": "i6",
+     "text": "Só um desses aplicativos juntou mais de trezentos relatos de golpe.",
+     "s": 21.204,
+     "e": 25.148
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "title": "Inimigo",
+   "start": 57.46,
+   "dur": 60.57,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "E dá pra entender por que tanta gente cai. Olha o que a inteligência artificial já fez.",
+     "s": 0.35,
+     "e": 5.526
+    },
+    {
+     "id": "n2",
+     "text": "Em dois mil e dezesseis, uma IA derrotou um dos maiores jogadores de Go do mundo.",
+     "s": 5.926,
+     "e": 10.537
+    },
+    {
+     "id": "n3",
+     "text": "Em dois mil e vinte e dois, outra encontrou jeitos mais rápidos de fazer cálculos estudados havia décadas.",
+     "s": 10.887,
+     "e": 17.428
+    },
+    {
+     "id": "n4",
+     "text": "Em dois mil e vinte e três, uma IA passou a prever o tempo de dez dias, em menos de um minuto.",
+     "s": 17.778,
+     "e": 23.098
+    },
+    {
+     "id": "n5",
+     "text": "E em dois mil e vinte e quatro, pesquisadores ganharam o Nobel de Química, com uma IA que resolveu um problema de cinquenta anos.",
+     "s": 23.448,
+     "e": 30.778
+    },
+    {
+     "id": "n6",
+     "text": "Depois disso, quando alguém diz que a IA dele acerta a loteria, parece possível.",
+     "s": 31.378,
+     "e": 35.912
+    },
+    {
+     "id": "n7",
+     "text": "E é exatamente disso que vivem os vendedores de número da sorte.",
+     "s": 36.312,
+     "e": 40.238
+    },
+    {
+     "id": "n8",
+     "text": "Eles pegam a fama da IA, colam num app de loteria, e te vendem uma previsão que não existe.",
+     "s": 40.538,
+     "e": 45.7
+    },
+    {
+     "id": "n9",
+     "text": "E quando você não ganha, a culpa é sua. Você não seguiu o método direito. Você não teve paciência.",
+     "s": 46.2,
+     "e": 51.744
+    },
+    {
+     "id": "n10",
+     "text": "Eu ouvi isso por anos. E se você também ouviu, a culpa nunca foi sua.",
+     "s": 52.344,
+     "e": 56.594
+    },
+    {
+     "id": "n11",
+     "text": "Você só estava jogando com as regras erradas.",
+     "s": 56.894,
+     "e": 59.667
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "title": "A regra de 1814",
+   "start": 118.03,
+   "dur": 30.82,
+   "lines": [
+    {
+     "id": "l1",
+     "text": "Em mil oitocentos e catorze, um matemático francês chamado Piér Simôn Laplás escreveu um dos livros mais importantes sobre o acaso.",
+     "s": 0.35,
+     "e": 8.161
+    },
+    {
+     "id": "l2",
+     "text": "E deixou uma lição que nenhum vendedor de número da sorte te conta: o acaso não tem padrão pra ser descoberto, mas tem regras.",
+     "s": 8.56,
+     "e": 15.805
+    },
+    {
+     "id": "l3",
+     "text": "Quem conhece as regras, joga diferente.",
+     "s": 16.205,
+     "e": 18.672
+    },
+    {
+     "id": "l4",
+     "text": "A primeira regra é simples. Na Mega-Sena, um jogo tem uma chance em cinquenta milhões.",
+     "s": 19.272,
+     "e": 24.385
+    },
+    {
+     "id": "l5",
+     "text": "Ninguém escolhe os números do sorteio.",
+     "s": 24.685,
+     "e": 26.893
+    },
+    {
+     "id": "l6",
+     "text": "Mas você escolhe quantas chances você tem.",
+     "s": 27.293,
+     "e": 29.818
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "title": "As caixas",
+   "start": 148.85,
+   "dur": 31.05,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Imagina cem caixas. Só uma tem o prêmio.",
+     "s": 0.35,
+     "e": 2.898
+    },
+    {
+     "id": "c2",
+     "text": "Sozinho, você abre uma. Uma chance em cem.",
+     "s": 3.398,
+     "e": 5.873
+    },
+    {
+     "id": "c3",
+     "text": "Agora junta dez pessoas, cada uma com o mesmo dinheiro de sempre. O grupo abre dez caixas.",
+     "s": 6.373,
+     "e": 11.698
+    },
+    {
+     "id": "c4",
+     "text": "Dez vezes mais possibilidades de vencer, sem ninguém gastar um real a mais.",
+     "s": 12.098,
+     "e": 16.744
+    },
+    {
+     "id": "c5",
+     "text": "Na Mega-Sena não são cem caixas, são cinquenta milhões. Mas a regra é a mesma.",
+     "s": 17.344,
+     "e": 22.088
+    },
+    {
+     "id": "c6",
+     "text": "Dez pessoas com trinta reais cada entram em cinquenta jogos, em vez de cinco.",
+     "s": 22.388,
+     "e": 26.885
+    },
+    {
+     "id": "c7",
+     "text": "É o bolão. E é aqui que entra o erro que eu te prometi.",
+     "s": 27.385,
+     "e": 30.155
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "title": "O erro do bolão",
+   "start": 179.9,
+   "dur": 41.28,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Bolão feito na mão tem caixa repetida.",
+     "s": 0.35,
+     "e": 2.922
+    },
+    {
+     "id": "e2",
+     "text": "Duas pessoas marcam a mesma data, o mesmo número da sorte, e o grupo paga por dez caixas e abre nove.",
+     "s": 3.222,
+     "e": 9.228
+    },
+    {
+     "id": "e3",
+     "text": "E quase todo mundo escolhe data. Data só vai até trinta e um.",
+     "s": 9.828,
+     "e": 13.345
+    },
+    {
+     "id": "e4",
+     "text": "Quando sai um resultado cheio de número baixo, o prêmio costuma ser dividido com muita gente de fora do grupo.",
+     "s": 13.645,
+     "e": 20.028
+    },
+    {
+     "id": "e5",
+     "text": "Tem briga. Em Goiânia, um aposentado de setenta e oito anos pagou a cota, ficou de fora da divisão, e levou dois anos na Justiça pra receber a parte dele.",
+     "s": 20.628,
+     "e": 30.252
+    },
+    {
+     "id": "e6",
+     "text": "E tem prêmio que se perde. Num bolão da Mega da Virada, um apostador deixou passar o prazo de noventa dias, e perdeu cerca de um milhão e quatrocentos mil reais.",
+     "s": 30.852,
+     "e": 40.38
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "title": "Protocolo Laplace",
+   "start": 221.18,
+   "dur": 41.32,
+   "lines": [
+    {
+     "id": "m1",
+     "text": "Foi pra resolver isso que nasceu o Protocolo Laplás. Três passos, usando as regras que Laplás deixou.",
+     "s": 0.35,
+     "e": 5.908
+    },
+    {
+     "id": "m2",
+     "text": "Analisar: todos os concursos desde mil novecentos e noventa e seis, com as contas feitas.",
+     "s": 6.408,
+     "e": 11.538
+    },
+    {
+     "id": "m3",
+     "text": "Simular: você diz quantas pessoas e quanto cada uma põe, e o app calcula os jogos.",
+     "s": 11.938,
+     "e": 16.623
+    },
+    {
+     "id": "m4",
+     "text": "Nenhuma caixa aberta duas vezes. Cada real do grupo vira uma chance diferente.",
+     "s": 16.923,
+     "e": 21.688
+    },
+    {
+     "id": "m5",
+     "text": "E ele foge das datas que todo mundo joga, pra que, se o prêmio vier, ele fique com o grupo.",
+     "s": 21.988,
+     "e": 26.96
+    },
+    {
+     "id": "m6",
+     "text": "Registrar: quem entrou, quanto pagou, quantas cotas tem, e quais jogos foram feitos. Você manda o link no grupo, e todo mundo vê a mesma tela.",
+     "s": 27.46,
+     "e": 35.354
+    },
+    {
+     "id": "m7",
+     "text": "E no dia do sorteio, o app confere tudo, e te lembra do prazo pra buscar o prêmio.",
+     "s": 35.754,
+     "e": 40.424
+    }
+   ]
+  },
+  {
+   "id": "a9",
+   "title": "A pegadinha",
+   "start": 262.5,
+   "dur": 20.87,
+   "lines": [
+    {
+     "id": "q1",
+     "text": "Se você já caiu em golpe, deve estar pensando: onde está a pegadinha?",
+     "s": 0.35,
+     "e": 4.245
+    },
+    {
+     "id": "q2",
+     "text": "Os vendedores de número da sorte vendem uma previsão. O Oráculo não vende cota, não recebe dinheiro de aposta, e não diz que sabe os números.",
+     "s": 4.745,
+     "e": 13.163
+    },
+    {
+     "id": "q3",
+     "text": "A aposta é feita na lotérica, do jeito de sempre. Ele só faz cada real do seu grupo virar uma chance a mais.",
+     "s": 13.563,
+     "e": 19.966
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "title": "A noite",
+   "start": 283.37,
+   "dur": 27.59,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "Agora volta comigo praquela noite do começo. Só que dessa vez você não está sozinho, e não está com um jogo só.",
+     "s": 0.35,
+     "e": 6.834
+    },
+    {
+     "id": "o2",
+     "text": "O grupo todo com o app aberto. Cinquenta jogos na tela, nenhum repetido.",
+     "s": 7.334,
+     "e": 11.648
+    },
+    {
+     "id": "o3",
+     "text": "O globo gira, e cada número que sai acende em mais de um jogo.",
+     "s": 11.948,
+     "e": 15.568
+    },
+    {
+     "id": "o4",
+     "text": "Alguém grita no grupo. A casa quitada. O telefonema pra sua mãe. Cada um com a sua parte, tudo anotado.",
+     "s": 16.068,
+     "e": 22.149
+    },
+    {
+     "id": "o5",
+     "text": "Quanto mais jogos na mesa, mais vezes essa noite pode ser a sua.",
+     "s": 22.75,
+     "e": 26.587
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "title": "Oferta",
+   "start": 310.96,
+   "dur": 40.13,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Você leva o Laboratório com todos os concursos, o gerador de bolão sem jogo repetido, o registro de cotas e pagamentos, os lembretes de sorteio e de resgate, e o seu histórico.",
+     "s": 0.35,
+     "e": 11.044
+    },
+    {
+     "id": "f2",
+     "text": "Aquelas inteligências artificiais do começo do vídeo custaram milhões pra ser feitas.",
+     "s": 11.644,
+     "e": 16.713
+    },
+    {
+     "id": "f3",
+     "text": "Pra colocar mais chances do seu lado, você não precisa de nada disso.",
+     "s": 17.013,
+     "e": 21.071
+    },
+    {
+     "id": "f4",
+     "text": "Não custa milhões.",
+     "s": 21.471,
+     "e": 22.893
+    },
+    {
+     "id": "f5",
+     "text": "Não custa milhares.",
+     "s": 23.193,
+     "e": 24.595
+    },
+    {
+     "id": "f6",
+     "text": "Nem centenas.",
+     "s": 24.895,
+     "e": 26.051
+    },
+    {
+     "id": "f7",
+     "text": "Vinte e nove e noventa. Uma vez. Sem assinatura.",
+     "s": 26.751,
+     "e": 29.67
+    },
+    {
+     "id": "f8",
+     "text": "Dividido no bolão, sai mais barato que uma aposta.",
+     "s": 29.97,
+     "e": 32.968
+    },
+    {
+     "id": "f9",
+     "text": "O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.",
+     "s": 33.468,
+     "e": 39.232
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "title": "Mega da Virada",
+   "start": 351.09,
+   "dur": 25.01,
+   "lines": [
+    {
+     "id": "v1",
+     "text": "E tem um motivo pra montar o seu bolão agora, e não depois.",
+     "s": 0.35,
+     "e": 3.819
+    },
+    {
+     "id": "v2",
+     "text": "A Mega da Virada é no dia trinta e um de dezembro. É o maior prêmio do ano, e é a época em que todo mundo monta bolão: no trabalho, na família, entre amigos.",
+     "s": 4.119,
+     "e": 12.772
+    },
+    {
+     "id": "v3",
+     "text": "Juntar o grupo, recolher as cotas e registrar tudo leva dias.",
+     "s": 13.272,
+     "e": 16.955
+    },
+    {
+     "id": "v4",
+     "text": "Quem deixa pra última semana monta bolão na pressa, do jeito do caderninho, com jogo repetido e sem saber quem pagou.",
+     "s": 17.255,
+     "e": 24.113
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "title": "Fechamento",
+   "start": 376.1,
+   "dur": 28.5,
+   "lines": [
+    {
+     "id": "z1",
+     "text": "Então você tem duas escolhas.",
+     "s": 0.35,
+     "e": 2.378
+    },
+    {
+     "id": "z2",
+     "text": "Continuar pagando quem promete adivinhar, jogando com uma chance por vez.",
+     "s": 2.778,
+     "e": 7.159
+    },
+    {
+     "id": "z3",
+     "text": "Ou entrar na Mega da Virada com dez vezes mais.",
+     "s": 7.559,
+     "e": 10.431
+    },
+    {
+     "id": "z4",
+     "text": "Cada sorteio que você joga sozinho é um sorteio com uma chance só.",
+     "s": 11.131,
+     "e": 14.993
+    },
+    {
+     "id": "z5",
+     "text": "O botão está aqui embaixo. Monta o seu bolão hoje, e chega na Mega da Virada com mais caixas abertas.",
+     "s": 15.293,
+     "e": 21.322
+    },
+    {
+     "id": "z6",
+     "text": "Oráculo.",
+     "s": 22.122,
+     "e": 22.889
+    },
+    {
+     "id": "z7",
+     "text": "Mais jogos. Mais chances. Nenhum repetido.",
+     "s": 23.289,
+     "e": 25.903
+    }
+   ]
+  }
+ ],
+ "total": 404.6
+}

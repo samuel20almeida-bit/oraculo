@@ -1,0 +1,117 @@
+<template>
+  <style>
+@font-face{font-family:"DejaVu Sans Mono";src:url('assets/fonts/DejaVuSansMono.ttf') format('truetype');font-weight:400}
+#root{position:absolute;inset:0;background:#050505;color:#F4F2EA;font-family:"Open Sans",sans-serif;font-weight:300;overflow:hidden}
+.blk,.w,.fill{position:absolute;inset:0}
+.ctr{position:absolute;left:192px;right:192px;top:120px;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px}
+.t-xl{font-size:104px;line-height:1.12;letter-spacing:-0.02em;max-width:1500px}
+.t-lg{font-size:74px;line-height:1.2;letter-spacing:-0.015em;max-width:1440px}
+.t-md{font-size:52px;line-height:1.28;max-width:1320px}
+.t-sm{font-size:36px;line-height:1.3;color:#A1A1A1}
+.it{font-style:italic}
+.t-cap{font-size:42px;line-height:1.3;max-width:1400px}
+.wd{display:inline-block;opacity:0}
+.g{color:#D9BC75}
+.o0{opacity:0}
+.k{white-space:nowrap;font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.28em;text-transform:uppercase;color:#D9BC75}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-weight:400}
+.rule{width:120px;height:1px;background:#D9BC75}
+.chip{display:inline-block;white-space:nowrap;border:1px solid #8D6A29;border-radius:999px;padding:14px 30px;font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.1em;color:#F4F2EA;background:#141414}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.glow{position:absolute;left:460px;top:140px;width:1000px;height:800px;background:radial-gradient(closest-side,rgba(217,188,117,.20),rgba(217,188,117,0) 70%)}
+.fact{position:absolute;left:192px;top:150px;width:800px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.year{font-size:200px;line-height:1;color:#D9BC75;letter-spacing:-0.03em}
+.ftitle{font-size:50px;line-height:1.24}
+.fsub{font-size:34px;line-height:1.3;color:#A1A1A1}
+.src{font-family:"DejaVu Sans Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.08em;color:#A1A1A1;text-transform:uppercase}
+.viz{position:absolute;left:1068px;top:210px;width:660px;height:660px}
+.amount{font-size:150px;line-height:1.05;letter-spacing:-0.03em}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.tela{-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 99%);mask-image:linear-gradient(180deg,#000 86%,transparent 99%)}
+</style>
+  <div id="root" data-composition-id="a11" data-width="1920" data-height="1080">
+    <div id="a11-stack" class="clip blk" data-start="0.05" data-duration="11.44" data-track-index="1"><div class="w" id="a11-stack-w"><div class="ctr" style="gap:28px"><div id="a11-e5" class="o0 k" style="">O que você recebe</div><div style="display:grid;grid-template-columns:690px 690px;gap:24px"><div id="a11-e1" class="o0 " style="display:flex;align-items:center;gap:30px;padding:30px 36px;border:1px solid #282828;border-radius:16px;background:#141414;width:690px;height:170px;text-align:left"><img src="assets/icons/analise-estatistica.svg" alt="" style="width:64px;height:64px;flex:none"><div style="flex:1"><div style="font-size:42px">Laboratório</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">todos os concursos desde 1996</div></div><div class="g" style="font-size:44px">✓</div></div><div id="a11-e2" class="o0 " style="display:flex;align-items:center;gap:30px;padding:30px 36px;border:1px solid #282828;border-radius:16px;background:#141414;width:690px;height:170px;text-align:left"><img src="assets/icons/simulacoes.svg" alt="" style="width:64px;height:64px;flex:none"><div style="flex:1"><div style="font-size:42px">Gerador de bolão</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">nenhum jogo repetido</div></div><div class="g" style="font-size:44px">✓</div></div><div id="a11-e3" class="o0 " style="display:flex;align-items:center;gap:30px;padding:30px 36px;border:1px solid #282828;border-radius:16px;background:#141414;width:690px;height:170px;text-align:left"><img src="assets/icons/controle-orcamento.svg" alt="" style="width:64px;height:64px;flex:none"><div style="flex:1"><div style="font-size:42px">Registro do bolão</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">cotas e pagamentos</div></div><div class="g" style="font-size:44px">✓</div></div><div id="a11-e4" class="o0 " style="display:flex;align-items:center;gap:30px;padding:30px 36px;border:1px solid #282828;border-radius:16px;background:#141414;width:690px;height:170px;text-align:left"><img src="assets/icons/historico.svg" alt="" style="width:64px;height:64px;flex:none"><div style="flex:1"><div style="font-size:42px">Lembretes</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">sorteio e prazo de resgate</div></div><div class="g" style="font-size:44px">✓</div></div></div></div></div></div>
+    <div id="a11-ias" class="clip blk" data-start="11.52" data-duration="9.80" data-track-index="1"><div class="w" id="a11-ias-w"><div class="ctr" style="gap:40px"><div style="display:flex;gap:60px"><div id="a11-e6" class="o0 year" style="font-size:120px">2016</div><div id="a11-e7" class="o0 year" style="font-size:120px">2022</div><div id="a11-e8" class="o0 year" style="font-size:120px">2023</div><div id="a11-e9" class="o0 year" style="font-size:120px">2024</div></div><p class="t-md"><span id="a11-w10" class="wd">Essas</span> <span id="a11-w11" class="wd">IAs</span> <span id="a11-w12" class="wd">custaram</span> <span id="a11-w13" class="wd g">milhões</span> <span id="a11-w14" class="wd">pra</span> <span id="a11-w15" class="wd">ser</span> <span id="a11-w16" class="wd">feitas.</span></p><p class="t-sm"><span id="a11-w17" class="wd">Pra</span> <span id="a11-w18" class="wd">colocar</span> <span id="a11-w19" class="wd">mais</span> <span id="a11-w20" class="wd">chances</span> <span id="a11-w21" class="wd">do</span> <span id="a11-w22" class="wd">seu</span> <span id="a11-w23" class="wd">lado,</span> <span id="a11-w24" class="wd">você</span> <span id="a11-w25" class="wd">não</span> <span id="a11-w26" class="wd">precisa</span> <span id="a11-w27" class="wd">de</span> <span id="a11-w28" class="wd">nada</span> <span id="a11-w29" class="wd">disso.</span></p></div></div></div>
+    <div id="a11-price" class="clip blk" data-start="21.35" data-duration="11.97" data-track-index="1"><div class="w" id="a11-price-w"><div class="glow" style="top:300px"></div><div class="ctr" style="gap:34px"><div style="display:flex;gap:70px"><div id="a11-an31" class="o0" style="position:relative;font-size:72px;padding:0 10px">Milhões<div id="a11-an32" style="position:absolute;left:0;right:0;top:54%;height:4px;background:#F0444C"></div></div><div id="a11-an33" class="o0" style="position:relative;font-size:72px;padding:0 10px">Milhares<div id="a11-an34" style="position:absolute;left:0;right:0;top:54%;height:4px;background:#F0444C"></div></div><div id="a11-an35" class="o0" style="position:relative;font-size:72px;padding:0 10px">Centenas<div id="a11-an36" style="position:absolute;left:0;right:0;top:54%;height:4px;background:#F0444C"></div></div></div><div id="a11-pr30" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 29<span style="font-size:120px">,90</span></div><div id="a11-e37" class="o0 src" style="">Uma vez · sem assinatura</div><p class="t-md"><span id="a11-w38" class="wd">Dividido</span> <span id="a11-w39" class="wd">no</span> <span id="a11-w40" class="wd">bolão,</span> <span id="a11-w41" class="wd g">sai</span> <span id="a11-w42" class="wd g">mais</span> <span id="a11-w43" class="wd g">barato</span> <span id="a11-w44" class="wd g">que</span> <span id="a11-w45" class="wd g">uma</span> <span id="a11-w46" class="wd g">aposta.</span></p></div></div></div>
+    <div id="a11-gar" class="clip blk" data-start="33.35" data-duration="6.78" data-track-index="1"><div class="w" id="a11-gar-w"><div class="ctr"><div id="a11-rg47" class="o0" style="width:300px;height:300px;border-radius:50%;border:2px solid #D9BC75;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 80px -20px rgba(217,188,117,.7)"><div style="font-size:130px;line-height:1">7</div><div class="mono g" style="font-size:28px;letter-spacing:.24em">DIAS</div></div><p class="t-md"><span id="a11-w48" class="wd">Acesso</span> <span id="a11-w49" class="wd">na</span> <span id="a11-w50" class="wd">hora.</span> <span id="a11-w51" class="wd g">Sete</span> <span id="a11-w52" class="wd g">dias</span> <span id="a11-w53" class="wd g">pra</span> <span id="a11-w54" class="wd g">testar.</span> <span id="a11-w55" class="wd">Se</span> <span id="a11-w56" class="wd">não</span> <span id="a11-w57" class="wd">fizer</span> <span id="a11-w58" class="wd">sentido,</span> <span id="a11-w59" class="wd">eu</span> <span id="a11-w60" class="wd">devolvo</span> <span id="a11-w61" class="wd">tudo.</span></p></div></div></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a11-e1",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.63);
+    tl.fromTo("#a11-e2",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},3.56);
+    tl.fromTo("#a11-e3",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},5.70);
+    tl.fromTo("#a11-e4",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},8.05);
+    tl.fromTo("#a11-e5",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.10);
+    tl.fromTo("#a11-stack-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},0.05);
+    tl.to("#a11-stack-w",{opacity:0,duration:0.3,ease:"power2.in"},11.15);
+    tl.fromTo("#a11-e6",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},11.84);
+    tl.fromTo("#a11-e7",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},12.09);
+    tl.fromTo("#a11-e8",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},12.34);
+    tl.fromTo("#a11-e9",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},12.59);
+    tl.fromTo("#a11-w10",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},11.64);
+    tl.fromTo("#a11-w11",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},12.24);
+    tl.fromTo("#a11-w12",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},12.60);
+    tl.fromTo("#a11-w13",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},13.56);
+    tl.fromTo("#a11-w14",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},14.40);
+    tl.fromTo("#a11-w15",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},14.76);
+    tl.fromTo("#a11-w16",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},15.11);
+    tl.fromTo("#a11-w17",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},17.01);
+    tl.fromTo("#a11-w18",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},17.19);
+    tl.fromTo("#a11-w19",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},17.62);
+    tl.fromTo("#a11-w20",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},17.86);
+    tl.fromTo("#a11-w21",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.28);
+    tl.fromTo("#a11-w22",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.40);
+    tl.fromTo("#a11-w23",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.59);
+    tl.fromTo("#a11-w24",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},18.89);
+    tl.fromTo("#a11-w25",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.13);
+    tl.fromTo("#a11-w26",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.31);
+    tl.fromTo("#a11-w27",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.74);
+    tl.fromTo("#a11-w28",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},19.86);
+    tl.fromTo("#a11-w29",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},20.10);
+    tl.fromTo("#a11-ias-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},11.52);
+    tl.to("#a11-ias-w",{opacity:0,duration:0.3,ease:"power2.in"},20.98);
+    tl.fromTo("#a11-an31",{"opacity": 0, "y": 18},{"opacity": 1, "y": 0, "duration": 0.3, "ease": "power3.out"},21.47);
+    tl.fromTo("#a11-an32",{"scaleX": 0, "transformOrigin": "0% 50%"},{"scaleX": 1, "duration": 0.3, "ease": "power2.out"},21.92);
+    tl.to("#a11-an31",{"opacity": 0.3, "duration": 0.3, "ease": "power2.out"},22.27);
+    tl.fromTo("#a11-an33",{"opacity": 0, "y": 18},{"opacity": 1, "y": 0, "duration": 0.3, "ease": "power3.out"},23.19);
+    tl.fromTo("#a11-an34",{"scaleX": 0, "transformOrigin": "0% 50%"},{"scaleX": 1, "duration": 0.3, "ease": "power2.out"},23.64);
+    tl.to("#a11-an33",{"opacity": 0.3, "duration": 0.3, "ease": "power2.out"},23.99);
+    tl.fromTo("#a11-an35",{"opacity": 0, "y": 18},{"opacity": 1, "y": 0, "duration": 0.3, "ease": "power3.out"},24.89);
+    tl.fromTo("#a11-an36",{"scaleX": 0, "transformOrigin": "0% 50%"},{"scaleX": 1, "duration": 0.3, "ease": "power2.out"},25.34);
+    tl.to("#a11-an35",{"opacity": 0.3, "duration": 0.3, "ease": "power2.out"},25.70);
+    tl.fromTo("#a11-pr30",{"opacity": 0, "scale": 0.8, "filter": "blur(12px)"},{"opacity": 1, "scale": 1, "filter": "blur(0px)", "duration": 0.6, "ease": "power3.out"},26.70);
+    tl.fromTo("#a11-e37",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},27.95);
+    tl.fromTo("#a11-w38",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},29.97);
+    tl.fromTo("#a11-w39",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},30.46);
+    tl.fromTo("#a11-w40",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},30.58);
+    tl.fromTo("#a11-w41",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},30.94);
+    tl.fromTo("#a11-w42",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.12);
+    tl.fromTo("#a11-w43",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.37);
+    tl.fromTo("#a11-w44",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.73);
+    tl.fromTo("#a11-w45",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},31.91);
+    tl.fromTo("#a11-w46",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},32.09);
+    tl.fromTo("#a11-price-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},21.35);
+    tl.to("#a11-price-w",{opacity:0,duration:0.3,ease:"power2.in"},32.98);
+    tl.fromTo("#a11-rg47",{"opacity": 0, "scale": 0.7, "rotation": -30},{"opacity": 1, "scale": 1, "rotation": 0, "duration": 0.8, "ease": "back.out(1.6)"},33.45);
+    tl.fromTo("#a11-w48",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},33.47);
+    tl.fromTo("#a11-w49",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},33.93);
+    tl.fromTo("#a11-w50",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},34.09);
+    tl.fromTo("#a11-w51",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},34.48);
+    tl.fromTo("#a11-w52",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},34.79);
+    tl.fromTo("#a11-w53",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},35.10);
+    tl.fromTo("#a11-w54",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},35.33);
+    tl.fromTo("#a11-w55",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},35.88);
+    tl.fromTo("#a11-w56",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},36.03);
+    tl.fromTo("#a11-w57",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},36.27);
+    tl.fromTo("#a11-w58",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},36.66);
+    tl.fromTo("#a11-w59",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},37.28);
+    tl.fromTo("#a11-w60",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},37.43);
+    tl.fromTo("#a11-w61",{opacity:0,y:16},{opacity:1,y:0,duration:0.36,ease:"power3.out"},37.98);
+    tl.fromTo("#a11-gar-w",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},33.35);
+    tl.to("#a11-gar-w",{opacity:0,duration:0.3,ease:"power2.in"},39.79);
+    tl.set({}, {}, 40.13);
+    window.__timelines["a11"] = tl;
+    })();
+  </script>
+</template>
