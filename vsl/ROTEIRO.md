@@ -1,6 +1,6 @@
 # ORÁCULO — A Revolução Laplace · roteiro da VSL (versão de cena)
 
-Duração: 6:03 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
+Duração: 6:33 · 1920×1080 · 30 fps · narração sintética em português (Kokoro, voz `pm_alex`).
 
 Esta é a versão para uso dentro do filme: a narração e as cenas não dizem que é ficção. O arquivo carrega uma marca fixa no canto superior direito, "Material de cena · filme A Revolução Laplace", para a montagem cobrir ou recortar.
 
@@ -41,21 +41,27 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Mas essa imprevisibilidade inspirou a pergunta central da nossa história.
 - Projeto Laplás.
 
-## A descoberta · 2:01 – 2:49
+## A descoberta · 2:01 – 3:19
 
+- E você, como escolhe os seus números?
+- Muita gente joga a data de aniversário do filho, o número da casa, ou pede a surpresinha na lotérica, e nem olha o que saiu.
+- Depois de uns meses, você não lembra o que já jogou, nem quanto gastou.
+- Ninguém te deu uma ferramenta pra isso.
 - Imagine dez caixas.
 - Apenas uma contém o objeto que você procura.
 - Sem nenhuma informação, todas parecem igualmente possíveis.
 - Agora, imagine receber uma informação confiável, que permite eliminar cinco delas.
 - O objeto continua no mesmo lugar.
 - O que mudou foi aquilo que você sabe.
-- Esse princípio inspirou o desenvolvimento de uma inteligência artificial experimental.
-- Seu nome de código era Laplás.
-- A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.
-- Os pesquisadores chamaram essa linha de pesquisa de Reconstrução Causal.
+- Num sorteio, ninguém consegue abrir caixa nenhuma antes da hora, e o acaso vale igual pra todo mundo.
+- O que dá pra mudar é como você chega até ele.
+- Pra isso existe o Protocolo Laplás.
+- Você analisa a modalidade, simula as combinações, e registra tudo o que jogou e gastou, num só lugar.
+- O nome vem de Piér Simôn Laplás, matemático francês que, em mil oitocentos e doze, publicou um dos primeiros grandes tratados sobre probabilidade.
+- Em cima desse princípio, os pesquisadores construíram uma inteligência artificial experimental.
 - E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.
 
-## O nascimento · 2:49 – 3:20
+## O nascimento · 3:19 – 3:50
 
 - Anos de pesquisa.
 - Uma nova arquitetura de inteligência artificial.
@@ -68,7 +74,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Não precisa conhecer matemática avançada.
 - Toda a complexidade acontece por trás da interface.
 
-## A experiência · 3:20 – 3:59
+## A experiência · 3:50 – 4:30
 
 - O funcionamento é simples.
 - Um: escolha uma modalidade.
@@ -80,7 +86,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Simulações, histórico, análise estatística e controle de orçamento. Tudo em um só lugar.
 - Uma tecnologia complexa, apresentada de maneira surpreendentemente simples.
 
-## A pergunta · 3:59 – 4:28
+## A pergunta · 4:30 – 4:58
 
 **Novo.** Bloco de objeção, tirado do FAQ da página.
 
@@ -92,7 +98,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - Combinações analisadas. Histórico organizado. Estatística na palma da mão. E controle do quanto você investe.
 - Você para de escolher no improviso, e passa a jogar com critério, dentro do seu orçamento.
 
-## A democratização · 4:28 – 5:43
+## A democratização · 4:58 – 6:13
 
 - Durante décadas, tecnologias de ponta estiveram restritas a grandes instituições.
 - Mas a inteligência artificial começou a mudar isso.
@@ -113,7 +119,7 @@ O texto abaixo é o que a narração fala. Números e alguns nomes estão escrit
 - E você ainda tem sete dias para experimentar.
 - Se não fizer sentido para você, devolvemos cada centavo. Sem perguntas.
 
-## A escolha · 5:43 – 6:03
+## A escolha · 6:13 – 6:33
 
 Ganhou uma chamada para ação única ("toque em Explorar").
 
@@ -136,12 +142,13 @@ Mudanças feitas com o método da skill `hormozi-vsl`:
 5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.
 6. **Chamada para ação única.** "Para entrar, toque em Explorar." antes do logotipo final.
 7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada "não são milhões, não são milhares, nem centenas", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço "de/por" inventado.
+7b. **Entrada no mecanismo único** (método Balaclava, texto revisado com o Humanizer): espelho (como a pessoa escolhe os números hoje) → problema sem culpar quem assiste (não lembra o que jogou nem quanto gastou) → as dez caixas → ponte ("o acaso vale igual pra todo mundo; o que dá pra mudar é como você chega até ele") → Protocolo Laplace em três etapas (analisar, simular, registrar) → a origem real do nome (Pierre-Simon Laplace, 1812). O nome "Reconstrução Causal" saiu: o mecanismo tem um nome só.
 8. **Oferta empilhada antes do preço.** "O que você recebe ao entrar": as cinco modalidades, o Laboratório, o histórico e o controle de orçamento, cada um com ícone, mais "no seu celular, acesso imediato".
 9. **Garantia de 7 dias depois do preço**, para tirar o risco da decisão logo antes da escolha das pílulas.
 10. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.
 
 ## Versão de cena: o que saiu e o que ficou
 
-Saíram: o rótulo "ficção" do canto, o cartão "Universo Laplace — Ficção" (virou "Projeto Laplace"), as falas "Esta é uma história de ficção", "A partir daqui, tudo é ficção", "neste universo", "descoberta fictícia" e "conceito ficcional".
+Saíram: o rótulo "ficção" do canto, o cartão "Universo Laplace — Ficção" (virou "Projeto Laplace"), as falas "Esta é uma história de ficção", "A partir daqui, tudo é ficção", "neste universo", "descoberta fictícia" (e depois o termo "Reconstrução Causal") e "conceito ficcional".
 
 Ficaram: a marca fixa de material de cena; a fala "nenhum desses casos demonstra a existência de uma tecnologia de previsão" (é do roteiro aprovado); o "não garante resultados" do bloco de objeção; e os textos das telas do app ("Combinação simulada", "Dados de exemplo"), que vêm das artes do kit. Nenhuma fala diz que o ORÁCULO aumenta as chances de ganhar.

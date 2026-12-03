@@ -249,7 +249,19 @@ def cap(s, key, text, t_out, cls="t-md", top=132):
 
 def a3():
     s = Scene("a3"); S, E = s.S, s.E
-    t0 = 0.05; t1 = S("d7") - 0.25
+    # espelho: a volante
+    t0 = 0.05; t1 = S("d1") - 0.2; picks = [5, 8, 12, 23, 31, 47]; cells = ""; d2_ = E("x2") - S("x2"); dim = s.uid("vg")
+    for n in range(1, 61):
+        c = s.uid("v"); on = n in picks
+        ring = f'<div id="{c}" class="o0" style="position:absolute;inset:4px;border-radius:50%;border:2.5px solid #D9BC75"></div>' if on else ""
+        cells += f'<div style="position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:28px;color:{"#F4F2EA" if on else "#6a6a6a"}" class="mono">{n:02d}{ring}</div>'
+        if on: s.fx(f"#{c}", S("x2") + d2_ * (0.08 + 0.13 * picks.index(n)), {"opacity": 0, "scale": 1.6}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2)")
+    s.fx(f"#{dim}", S("x3"), {"opacity": 1}, {"opacity": 0.25}, 0.8)
+    left = (s.line("x1", "E você, como escolhe *os seus números?*", "t-lg") + s.line("x2", "A data de aniversário do filho. O número da casa. A surpresinha da lotérica.", "t-sm")
+            + s.line("x3", "Depois de uns meses, você não lembra o que já jogou, *nem quanto gastou.*", "t-md") + s.line("x4", "Ninguém te deu uma ferramenta pra isso.", "t-sm"))
+    s.clip("mirror", t0, t1, f'<div style="position:absolute;left:192px;top:150px;bottom:150px;width:820px;display:flex;flex-direction:column;justify-content:center;gap:30px;text-align:left">{left}</div>'
+           f'<div id="{dim}" style="position:absolute;left:1120px;top:290px;width:640px;padding:28px;border:1px solid #282828;border-radius:20px;background:#141414;display:grid;grid-template-columns:repeat(10,64px);gap:0">{cells}</div>')
+    t0 = S("d1") - 0.15; t1 = S("b1") - 0.2
     caps = "".join(cap(s, k, tx, nxt(s, k) if k != "d6" else t1 + 0.4) for k, tx in [
         ("d1", "Imagine *dez caixas.*"), ("d2", "Apenas uma contém o objeto que você procura."),
         ("d3", "Sem nenhuma informação, todas parecem igualmente possíveis."),
@@ -276,22 +288,30 @@ def a3():
         if k == 7:
             s.fx(f"#{gl}", S("d5") + 0.5, {"opacity": 0}, {"opacity": 1}, 0.9, "sine.inOut")
     s.clip("box", t0, t1, caps + "".join(boxes))
-    # esfera + codinome
-    t0 = S("d7") - 0.25; t1 = S("d10") - 0.2; im = s.uid("im")
-    s.fx(f"#{im}", t0, {"scale": 1.0, "transformOrigin": "50% 55%"}, {"scale": 1.1}, t1 - t0, "none")
-    name = s.uid("nm")
-    s.fx(f"#{name}", S("d8") + 0.5, {"opacity": 0, "scale": 1.25, "filter": "blur(10px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 1.1, "power3.out")
-    s.to(f"#{name}", S("d9") - 0.2, {"opacity": 0}, 0.3)
-    kk = s.uid("kk"); s.fx(f"#{kk}", S("d8"), {"opacity": 0}, {"opacity": 1}, 0.4); s.to(f"#{kk}", S("d9") - 0.2, {"opacity": 0}, 0.3)
-    inner = (f'<div class="fill" data-layout-allow-overflow><img id="{im}" class="bg" src="assets/img/01-nucleo-laplace-capa-vsl.png" alt=""></div>'
-             f'<div class="fill" style="background:linear-gradient(180deg,rgba(5,5,5,.72) 0%,rgba(5,5,5,0) 28%,rgba(5,5,5,0) 55%,rgba(5,5,5,.9) 76%,rgba(5,5,5,.96) 100%)"></div>'
-             + cap(s, "d7", "Esse princípio inspirou o desenvolvimento de uma *inteligência artificial experimental.*", S("d8"), top=812)
-             + f'<div id="{kk}" class="k o0" style="position:absolute;left:0;right:0;top:400px;text-align:center">Nome de código</div>'
-             + f'<div id="{name}" class="o0" style="position:absolute;left:0;right:0;top:455px;text-align:center;font-size:130px;letter-spacing:.5em;padding-left:.5em">LAPLACE</div>'
-             + cap(s, "d9", "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.", t1 + 0.4, top=800, cls="t-cap"))
-    s.clip("orb", t0, t1, inner)
-    s.text_clip("rc", ["d10"], ["Reconstrução *Causal*"], "t-xl", kicker="Projeto Laplace", end=S("d11") - 0.15,
-                extra=s.show("O nome que os pesquisadores deram à linha de pesquisa.", S("d10") + 1.4, "t-sm"))
+    # ponte honesta
+    q = s.uid("q")
+    s.fx(f"#{q}", S("b1"), {"opacity": 0, "scale": 0.8}, {"opacity": 1, "scale": 1}, 0.5, "power3.out")
+    s.clip("bridge", S("b1") - 0.15, S("k1") - 0.2, f'<div class="ctr"><div id="{q}" class="o0" style="width:192px;height:192px;border:1.5px solid #8D6A29;border-radius:16px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:64px;color:#A1A1A1">?</div>'
+           f'{s.line("b1", "Num sorteio, ninguém abre caixa nenhuma antes da hora. O acaso vale igual pra todo mundo.", "t-md")}{s.line("b2", "O que dá pra mudar é *como você chega até ele.*", "t-lg")}</div>')
+    # mecanismo: um nome só
+    t0 = S("k1") - 0.15; nm, r = s.uid("nm"), s.uid("r"); dk = E("k2") - S("k2"); steps = ""
+    s.fx(f"#{nm}", S("k1") + 0.5, {"opacity": 0, "scale": 1.2, "filter": "blur(10px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.9, "power3.out")
+    s.fx(f"#{r}", S("k1") + 0.3, {"scaleX": 0}, {"scaleX": 1}, 0.9, "power3.inOut")
+    for n, (ttl, sub_, c) in enumerate([("Analisar", "a modalidade", 0.02), ("Simular", "as combinações", 0.3), ("Registrar", "o que jogou e gastou", 0.55)]):
+        steps += s.show(f'<div class="mono g" style="font-size:28px;letter-spacing:.2em">0{n+1}</div><div style="font-size:54px;margin-top:10px">{ttl}</div><div style="font-size:30px;color:#A1A1A1;margin-top:6px">{sub_}</div>', S("k2") + dk * c, style="width:400px;text-align:left;border-top:1px solid #8D6A29;padding-top:22px")
+    s.clip("mech", t0, S("l1") - 0.2, f'<div class="glow" style="top:60px"></div><div class="ctr" style="gap:30px">{s.show("Protocolo", t0 + 0.1, "k", style="font-size:40px;letter-spacing:.6em;padding-left:.6em")}<div id="{r}" class="rule" style="width:520px"></div>'
+           f'<div id="{nm}" class="o0" style="font-size:120px;letter-spacing:.4em;padding-left:.4em">LAPLACE</div><div style="display:flex;gap:40px;margin-top:40px">{steps}</div></div>')
+    # rosto real
+    d = E("l1") - S("l1")
+    s.clip("face", S("l1") - 0.15, S("d7") - 0.25, f'<div class="ctr" style="gap:26px">{s.show("A origem do nome", S("l1"), "k")}{s.words("Pierre-Simon *Laplace*", S("l1") + d * 0.1, S("l1") + d * 0.35, "t-xl")}'
+           f'{s.show("Matemático francês · 1749–1827", S("l1") + d * 0.38, "t-sm")}<div class="rule" style="width:200px;margin:14px 0"></div>'
+           f'{s.show("<span class=\"g\">1812</span> · Théorie analytique des probabilités", S("l1") + d * 0.55, "t-md it")}{s.show("Um dos primeiros grandes tratados sobre probabilidade", S("l1") + d * 0.7, "t-sm")}</div>')
+    # esfera
+    t0 = S("d7") - 0.25; t1 = S("d11") - 0.2; im = s.uid("im")
+    s.fx(f"#{im}", t0, {"scale": 1.0, "transformOrigin": "50% 55%"}, {"scale": 1.08}, t1 - t0, "none")
+    s.clip("orb", t0, t1, f'<div class="fill" data-layout-allow-overflow><img id="{im}" class="bg" src="assets/img/01-nucleo-laplace-capa-vsl.png" alt=""></div>'
+           f'<div class="fill" style="background:linear-gradient(180deg,rgba(5,5,5,.72) 0%,rgba(5,5,5,0) 28%,rgba(5,5,5,0) 55%,rgba(5,5,5,.9) 76%,rgba(5,5,5,.96) 100%)"></div>'
+           + cap(s, "d7", "Em cima desse princípio, os pesquisadores construíram uma *inteligência artificial experimental.*", t1 + 0.4, top=812))
     s.text_clip("d11", ["d11"], ["E decidiram transformá-la em algo que *qualquer pessoa* pudesse experimentar."], end=s.D)
     s.write()
 

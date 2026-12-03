@@ -172,80 +172,116 @@
    "id": "a3",
    "title": "A descoberta",
    "start": 121.15,
-   "dur": 48.15,
+   "dur": 78.48,
    "lines": [
+    {
+     "id": "x1",
+     "text": "E você, como escolhe os seus números?",
+     "s": 0.35,
+     "e": 2.497
+    },
+    {
+     "id": "x2",
+     "text": "Muita gente joga a data de aniversário do filho, o número da casa, ou pede a surpresinha na lotérica, e nem olha o que saiu.",
+     "s": 2.897,
+     "e": 10.006
+    },
+    {
+     "id": "x3",
+     "text": "Depois de uns meses, você não lembra o que já jogou, nem quanto gastou.",
+     "s": 10.506,
+     "e": 14.503
+    },
+    {
+     "id": "x4",
+     "text": "Ninguém te deu uma ferramenta pra isso.",
+     "s": 14.903,
+     "e": 17.318
+    },
     {
      "id": "d1",
      "text": "Imagine dez caixas.",
-     "s": 0.35,
-     "e": 1.812
+     "s": 18.218,
+     "e": 19.68
     },
     {
      "id": "d2",
      "text": "Apenas uma contém o objeto que você procura.",
-     "s": 2.162,
-     "e": 4.939
+     "s": 20.03,
+     "e": 22.807
     },
     {
      "id": "d3",
      "text": "Sem nenhuma informação, todas parecem igualmente possíveis.",
-     "s": 5.339,
-     "e": 9.084
+     "s": 23.207,
+     "e": 26.952
     },
     {
      "id": "d4",
      "text": "Agora, imagine receber uma informação confiável, que permite eliminar cinco delas.",
-     "s": 9.584,
-     "e": 14.564
+     "s": 27.452,
+     "e": 32.432
     },
     {
      "id": "d5",
      "text": "O objeto continua no mesmo lugar.",
-     "s": 15.064,
-     "e": 17.215
+     "s": 32.932,
+     "e": 35.083
     },
     {
      "id": "d6",
      "text": "O que mudou foi aquilo que você sabe.",
-     "s": 17.515,
-     "e": 19.73
+     "s": 35.383,
+     "e": 37.598
+    },
+    {
+     "id": "b1",
+     "text": "Num sorteio, ninguém consegue abrir caixa nenhuma antes da hora, e o acaso vale igual pra todo mundo.",
+     "s": 38.398,
+     "e": 44.239
+    },
+    {
+     "id": "b2",
+     "text": "O que dá pra mudar é como você chega até ele.",
+     "s": 44.639,
+     "e": 47.379
+    },
+    {
+     "id": "k1",
+     "text": "Pra isso existe o Protocolo Laplás.",
+     "s": 48.179,
+     "e": 50.528
+    },
+    {
+     "id": "k2",
+     "text": "Você analisa a modalidade, simula as combinações, e registra tudo o que jogou e gastou, num só lugar.",
+     "s": 51.028,
+     "e": 56.854
+    },
+    {
+     "id": "l1",
+     "text": "O nome vem de Piér Simôn Laplás, matemático francês que, em mil oitocentos e doze, publicou um dos primeiros grandes tratados sobre probabilidade.",
+     "s": 57.554,
+     "e": 66.256
     },
     {
      "id": "d7",
-     "text": "Esse princípio inspirou o desenvolvimento de uma inteligência artificial experimental.",
-     "s": 20.53,
-     "e": 25.695
-    },
-    {
-     "id": "d8",
-     "text": "Seu nome de código era Laplás.",
-     "s": 26.095,
-     "e": 28.327
-    },
-    {
-     "id": "d9",
-     "text": "A proposta: investigar se informações antes inacessíveis ajudariam uma máquina a compreender acontecimentos aparentemente imprevisíveis.",
-     "s": 28.927,
-     "e": 37.581
-    },
-    {
-     "id": "d10",
-     "text": "Os pesquisadores chamaram essa linha de pesquisa de Reconstrução Causal.",
-     "s": 38.081,
-     "e": 42.245
+     "text": "Em cima desse princípio, os pesquisadores construíram uma inteligência artificial experimental.",
+     "s": 66.956,
+     "e": 72.576
     },
     {
      "id": "d11",
      "text": "E decidiram transformá-la em algo que qualquer pessoa pudesse experimentar.",
-     "s": 42.745,
-     "e": 47.247
+     "s": 73.076,
+     "e": 77.578
     }
    ]
   },
   {
    "id": "a4",
    "title": "O nascimento",
-   "start": 169.3,
+   "start": 199.63,
    "dur": 31.32,
    "lines": [
     {
@@ -313,7 +349,7 @@
   {
    "id": "a5",
    "title": "A experiência",
-   "start": 200.62,
+   "start": 230.95,
    "dur": 39.28,
    "lines": [
     {
@@ -375,7 +411,7 @@
   {
    "id": "a6",
    "title": "A pergunta",
-   "start": 239.9,
+   "start": 270.23,
    "dur": 28.25,
    "lines": [
     {
@@ -425,7 +461,7 @@
   {
    "id": "a7",
    "title": "A democratização",
-   "start": 268.15,
+   "start": 298.48,
    "dur": 74.99,
    "lines": [
     {
@@ -541,7 +577,7 @@
   {
    "id": "a8",
    "title": "A escolha",
-   "start": 343.14,
+   "start": 373.47,
    "dur": 20.33,
    "lines": [
     {
@@ -589,5 +625,5 @@
    ]
   }
  ],
- "total": 363.47
+ "total": 393.8
 }

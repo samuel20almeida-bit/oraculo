@@ -22,10 +22,11 @@ out += ["## O que mudou em relação ao roteiro aprovado", "",
  "5. **Mostrar, não só falar.** Os três passos aparecem com as telas do kit; os recursos aparecem com os ícones do kit.",
  "6. **Chamada para ação única.** \"Para entrar, toque em Explorar.\" antes do logotipo final.",
  "7. **Ancoragem antes do preço.** Primeiro o custo para grandes instituições (milhões), depois a escada \"não são milhões, não são milhares, nem centenas\", e só então o valor: R$ 49,90, comparado a um jantar para dois. Não há preço \"de/por\" inventado.",
+ "7b. **Entrada no mecanismo único** (método Balaclava, texto revisado com o Humanizer): espelho (como a pessoa escolhe os números hoje) → problema sem culpar quem assiste (não lembra o que jogou nem quanto gastou) → as dez caixas → ponte (\"o acaso vale igual pra todo mundo; o que dá pra mudar é como você chega até ele\") → Protocolo Laplace em três etapas (analisar, simular, registrar) → a origem real do nome (Pierre-Simon Laplace, 1812). O nome \"Reconstrução Causal\" saiu: o mecanismo tem um nome só.",
  "8. **Oferta empilhada antes do preço.** \"O que você recebe ao entrar\": as cinco modalidades, o Laboratório, o histórico e o controle de orçamento, cada um com ícone, mais \"no seu celular, acesso imediato\".",
  "9. **Garantia de 7 dias depois do preço**, para tirar o risco da decisão logo antes da escolha das pílulas.",
  "10. **Cenário das cápsulas escuro**, seguindo a arte do kit, e não a sala branca do roteiro.", "",
  "## Versão de cena: o que saiu e o que ficou", "",
- "Saíram: o rótulo \"ficção\" do canto, o cartão \"Universo Laplace — Ficção\" (virou \"Projeto Laplace\"), as falas \"Esta é uma história de ficção\", \"A partir daqui, tudo é ficção\", \"neste universo\", \"descoberta fictícia\" e \"conceito ficcional\".", "",
+ "Saíram: o rótulo \"ficção\" do canto, o cartão \"Universo Laplace — Ficção\" (virou \"Projeto Laplace\"), as falas \"Esta é uma história de ficção\", \"A partir daqui, tudo é ficção\", \"neste universo\", \"descoberta fictícia\" (e depois o termo \"Reconstrução Causal\") e \"conceito ficcional\".", "",
  "Ficaram: a marca fixa de material de cena; a fala \"nenhum desses casos demonstra a existência de uma tecnologia de previsão\" (é do roteiro aprovado); o \"não garante resultados\" do bloco de objeção; e os textos das telas do app (\"Combinação simulada\", \"Dados de exemplo\"), que vêm das artes do kit. Nenhuma fala diz que o ORÁCULO aumenta as chances de ganhar.", ""]
 open(os.path.join(ROOT, "ROTEIRO.md"), "w").write("\n".join(out))
