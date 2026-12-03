@@ -23,6 +23,10 @@ export default async function ContaPage() {
 
       <section aria-labelledby="avancado" className="space-y-2.5">
         <h2 id="avancado" className="text-xl">Para quem quer ir além</h2>
+        <Link href="/assistente" className="panel block transition-colors hover:border-gold">
+          <span className="block text-lg">Assistente</span>
+          <span className="block text-sm text-mute">Tire dúvidas sobre os números do ORÁCULO</span>
+        </Link>
         <Link href="/laboratorio" className="panel block transition-colors hover:border-gold">
           <span className="block text-lg">Laboratório de probabilidades</span>
           <span className="block text-sm text-mute">Monte Carlo e outros experimentos reproduzíveis</span>

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getModality } from "@/core/modalities";
 import { getDb } from "@/server/db";
 import { probeOfficial } from "@/server/official";
+import { assistantConfigured } from "@/server/assistant";
+import { emailConfigured } from "@/server/email";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,8 @@ export async function GET() {
     officialCache = { at: Date.now(), probe: await probeOfficial(getModality("mega-sena")) };
   }
   out.officialApi = { ok: officialCache.probe.parsed, ...officialCache.probe };
+  out.email = emailConfigured();
+  out.assistant = assistantConfigured();
   const healthy = (out.database as { ok: boolean }).ok;
   return NextResponse.json(out, { status: healthy ? 200 : 503 });
 }

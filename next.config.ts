@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   outputFileTracingIncludes: {
     "/**": ["./supabase/migrations/*.sql"],
+    // Fontes do cartão de compartilhamento (lidas do disco em tempo de execução).
+    "/simulacao/[id]/cartao": ["./node_modules/@fontsource/dejavu-mono/files/dejavu-mono-latin-*-normal.woff"],
   },
   turbopack: {
     rules: {

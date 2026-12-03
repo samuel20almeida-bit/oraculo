@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Wordmark } from "@/components/OracleMark";
+import { Screen } from "@/components/Screen";
 
 /** Moldura do aplicativo: marca, três áreas de navegação e conteúdo. */
 export function AppShell({ reduceMotion, children }: { reduceMotion: boolean; children: React.ReactNode }) {
@@ -15,7 +16,7 @@ export function AppShell({ reduceMotion, children }: { reduceMotion: boolean; ch
         <header className="px-6 pt-6 lg:hidden">
           <Link href="/" aria-label="ORÁCULO, início"><Wordmark /></Link>
         </header>
-        <main className="page-in mx-auto w-full max-w-2xl flex-1 px-6 pb-28 pt-6 lg:px-8 lg:pb-12 lg:pt-10">{children}</main>
+        <main className="mx-auto w-full max-w-2xl flex-1 px-6 pb-28 pt-6 lg:px-8 lg:pb-12 lg:pt-10"><Screen>{children}</Screen></main>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-obsidian/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         <Nav variant="bar" />

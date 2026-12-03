@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/format";
@@ -40,7 +41,9 @@ export function EntrarForm() {
         <label className="label" htmlFor="password">Senha</label>
         <input className="field" id="password" name="password" type="password" required minLength={mode === "register" ? 8 : 1}
           autoComplete={mode === "register" ? "new-password" : "current-password"} />
-        {mode === "register" && <p className="mt-1.5 text-sm text-mute">Ao menos 8 caracteres.</p>}
+        {mode === "register"
+          ? <p className="mt-1.5 text-sm text-mute">Ao menos 8 caracteres.</p>
+          : <Link href="/esqueci-a-senha" className="mt-1.5 inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Esqueci a senha</Link>}
       </div>
       {error && <p role="alert" className="text-rubro">{error}</p>}
       <button className="btn btn-primary w-full" disabled={busy}>{mode === "register" ? "Criar conta" : "Entrar"}</button>

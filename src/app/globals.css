@@ -182,3 +182,69 @@ h1 { font-weight: 300; }
 @media (prefers-reduced-motion: reduce) {
   .fade-in, .bar-grow, .caret::after, .light-sweep::before { animation: none !important; }
 }
+
+/* ── Seletor de números e barras ─────────────────────────────────── */
+.pick {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--color-line); color: var(--color-mute); background: var(--color-obsidian);
+  transition: background-color .15s, border-color .15s, color .15s, transform .15s; cursor: pointer;
+}
+.pick:hover:not(:disabled) { border-color: var(--color-mute); color: var(--color-ivory); }
+.pick:active:not(:disabled) { transform: scale(.94); }
+.pick:disabled { opacity: .35; cursor: default; }
+.pick-on { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-obsidian); font-weight: 600; }
+.pick-on:hover:not(:disabled) { color: var(--color-obsidian); border-color: var(--color-gold); }
+@keyframes bar-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-x { transform-origin: left; animation: bar-x .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes dezena-in { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+.dezena-in { animation: dezena-in .35s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* ── Assistente ──────────────────────────────────────────────────── */
+@keyframes think { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.thinking { display: flex; gap: 5px; height: 1.6em; align-items: center; }
+.thinking span { width: 6px; height: 6px; border-radius: 999px; background: var(--color-gold); animation: think 1.2s ease-in-out infinite; }
+.thinking span:nth-child(2) { animation-delay: .15s; }
+.thinking span:nth-child(3) { animation-delay: .3s; }
+
+/* ── Núcleo em 3D ────────────────────────────────────────────────── */
+.nucleus { pointer-events: none; }
+.nucleus-image { transition: opacity .9s ease; }
+.nucleus-3d { opacity: 0; transform-origin: 50% 48%; transition: opacity .9s ease, transform 1.2s cubic-bezier(.6, 0, .2, 1); }
+.nucleus[data-mode="3d"] .nucleus-image { opacity: 0; }
+.nucleus[data-mode="3d"] .nucleus-3d { opacity: 1; }
+.nucleus[data-mode="3d"][data-stage="6"] .nucleus-3d { transform: scale(.84); opacity: .7; }
+/* Área de arrasto: só o disco, para não cobrir botões e textos vizinhos. */
+.nucleus-hit {
+  position: absolute; left: 20%; top: 18%; width: 60%; height: 60%; border-radius: 999px;
+  pointer-events: auto; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+.nucleus-hit:active { cursor: grabbing; }
+
+/* ── Transições entre telas (View Transitions) ───────────────────── */
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-rise { from { translate: 0 10px; } to { translate: 0; } }
+@keyframes vt-slide { from { translate: var(--slide) 0; } to { translate: 0; } }
+::view-transition-old(.screen) { animation: 120ms ease-in both vt-fade reverse; }
+::view-transition-new(.screen) { animation: 200ms ease-out 100ms both vt-fade, 320ms cubic-bezier(.2, .7, .2, 1) 100ms both vt-rise; }
+::view-transition-old(.nav-forward) { --slide: -48px; animation: 140ms ease-in both vt-fade reverse, 320ms ease-in-out both vt-slide reverse; }
+::view-transition-new(.nav-forward) { --slide: 48px; animation: 200ms ease-out 120ms both vt-fade, 340ms cubic-bezier(.2, .7, .2, 1) both vt-slide; }
+::view-transition-old(.nav-back) { --slide: 48px; animation: 140ms ease-in both vt-fade reverse, 320ms ease-in-out both vt-slide reverse; }
+::view-transition-new(.nav-back) { --slide: -48px; animation: 200ms ease-out 120ms both vt-fade, 340ms cubic-bezier(.2, .7, .2, 1) both vt-slide; }
+/* A esfera viaja de uma tela para a outra. */
+::view-transition-group(.nucleo) { animation-duration: 620ms; animation-timing-function: cubic-bezier(.6, 0, .2, 1); z-index: 60; }
+::view-transition-old(.nucleo), ::view-transition-new(.nucleo) { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+html:has([data-reduce-motion="true"])::view-transition-group(*),
+html:has([data-reduce-motion="true"])::view-transition-old(*),
+html:has([data-reduce-motion="true"])::view-transition-new(*) { animation: none !important; }
+@keyframes number-lock { 0% { opacity: .3; transform: scale(1.18); filter: blur(4px); } 60% { opacity: 1; filter: none; } 100% { transform: none; } }
+.number-lock { display: inline-block; animation: number-lock .42s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .number-lock, .dezena-in, .bar-x, .thinking span { animation: none !important; } }
+[data-reduce-motion="true"] .number-lock, [data-reduce-motion="true"] .dezena-in, [data-reduce-motion="true"] .bar-x { animation: none !important; }
+/* O clarão e as órbitas se dissolvem antes da borda do quadro. */
+.nucleus-3d canvas {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
+}

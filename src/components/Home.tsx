@@ -1,12 +1,20 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
-import { Sphere } from "@/components/Sphere";
+import { Nucleus } from "@/components/Nucleus";
+import { SharedNucleus } from "@/components/Screen";
+import { Welcome } from "@/components/Welcome";
 import { api } from "@/lib/format";
 
 export interface ModalityCard { id: string; name: string; rule: string; oneIn: string }
 
 const KEY = "oraculo:modalidade";
+const TOOLS = [
+  { href: "/e-se", icon: "analise-estatistica", title: "E se eu tivesse jogado?", text: "Seus números contra milhares de sorteios" },
+  { href: "/comparar", icon: "comparador", title: "Comparar", text: "Duas combinações lado a lado" },
+  { href: "/assistente", icon: "assistente", title: "Assistente", text: "Pergunte sobre qualquer número" },
+];
 const subscribe = () => () => undefined;
 
 export function Home({ firstName, modalities, cinematic }: { firstName: string; modalities: ModalityCard[]; cinematic: boolean }) {
@@ -37,10 +45,11 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
 
   return (
     <div className="space-y-8">
+      <Welcome />
       <section className="text-center">
         <p className="text-mute">Olá, {firstName}.</p>
         <h1 className="mt-1 text-[2.5rem] font-light leading-[1.15] tracking-tight sm:text-6xl">Além dos limites do acaso.</h1>
-        <Sphere className="mx-auto -my-6 w-[min(86vw,360px)]" />
+        <SharedNucleus><Nucleus className="mx-auto -my-6 w-[min(86vw,360px)]" /></SharedNucleus>
         <button className="btn btn-primary relative z-10 w-full max-w-sm" onClick={start} disabled={busy}>
           {busy ? "Iniciando…" : "Iniciar simulação"}
         </button>
@@ -67,6 +76,22 @@ export function Home({ firstName, modalities, cinematic }: { firstName: string; 
               </button>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="explorar">
+        <h2 id="explorar" className="mb-3 text-xl">Explorar</h2>
+        <div className="grid gap-2.5 sm:grid-cols-3">
+          {TOOLS.map((t) => (
+            <Link key={t.href} href={t.href} transitionTypes={["nav-forward"]} className="panel flex items-center gap-4 transition-colors hover:border-gold sm:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/brand/icones/${t.icon}.svg`} alt="" width={36} height={36} className="shrink-0" />
+              <span className="min-w-0 sm:mt-3 sm:block">
+                <span className="block">{t.title}</span>
+                <span className="block text-sm text-mute">{t.text}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

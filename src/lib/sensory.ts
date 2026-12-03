@@ -57,14 +57,56 @@ export class Ambience {
     osc.stop(t + duration + 0.05);
   }
 
-  /** Nota suave a cada estágio (1 a 4), em escala ascendente. */
-  stage(n: number): void {
-    this.tone([220, 277.2, 329.6, 415.3][n - 1] ?? 220, 0, 1.4, 0.05);
+  /** Sopro de ruído filtrado: a passagem de um estágio para o outro. */
+  private whoosh(duration: number, from: number, to: number, peak: number): void {
+    if (!this.ctx || !this.master) return;
+    const ctx = this.ctx;
+    const frames = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < frames; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 1.4;
+    const t = ctx.currentTime;
+    filter.frequency.setValueAtTime(from, t);
+    filter.frequency.exponentialRampToValueAtTime(to, t + duration);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + duration * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    src.connect(filter).connect(g).connect(this.master);
+    src.start(t);
   }
 
-  /** Acorde aberto na revelação. */
+  /** A cada estágio (1 a 4): um sopro e uma nota, em escala ascendente. */
+  stage(n: number): void {
+    const f = [220, 277.2, 329.6, 415.3][n - 1] ?? 220;
+    this.whoosh(0.7, 300 + n * 120, 1400 + n * 300, 0.035);
+    this.tone(f, 0.05, 1.4, 0.05);
+    this.tone(f * 2, 0.05, 0.9, 0.012);
+  }
+
+  /** A esfera se abre: grave que sobe. */
+  open(): void {
+    this.whoosh(1.6, 180, 2400, 0.05);
+    this.tone(110, 0, 1.8, 0.06);
+    this.tone(164.8, 0.2, 1.6, 0.04);
+  }
+
+  /** Um número se fixa na tela: estalo curto, cada vez um pouco mais agudo. */
+  tick(index: number): void {
+    const f = 880 * Math.pow(2, Math.min(index, 11) / 12);
+    this.tone(f, 0, 0.16, 0.035);
+    this.tone(f * 2.01, 0, 0.08, 0.012);
+  }
+
+  /** Acorde aberto ao final da revelação. */
   reveal(): void {
-    [440, 554.4, 659.3, 880].forEach((f, i) => this.tone(f, i * 0.09, 2.6, 0.04));
+    [440, 554.4, 659.3, 880, 1318.5].forEach((f, i) => this.tone(f, i * 0.07, 2.8, 0.034));
+    this.tone(110, 0, 3, 0.05);
   }
 
   stop(): void {

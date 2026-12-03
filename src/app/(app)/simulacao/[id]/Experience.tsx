@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Dezenas } from "@/components/Dezenas";
-import { Sphere } from "@/components/Sphere";
+import { Nucleus } from "@/components/Nucleus";
+import { SharedNucleus } from "@/components/Screen";
 import { formatBig } from "@/core/math/combinatorics";
 import { formatNumber, type Game, type Modality } from "@/core/modalities";
 import type { HitsRow } from "@/core/simulation";
@@ -17,9 +18,12 @@ export type SimulationView = Omit<SimulationRow, "created_at"> & { created_at: s
 const STAGE_MS = 1600;
 const OPENING_MS = 1900;
 
-/** A combinação em uma linha tipográfica: 04 · 11 · 17 · 28 · 33 · 52 */
-function Combination({ modality, combination, animate }: { modality: Modality; combination: Game; animate?: boolean }) {
-  if (combination[0].length > 8) return <Dezenas modality={modality} game={combination} animate={animate} />;
+/**
+ * A combinação em uma linha tipográfica: 04 · 11 · 17 · 28 · 33 · 52.
+ * Com `shown`, só os primeiros números estão fixados; os demais embaralham
+ * (`noise` muda a cada quadro do embaralhamento).
+ */
+function Combination({ modality, combination, shown, noise = 0 }: { modality: Modality; combination: Game; shown?: number; noise?: number }) {
   let k = 0;
   // Tamanho que mantém o grupo principal em uma única linha em qualquer largura de tela:
   // cada número ocupa ~1,21em e cada separador ~1em.
@@ -32,17 +36,59 @@ function Combination({ modality, combination, animate }: { modality: Modality; c
           {i > 0 && <p className="mb-1 text-sm text-mute">{p.label}</p>}
           <p aria-label={`${p.label}: ${combination[i].map((n) => p.valueLabels?.[n] ?? formatNumber(p, n)).join(", ")}`}
             style={i === 0 ? { fontSize } : undefined}
-            className={`num combination-glow flex items-baseline justify-center font-light ${i > 0 ? "flex-wrap text-2xl text-gold" : "whitespace-nowrap text-ivory"}`}>
-            {combination[i].map((n, j) => (
-              <span key={n} aria-hidden="true" className={animate ? "number-in" : ""} style={animate ? { animationDelay: `${k++ * 110}ms` } : undefined}>
-                {j > 0 && <span className="mx-[0.2em] text-gold">·</span>}
-                {p.valueLabels?.[n] ?? formatNumber(p, n)}
-              </span>
-            ))}
+            className={`num flex items-baseline justify-center font-light ${i > 0 ? "flex-wrap text-2xl text-gold" : "whitespace-nowrap text-ivory"}`}>
+            {combination[i].map((n, j) => {
+              const idx = k++;
+              const fixed = shown === undefined || idx < shown;
+              // Enquanto não se fixa, mostra um valor qualquer do intervalo.
+              const scrambled = p.min + ((noise * 7919 + idx * 104729 + n) % (p.max - p.min + 1));
+              const value = fixed ? n : scrambled;
+              return (
+                <span key={`${n}-${fixed}`} aria-hidden="true"
+                  className={fixed ? (shown === undefined ? "combination-glow" : "number-lock combination-glow") : "opacity-25 blur-[1.5px]"}>
+                  {j > 0 && <span className="mx-[0.2em] text-gold">·</span>}
+                  {p.valueLabels?.[value] ?? formatNumber(p, value)}
+                </span>
+              );
+            })}
           </p>
         </div>
       ))}
     </div>
+  );
+}
+
+/**
+ * Revelação: os números se fixam um a um. Tocar adianta tudo.
+ * Modalidades com muitos números (Lotomania) usam as placas, em cascata.
+ */
+function Reveal({ modality, combination, onNumber, onDone }: { modality: Modality; combination: Game; onNumber: (i: number) => void; onDone: () => void }) {
+  const total = combination.reduce((n, g) => n + g.length, 0);
+  const plates = combination[0].length > 8;
+  const [shown, setShown] = useState(0);
+  const [noise, setNoise] = useState(0);
+  const cb = useRef({ onNumber, onDone });
+  useEffect(() => { cb.current = { onNumber, onDone }; });
+  const done = plates || shown >= total;
+
+  useEffect(() => {
+    if (plates) return;
+    if (shown > 0) cb.current.onNumber(shown - 1);
+    if (shown >= total) return;
+    const t = window.setTimeout(() => setShown((n) => n + 1), shown === 0 ? 650 : 520);
+    return () => clearTimeout(t);
+  }, [shown, total, plates]);
+  useEffect(() => {
+    if (done) { cb.current.onDone(); return; }
+    const i = window.setInterval(() => setNoise((n) => n + 1), 70);
+    return () => clearInterval(i);
+  }, [done]);
+
+  if (plates) return <Dezenas modality={modality} game={combination} animate />;
+  return (
+    <button type="button" className="block w-full cursor-default" aria-label="Revelar todos os números" disabled={done} onClick={() => setShown(total)}>
+      <Combination modality={modality} combination={combination} shown={shown} noise={noise} />
+    </button>
   );
 }
 
@@ -88,8 +134,11 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
 
   useEffect(() => {
     if (phase <= 4) { ambience.current?.stage(phase); haptic(haptics, 10); }
-    if (phase === 6) { ambience.current?.reveal(); haptic(haptics, [14, 60, 22]); }
+    if (phase === 5) { ambience.current?.open(); haptic(haptics, 18); }
   }, [phase, haptics]);
+  const [revealed, setRevealed] = useState(false);
+  const onNumber = useCallback((i: number) => { ambience.current?.tick(i); haptic(haptics, 9); }, [haptics]);
+  const onDone = useCallback(() => { setRevealed(true); ambience.current?.reveal(); haptic(haptics, [14, 60, 22]); }, [haptics]);
 
   const stage = simulation.stages[Math.min(phase, 4) - 1];
   return (
@@ -109,7 +158,7 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
         </button>
       </div>
 
-      <Sphere stage={phase} className="-my-4 w-[min(92vw,380px)] shrink-0" />
+      <SharedNucleus><Nucleus stage={phase} className="-my-4 w-[min(92vw,380px)] shrink-0" /></SharedNucleus>
 
       <div className="relative z-10 flex min-h-44 w-full max-w-md shrink-0 flex-col items-center text-center" aria-live="polite">
         {phase <= 4 && (
@@ -125,8 +174,8 @@ function Sequence({ simulation, modality, sound, haptics, onClose }: SequencePro
         {phase === 6 && (
           <div className="w-full">
             <p className="rise-in text-mute">Simulação concluída.</p>
-            <div className="mt-4"><Combination modality={modality} combination={simulation.combination} animate /></div>
-            <p className="rise-in mt-4 text-sm text-mute" style={{ animationDelay: "900ms" }}>
+            <div className="mt-4"><Reveal modality={modality} combination={simulation.combination} onNumber={onNumber} onDone={onDone} /></div>
+            <p className={`mt-4 text-sm text-mute transition-opacity duration-700 ${revealed ? "opacity-100" : "opacity-0"}`}>
               {modality.name}. Experimento <span className="num">{simulation.code}</span>.
             </p>
           </div>
@@ -162,6 +211,7 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
   const [showOdds, setShowOdds] = useState(false);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const close = useCallback(() => { setPlaying(false); window.history.replaceState(null, "", window.location.pathname); }, []);
   const s = simulation;
@@ -185,6 +235,31 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
     await navigator.clipboard.writeText(`${m.name} (${s.code})\n${text}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  }
+
+  /** Cartão em imagem: compartilha pelo sistema do aparelho ou, sem isso, baixa o arquivo. */
+  async function shareCard() {
+    setSharing(true);
+    setError(null);
+    try {
+      const res = await fetch(`/simulacao/${s.id}/cartao`);
+      if (!res.ok) throw new Error("Não foi possível gerar o cartão.");
+      const file = new File([await res.blob()], `oraculo-${s.code}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: `ORÁCULO · ${m.name}` });
+      } else {
+        const url = URL.createObjectURL(file);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setError((e as Error).message);
+    } finally {
+      setSharing(false);
+    }
   }
 
   return (
@@ -214,9 +289,10 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
         </button>
         <div className="flex flex-wrap justify-center gap-x-6 pt-1 text-sm">
           <button className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={copy}>{copied ? "Copiado" : "Copiar"}</button>
+          <button className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={shareCard} disabled={sharing}>{sharing ? "Gerando…" : "Compartilhar"}</button>
           {s.saved && <button className="min-h-11 text-mute underline-offset-4 hover:text-ivory hover:underline" onClick={toggleSaved} disabled={busy}>Remover dos salvos</button>}
           <Link href={`/comparar?a=${s.id}`} className="flex min-h-11 items-center text-mute underline-offset-4 hover:text-ivory hover:underline">Comparar</Link>
-          <Link href="/" className="flex min-h-11 items-center text-mute underline-offset-4 hover:text-ivory hover:underline">Nova simulação</Link>
+          <Link href="/" transitionTypes={["nav-back"]} className="flex min-h-11 items-center text-mute underline-offset-4 hover:text-ivory hover:underline">Nova simulação</Link>
         </div>
         {error && <p role="alert" className="text-center text-rubro">{error}</p>}
       </div>
@@ -249,6 +325,17 @@ export function Experience({ simulation: initial, modality: m, hits, play, sound
           </table>
         </section>
       )}
+
+      <nav aria-label="Explorar este resultado" className="grid gap-2.5 sm:grid-cols-2">
+        <Link href={`/e-se?de=${s.id}`} transitionTypes={["nav-forward"]} className="panel block transition-colors hover:border-gold">
+          <span className="block text-lg">E se eu tivesse jogado?</span>
+          <span className="block text-sm text-mute">Estes números contra milhares de sorteios</span>
+        </Link>
+        <Link href={`/assistente?sobre=${s.id}`} transitionTypes={["nav-forward"]} className="panel block transition-colors hover:border-gold">
+          <span className="block text-lg">Perguntar ao assistente</span>
+          <span className="block text-sm text-mute">Entenda cada número deste registro</span>
+        </Link>
+      </nav>
 
       <details className="panel">
         <summary className="cursor-pointer text-lg">Como foi calculado</summary>

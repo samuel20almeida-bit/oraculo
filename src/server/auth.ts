@@ -123,3 +123,48 @@ export async function getUserById(id: string): Promise<User | null> {
   const db = await getDb();
   return (await db.query<User>(`select ${USER_COLUMNS} from users where id = $1`, [id])).rows[0] ?? null;
 }
+
+// ───────────────────────── Redefinição de senha ─────────────────────────
+
+export const RESET_MINUTES = 30;
+
+/**
+ * Cria um token de redefinição para o e-mail, se a conta existir.
+ * Devolve o token em claro (vai só no link do e-mail) ou null. Quem chama
+ * responde sempre do mesmo jeito, para não revelar quais e-mails têm conta.
+ */
+export async function createPasswordReset(email: string, now: Date = new Date()): Promise<{ user: User; token: string } | null> {
+  const db = await getDb();
+  const user = (await db.query<User>(`select ${USER_COLUMNS} from users where email = $1`, [email.trim().toLowerCase()])).rows[0];
+  if (!user) return null;
+  // No máximo três pedidos por hora por conta.
+  const recent = (await db.query<{ n: number }>(
+    `select count(*)::int as n from password_resets where user_id = $1 and created_at > $2`,
+    [user.id, new Date(now.getTime() - 3_600_000)])).rows[0].n;
+  if (recent >= 3) return null;
+  const token = randomBytes(32).toString("base64url");
+  await db.query(`insert into password_resets (token_hash, user_id, created_at, expires_at) values ($1, $2, $3, $4)`,
+    [hashToken(token), user.id, now, new Date(now.getTime() + RESET_MINUTES * 60_000)]);
+  return { user, token };
+}
+
+/** O token ainda vale? (Para a página decidir o que mostrar.) */
+export async function passwordResetValid(token: string, now: Date = new Date()): Promise<boolean> {
+  if (!token || token.length > 200) return false;
+  const db = await getDb();
+  return (await db.query(`select 1 from password_resets where token_hash = $1 and used_at is null and expires_at > $2`,
+    [hashToken(token), now])).rows.length > 0;
+}
+
+/** Troca a senha, invalida o token e encerra todas as sessões abertas da conta. */
+export async function resetPassword(token: string, password: string, now: Date = new Date()): Promise<User> {
+  const db = await getDb();
+  const claimed = (await db.query<{ user_id: string }>(
+    `update password_resets set used_at = $2 where token_hash = $1 and used_at is null and expires_at > $2 returning user_id`,
+    [hashToken(token), now])).rows[0];
+  if (!claimed) throw new AuthError("Este link expirou ou já foi usado. Peça um novo.");
+  await db.query(`update users set password_hash = $2 where id = $1`, [claimed.user_id, await hashPassword(password)]);
+  await db.query(`delete from sessions where user_id = $1`, [claimed.user_id]);
+  await db.query(`update password_resets set used_at = $2 where user_id = $1 and used_at is null`, [claimed.user_id, now]);
+  return (await getUserById(claimed.user_id))!;
+}

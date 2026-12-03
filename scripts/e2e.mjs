@@ -3,8 +3,10 @@
  * Uso: suba a aplicação (npm run build && npm start) e rode `npm run e2e`.
  *   BASE_URL  endereço da aplicação (padrão http://localhost:3000)
  *   SHOTS_DIR pasta para capturas de tela (opcional)
+ *   OUTBOX_DIR a mesma pasta de ORACULO_EMAIL_OUTBOX do servidor (para o teste de redefinição de senha)
  */
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { createRequire } from "node:module";
 
 // `require` encontra também um Playwright instalado globalmente (NODE_PATH).
@@ -12,6 +14,7 @@ const { chromium, devices } = createRequire(import.meta.url)("playwright");
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const SHOTS = process.env.SHOTS_DIR;
+const OUTBOX = process.env.OUTBOX_DIR;
 const email = `e2e-${Date.now()}@oraculo.test`;
 const shot = async (page, name, fullPage = true) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage });
 const step = (msg) => console.log(`✓ ${msg}`);
@@ -113,7 +116,17 @@ try {
   await page.fill("#password", "senha-de-teste-123");
   await page.click("text=Criar conta");
   await page.waitForURL(BASE + "/");
+  // Primeira visita: três telas curtas, uma única vez por aparelho.
+  await page.waitForSelector("[role=dialog] >> text=Escolha e simule");
+  await shot(page, "01b-boas-vindas", false);
+  await page.click("[role=dialog] >> text=Continuar");
+  await page.waitForSelector("[role=dialog] >> text=Veja a matemática");
+  await page.click("[role=dialog] >> text=Continuar");
+  await page.click("[role=dialog] >> text=Começar");
+  await page.waitForFunction(() => !document.querySelector("[role=dialog]"));
+  await page.reload();
   await page.waitForSelector("text=Iniciar simulação");
+  assert.equal(await page.locator("[role=dialog]").count(), 0, "as boas-vindas não voltam");
   // Três áreas de navegação visíveis (aguarda a página estabilizar após o cadastro).
   await page.waitForFunction(() => [...document.querySelectorAll("nav[aria-label='Principal'] a")].filter((a) => a.getBoundingClientRect().width > 0).length === 3);
   assert.equal(await page.locator("[role=radio]").count(), 9);
@@ -142,7 +155,10 @@ try {
   await page.waitForTimeout(1300);
   await shot(page, "07-concluida", false);
   await page.waitForSelector("text=Ver registro");
-  await page.waitForTimeout(1600);
+  // Os números se fixam um a um; a legenda só aparece com todos revelados.
+  await page.waitForSelector("[role=dialog] .number-lock");
+  await page.waitForFunction(() => document.querySelectorAll("[role=dialog] .number-lock").length === 6, null, { timeout: 8000 });
+  await page.waitForTimeout(800);
   await shot(page, "08-revelacao", false);
   await page.click("text=Ver registro");
   await page.waitForSelector("text=Salvar combinação");
@@ -162,6 +178,55 @@ try {
   await page.waitForSelector("text=C(60, 6) = 50.063.860");
   await shot(page, "09-resultado");
   step("combinação salva; probabilidades exibidas");
+
+  // Cartão para compartilhar: imagem PNG, só para o dono do registro.
+  const simId = page.url().split("/simulacao/")[1].split("?")[0];
+  const card = await mobile.request.get(`${BASE}/simulacao/${simId}/cartao`);
+  assert.equal(card.status(), 200);
+  assert.equal(card.headers()["content-type"], "image/png");
+  assert.ok((await card.body()).length > 20_000, "cartão com conteúdo");
+  const anon = await browser.newContext();
+  assert.equal((await anon.request.get(`${BASE}/simulacao/${simId}/cartao`)).status(), 401, "cartão exige sessão");
+  await anon.close();
+  if (SHOTS) fs.writeFileSync(`${SHOTS}/09b-cartao.png`, await card.body());
+
+  // "E se eu tivesse jogado?": os números do registro contra 10.000 sorteios simulados.
+  await page.click("text=E se eu tivesse jogado?");
+  await page.waitForURL("**/e-se?de=**");
+  assert.equal(await page.locator(".pick-on").count(), 6, "abre com os números do registro");
+  await page.click("button:has-text('Simular 10.000 sorteios')");
+  await page.waitForSelector("section[aria-label='Resultado'] >> text=O melhor sorteio");
+  const sorteios = await page.$$eval("section[aria-label='Resultado'] tbody [data-count]", (els) => els.map((e) => Number(e.textContent.replace(/\./g, ""))));
+  assert.equal(sorteios.length, 7);
+  assert.equal(sorteios.reduce((a, b) => a + b, 0), 10_000, "todos os sorteios contados");
+  await page.waitForTimeout(1100);
+  await shot(page, "09c-e-se");
+  // Escolha manual: limpar, marcar cinco e o botão continua pedindo seis.
+  await page.click("text=Limpar");
+  for (const n of ["01", "02", "03", "04", "05"]) await page.click(`.pick:text-is('${n}')`);
+  assert.ok(await page.isDisabled("button:has-text('Escolha 6 números')"));
+  await page.click(".pick:text-is('06')");
+  assert.ok(await page.isDisabled(".pick:text-is('07')"), "com seis marcados, os demais ficam indisponíveis");
+  await page.click("button:has-text('Simular 10.000 sorteios')");
+  await page.waitForSelector("section[aria-label='Resultado']");
+  step("cartão em PNG; E se eu tivesse jogado? soma 10.000 sorteios e valida a escolha");
+
+  // Assistente: sem a chave configurada, a tela informa e nada é chamado.
+  await page.goto(`${BASE}/assistente?sobre=${simId}`);
+  await page.waitForSelector("h1:has-text('Assistente')");
+  const health = await (await mobile.request.get(`${BASE}/api/health`)).json();
+  if (health.assistant) {
+    await page.waitForSelector("text=Explique os números desta combinação.");
+  } else {
+    await page.waitForSelector("text=O assistente ainda não foi ativado.");
+    const res = await mobile.request.post(`${BASE}/api/assistant`, { data: { messages: [{ role: "user", content: "Olá" }] } });
+    assert.equal(res.status(), 503);
+  }
+  await shot(page, "09d-assistente");
+  const manifest = await (await mobile.request.get(`${BASE}/manifest.webmanifest`)).json();
+  assert.equal(manifest.display, "standalone");
+  assert.equal((await mobile.request.get(BASE + manifest.icons[0].src)).status(), 200);
+  step(`assistente ${health.assistant ? "ativo" : "desativado com aviso"}; aplicativo instalável`);
 
   // Segunda simulação, revelada imediatamente.
   await page.goto(BASE + "/");
@@ -306,7 +371,7 @@ try {
   step("rastreamento: eventos só após o aceite; painel com a jornada; privacidade");
 
   await page.goto(BASE + "/conta");
-  await page.click("text=Sobre");
+  await page.click("main a[href='/sobre']");
   await page.waitForSelector("text=não prevê sorteios reais");
   await page.goto(BASE + "/conta");
   await page.click("text=Sair da conta");
@@ -314,6 +379,56 @@ try {
   await page.goto(BASE + "/historico");
   await page.waitForURL("**/entrar");
   step("sessão encerrada; rotas protegidas");
+
+  // Esqueci a senha: link por e-mail, uso único, sessões antigas encerradas.
+  let senha = "senha-de-teste-123";
+  if (OUTBOX && health.email) {
+    await page.goto(BASE + "/entrar");
+    await page.click("text=Já tenho conta");
+    await page.click("text=Esqueci a senha");
+    await page.waitForURL("**/esqueci-a-senha");
+    await page.fill("#email", "ninguem@oraculo.test");
+    await page.click("button:has-text('Enviar link')");
+    await page.waitForSelector("text=Pedido recebido");
+    assert.equal(fs.readdirSync(OUTBOX).length, 0, "e-mail sem conta: mesma resposta, nenhum envio");
+    await page.goto(BASE + "/esqueci-a-senha");
+    await page.fill("#email", email);
+    await page.click("button:has-text('Enviar link')");
+    await page.waitForSelector("text=Pedido recebido");
+    await shot(page, "18-esqueci");
+    const files = fs.readdirSync(OUTBOX);
+    assert.equal(files.length, 1, "um e-mail enviado");
+    const mail = JSON.parse(fs.readFileSync(`${OUTBOX}/${files[0]}`, "utf8"));
+    assert.equal(mail.to, email);
+    const link = mail.text.match(/https?:\/\/\S+\/redefinir-senha\?token=\S+/)[0];
+    assert.ok(mail.html.includes("Criar nova senha"));
+    if (SHOTS) {
+      const view = await mobile.newPage();
+      await view.setContent(mail.html);
+      await view.screenshot({ path: `${SHOTS}/19-email.png` });
+      await view.close();
+    }
+    await page.goto(BASE + new URL(link).pathname + new URL(link).search);
+    await page.waitForSelector("h1:has-text('Nova senha')");
+    await page.fill("#password", "nova-senha-456");
+    await page.fill("#confirm", "outra-coisa-789");
+    await page.click("button:has-text('Salvar nova senha')");
+    await page.waitForSelector("text=As duas senhas precisam ser iguais.");
+    await page.fill("#confirm", "nova-senha-456");
+    await page.click("button:has-text('Salvar nova senha')");
+    await page.waitForURL(BASE + "/");
+    await page.waitForSelector("text=Iniciar simulação");
+    senha = "nova-senha-456";
+    // O link só vale uma vez.
+    await page.goto(BASE + new URL(link).pathname + new URL(link).search);
+    await page.waitForSelector("text=Este link expirou ou já foi usado.");
+    await page.goto(BASE + "/conta");
+    await page.click("text=Sair da conta");
+    await page.waitForURL("**/entrar");
+    step("esqueci a senha: e-mail com link de uso único; senha trocada; link reutilizado é recusado");
+  } else {
+    console.log("· redefinição de senha não testada (defina OUTBOX_DIR e ORACULO_EMAIL_OUTBOX)");
+  }
 
   // ── Desktop ────────────────────────────────────────────────────────────
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "pt-BR" });
@@ -325,15 +440,23 @@ try {
   await d.fill("#password", "senha-errada");
   await d.click("button:has-text('Entrar')");
   await d.waitForSelector("text=E-mail ou senha incorretos.");
-  await d.fill("#password", "senha-de-teste-123");
+  await d.fill("#password", senha);
   await d.click("button:has-text('Entrar')");
   await d.waitForURL(BASE + "/");
+  await d.click("[role=dialog] >> text=Pular");
   await d.waitForSelector("text=Iniciar simulação");
   await shot(d, "13-desktop-inicio");
   await d.click("nav >> text=Histórico");
   await d.waitForURL("**/historico");
   await d.waitForSelector("main ul > li");
   assert.equal(await d.locator("main ul > li").count(), 3);
+  // A senha antiga deixou de valer depois da redefinição.
+  if (senha !== "senha-de-teste-123") {
+    const old = await browser.newContext();
+    const r = await old.request.post(`${BASE}/api/auth/login`, { data: { email, password: "senha-de-teste-123" } });
+    assert.equal(r.status(), 400);
+    await old.close();
+  }
   await shot(d, "14-desktop-historico");
   step("desktop: login, início e histórico com 3 registros");
 
