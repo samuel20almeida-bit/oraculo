@@ -465,7 +465,7 @@ try {
   await page.click("button[role=radio]:has-text('Todos')");
   await shot(page, "19-estatisticas");
   await page.selectOption("#est-base", "mais-sorteadas");
-  for (const label of ["Três pares e três ímpares", "Ao menos duas acima de 31", "Sem dezenas vizinhas"]) await page.click(`label:has-text('${label}')`);
+  for (const label of ["Pares e ímpares equilibrados", "Ao menos duas acima de 31", "Sem dezenas vizinhas"]) await page.click(`label:has-text('${label}')`);
   await page.click("button:has-text('Gerar jogo')");
   await page.waitForSelector("[data-jogo] .dezena");
   const gerado = await page.$$eval("[data-jogo] .dezena", (els) => els.map((e) => Number(e.textContent)));
@@ -475,7 +475,7 @@ try {
   assert.match(await page.locator("[data-jogo]").innerText(), /1 em 50\.063\.860, a mesma de qualquer jogo/);
   await shot(page, "20-estatisticas-jogo");
   await page.click("text=Testar nos concursos reais");
-  await page.waitForURL("**/e-se?n=**");
+  await page.waitForURL("**/e-se?m=mega-sena**");
   assert.equal(await page.locator(".pick-on").count(), 6, "abre com o jogo gerado");
   await page.click("button:has-text('Conferir nos concursos reais')");
   await page.waitForSelector("section[aria-label='Concursos reais'] >> text=Concursos por quantidade de acertos");
@@ -490,6 +490,42 @@ try {
   assert.equal(await page.locator("[data-concurso='2670'] .dezena-hit").count(), 6);
   await page.waitForTimeout(1100);
   await shot(page, "21-e-se-reais");
+  // Lotofácil e Quina: mesmas telas, com as regras de cada modalidade.
+  await page.goto(BASE + "/estatisticas");
+  await page.click("nav[aria-label='Modalidade'] >> text=Lotofácil");
+  await page.waitForSelector("h1:has-text('Estatísticas da Lotofácil')");
+  assert.equal(await page.locator("[data-mapa] li").count(), 25);
+  assert.equal(await page.locator("label:has-text('Sem dezenas vizinhas')").count(), 0, "filtro impossível com 15 de 25 não aparece");
+  await page.click("label:has-text('Pares e ímpares equilibrados')");
+  await page.click("button:has-text('Gerar jogo')");
+  await page.waitForSelector("[data-jogo] .dezena");
+  const facil = await page.$$eval("[data-jogo] .dezena", (els) => els.map((e) => Number(e.textContent)));
+  assert.equal(new Set(facil).size, 15);
+  assert.ok([7, 8].includes(facil.filter((n) => n % 2 === 0).length), "pares e ímpares equilibrados");
+  assert.match(await page.locator("[data-jogo]").innerText(), /acertar as 15: 1 em 3\.268\.760, a mesma de qualquer jogo/);
+  await shot(page, "22-estatisticas-lotofacil");
+  await page.click("text=Testar nos concursos reais");
+  await page.waitForURL("**/e-se?m=lotofacil**");
+  assert.equal(await page.locator(".pick-on").count(), 15);
+  await page.click("button:has-text('Conferir nos concursos reais')");
+  await page.waitForSelector("section[aria-label='Concursos reais'] >> text=Concursos por quantidade de acertos");
+  const facilReais = await page.$$eval("section[aria-label='Concursos reais'] tbody [data-count]", (els) => els.map((e) => Number(e.textContent.replace(/\./g, ""))));
+  assert.equal(facilReais.length, 11, "de 5 a 15 acertos");
+  assert.ok(facilReais.reduce((a, b) => a + b, 0) >= 3840);
+  await page.waitForTimeout(1100);
+  await shot(page, "23-e-se-lotofacil");
+  await page.goto(BASE + "/estatisticas?m=quina");
+  await page.waitForSelector("h1:has-text('Estatísticas da Quina')");
+  assert.equal(await page.locator("[data-mapa] li").count(), 80);
+  await page.click("button:has-text('Gerar jogo')");
+  await page.waitForSelector("[data-jogo] .dezena");
+  assert.equal(await page.locator("[data-jogo] .dezena").count(), 5);
+  assert.match(await page.locator("[data-jogo]").innerText(), /acertar as 5: 1 em 24\.040\.016/);
+  await shot(page, "24-estatisticas-quina");
+  await page.click("text=Fiz este jogo");
+  await page.waitForURL("**/jogos?m=quina**");
+  assert.equal(await page.locator("form[aria-label='Registrar jogo'] .pick-on").count(), 5, "o jogo gerado chega pronto para registrar");
+
   // Quem administra registra o concurso seguinte; a busca automática fica desligada no ambiente de teste.
   await page.goto(BASE + "/painel/sorteios");
   const proximo = Number((await page.locator("form[aria-label='Registrar concurso'] h2 .num").textContent()).trim());

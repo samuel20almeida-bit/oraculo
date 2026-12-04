@@ -13,7 +13,7 @@ const KEY = "oraculo:modalidade";
 const TOOLS = [
   { href: "/jogos", icon: "simulacoes", title: "Meus jogos", text: "Anote, confira e acompanhe o prazo de resgate" },
   { href: "/boloes", icon: "controle-orcamento", title: "Bolões", text: "Cotas, pagamentos e divisão do prêmio" },
-  { href: "/estatisticas", icon: "historico", title: "Estatísticas", text: "Todos os concursos da Mega-Sena e jogos com filtros" },
+  { href: "/estatisticas", icon: "historico", title: "Estatísticas", text: "Mega-Sena, Lotofácil e Quina: todos os concursos e jogos com filtros" },
   { href: "/e-se", icon: "analise-estatistica", title: "E se eu tivesse jogado?", text: "Seus números contra os sorteios reais e simulados" },
   { href: "/comparar", icon: "comparador", title: "Comparar", text: "Duas combinações lado a lado" },
   { href: "/assistente", icon: "assistente", title: "Assistente", text: "Pergunte sobre qualquer número" },

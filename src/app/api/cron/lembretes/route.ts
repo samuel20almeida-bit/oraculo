@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { runReminders } from "@/server/bets";
 import { getDb } from "@/server/db";
-import { syncDraws } from "@/server/draws";
+import { syncAll } from "@/server/draws";
 import { emailConfigured } from "@/server/email";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   }
   const db = await getDb();
   // Concursos novos primeiro: os jogos registrados para eles já saem conferidos nos lembretes.
-  const draws = await syncDraws(db).catch((e: Error) => ({ error: e.message }));
+  const draws = await syncAll(db);
   if (!emailConfigured()) return NextResponse.json({ draws, error: { message: "Envio de e-mail não configurado.", code: "email" } }, { status: 503 });
   return NextResponse.json({ draws, ...(await runReminders(db, baseUrl(req))) });
 }

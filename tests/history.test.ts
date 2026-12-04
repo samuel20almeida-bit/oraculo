@@ -5,7 +5,9 @@ vi.mock("next/navigation", () => ({ redirect: () => { throw new Error("redirect"
 
 import { backtest, basePool, DEFAULT_FILTERS, drawProblem, generateFiltered, historyStats, parseGameParam, type Draw } from "@/core/history";
 import { seededRng } from "@/core/math/rng";
+import lotofacil from "@/data/lotofacil.json";
 import bundled from "@/data/mega-sena.json";
+import quina from "@/data/quina.json";
 import { register } from "@/server/auth";
 import { createBet, listBets } from "@/server/bets";
 import { createPgliteDb, migrate, type Db } from "@/server/db";
@@ -137,6 +139,65 @@ describe("e se, contra os concursos reais", () => {
   });
 });
 
+describe("lotofácil e quina", () => {
+  const sets = [
+    { id: "lotofacil" as const, rows: lotofacil as [number, string, number[]][], min: 3840 },
+    { id: "quina" as const, rows: quina as [number, string, number[]][], min: 7172 },
+  ];
+
+  it("histórico em sequência, com dezenas válidas para a modalidade", () => {
+    for (const { id, rows, min } of sets) {
+      const r = historyRange(id);
+      expect(rows.length).toBeGreaterThanOrEqual(min);
+      rows.forEach(([contest, date, numbers], i) => {
+        expect(contest).toBe(i + 1);
+        expect(drawProblem({ contest, date, numbers }, r)).toBeNull();
+      });
+    }
+    expect(historyRange("lotofacil")).toMatchObject({ min: 1, max: 25, drawn: 15, minPrizeHits: 11 });
+    expect(historyRange("quina")).toMatchObject({ min: 1, max: 80, drawn: 5, minPrizeHits: 2 });
+  });
+
+  it("estatísticas, gerador e conferência funcionam com 15 e com 5 dezenas", () => {
+    for (const { id, rows } of sets) {
+      const r = historyRange(id);
+      const draws: Draw[] = rows.map(([contest, date, numbers]) => ({ contest, date, numbers }));
+      const s = historyStats(draws, r);
+      expect(s.numbers).toHaveLength(r.max);
+      expect(s.numbers.reduce((a, x) => a + x.count, 0)).toBe(draws.length * r.drawn);
+      const rng = seededRng(id);
+      const g = generateFiltered(draws, s, r, { ...DEFAULT_FILTERS, base: "mais-sorteadas", balanceParity: true }, rng)!;
+      expect(g).toHaveLength(r.drawn);
+      const ev = g.filter((n) => n % 2 === 0).length;
+      expect(ev === Math.floor(r.drawn / 2) || ev === Math.ceil(r.drawn / 2)).toBe(true);
+      expect(draws.some((d) => d.numbers.join() === g.join())).toBe(false);
+      const b = backtest(draws, r, draws[99].numbers, r);
+      expect(b.best).toBe(r.drawn);
+      expect(b.top[0].hits).toBe(r.drawn);
+      expect(b.rows.reduce((a, x) => a + x.observed, 0)).toBe(draws.length);
+      expect(b.rows.reduce((a, x) => a + x.theoreticalShare, 0)).toBeCloseTo(1);
+    }
+    // Na Lotofácil, dois jogos de 15 em 25 sempre têm ao menos 5 dezenas em comum.
+    const lf = backtest(sets[0].rows.map(([contest, date, numbers]) => ({ contest, date, numbers })), historyRange("lotofacil"), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], historyRange("lotofacil"));
+    expect(lf.rows.slice(0, 5).every((x) => x.observed === 0 && x.theoreticalShare === 0)).toBe(true);
+  });
+
+  it("a fonte no formato de objetos (data em DD/MM/AAAA) é aceita e conferida", async () => {
+    const db = await createPgliteDb();
+    await migrate(db);
+    const rows = sets[1].rows;
+    const last = rows[rows.length - 1];
+    const asObject = ([contest, date, numbers]: [number, string, number[]]) => ({ concurso: contest, data: date.split("-").reverse().join("/"), resultado: numbers.map((n) => String(n).padStart(2, "0")) });
+    // A Quina pode ter dois concursos na mesma data.
+    const res = await applyRemote(db, "quina", [...rows.slice(-3).map(asObject), asObject([last[0] + 1, last[1], [1, 2, 3, 4, 80]])]);
+    expect(res).toMatchObject({ added: 1, last: last[0] + 1 });
+    expect((await loadDraws(db, "quina", true)).at(-1)).toEqual({ contest: last[0] + 1, date: last[1], numbers: [1, 2, 3, 4, 80] });
+    expect((await loadDraws(db, "mega-sena", true)).length).toBe(ALL.length);
+    await expect(applyRemote(db, "quina", [{ concurso: last[0] + 2, data: "2026-12-01", resultado: ["01", "02", "03", "04", "05"] }])).rejects.toBeInstanceOf(ServiceError);
+    await db.close();
+  });
+});
+
 describe("concursos novos", () => {
   let db: Db;
   const last = ALL[ALL.length - 1];
@@ -183,7 +244,7 @@ describe("concursos novos", () => {
     const draws = await loadDraws(db, "mega-sena", true);
     const tip = draws.at(-1)!;
     await expect(addDraw(db, "mega-sena", { contest: tip.contest + 2, date: addDays(tip.date, 2), numbers: [1, 2, 3, 4, 5, 6] })).rejects.toThrow(/próximo concurso/);
-    await expect(addDraw(db, "mega-sena", { contest: tip.contest + 1, date: tip.date, numbers: [1, 2, 3, 4, 5, 6] })).rejects.toThrow(/posterior/);
+    await expect(addDraw(db, "mega-sena", { contest: tip.contest + 1, date: addDays(tip.date, -1), numbers: [1, 2, 3, 4, 5, 6] })).rejects.toThrow(/anterior/);
     await expect(addDraw(db, "mega-sena", { contest: tip.contest + 1, date: addDays(tip.date, 2), numbers: [1, 2, 3, 4, 5, 5] })).rejects.toThrow(/repetidas/);
     const res = await addDraw(db, "mega-sena", { contest: tip.contest + 1, date: addDays(tip.date, 2), numbers: [60, 2, 3, 4, 5, 6] });
     expect(res).toMatchObject({ added: 1, last: tip.contest + 1 });

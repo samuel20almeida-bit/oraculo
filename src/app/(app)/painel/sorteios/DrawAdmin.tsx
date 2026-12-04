@@ -12,7 +12,7 @@ const summary = (r: Result) =>
     ? `Nenhum concurso novo. O último continua sendo o ${r.last}.`
     : `${r.added} ${r.added === 1 ? "concurso registrado" : "concursos registrados"}, até o ${r.last}. ${r.checkedBets} ${r.checkedBets === 1 ? "jogo conferido" : "jogos conferidos"}.`;
 
-export function DrawAdmin({ pool, nextContest, nextDate, haptics }: { pool: Pool; nextContest: number; nextDate: string; haptics: boolean }) {
+export function DrawAdmin({ modalityId, pool, nextContest, nextDate, haptics }: { modalityId: string; pool: Pool; nextContest: number; nextDate: string; haptics: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState<"sync" | "add" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -25,7 +25,7 @@ export function DrawAdmin({ pool, nextContest, nextDate, haptics }: { pool: Pool
     setError(null);
     setMessage(null);
     try {
-      setMessage(summary(await api<Result>("/api/history", { method: "POST", body: { action: kind, modalityId: "mega-sena", ...body } })));
+      setMessage(summary(await api<Result>("/api/history", { method: "POST", body: { action: kind, modalityId, ...body } })));
       setNumbers([]);
       router.refresh();
     } catch (e) {

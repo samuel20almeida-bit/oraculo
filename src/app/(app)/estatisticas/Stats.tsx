@@ -12,14 +12,14 @@ const two = (n: number) => String(n).padStart(2, "0");
 const share = (part: number, whole: number) => `${((part / whole) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
 
 const BASE_LABEL: Record<Base, string> = {
-  todas: "Todas as 60 dezenas",
+  todas: "Todas as dezenas",
   "mais-sorteadas": `As ${BASE_SIZE} mais sorteadas`,
   "menos-sorteadas": `As ${BASE_SIZE} menos sorteadas`,
   "mais-atrasadas": `As ${BASE_SIZE} mais atrasadas`,
 };
 const TOGGLES: { key: Exclude<keyof Filters, "base">; label: string }[] = [
   { key: "avoidLast", label: "Sem dezenas do último concurso" },
-  { key: "balanceParity", label: "Três pares e três ímpares" },
+  { key: "balanceParity", label: "Pares e ímpares equilibrados" },
   { key: "above31", label: "Ao menos duas acima de 31" },
   { key: "noNeighbors", label: "Sem dezenas vizinhas" },
   { key: "unseen", label: "Combinação que nunca saiu" },
@@ -83,12 +83,26 @@ export function Stats({ modality, windows, oneIn, haptics }: Props) {
   const times = (n: number) => `${int(n)} ${n === 1 ? "vez" : "vezes"}`;
   const ago = (d: number | null) => (d === null ? "não saiu" : d === 0 ? "saiu no último" : `há ${int(d)} ${d === 1 ? "concurso" : "concursos"}`);
   const repeatsTotal = s.repeats.reduce((a, b) => a + b, 0);
+  const main = modality.pools[0];
+  const size = main.max - main.min + 1;
+  // Filtros que não deixariam jogo possível nesta modalidade ficam de fora.
+  const possible: Record<Exclude<keyof Filters, "base">, boolean> = {
+    avoidLast: size - main.drawn >= main.drawn,
+    balanceParity: true,
+    above31: main.max - 31 >= 2,
+    noNeighbors: main.drawn * 2 - 1 <= size,
+    unseen: true,
+  };
+  const toggles = TOGGLES.filter((t) => possible[t.key]);
+  const sent: Filters = { ...filters, avoidLast: filters.avoidLast && possible.avoidLast, above31: filters.above31 && possible.above31, noNeighbors: filters.noNeighbors && possible.noNeighbors };
+  // Só as linhas que de fato acontecem (ao menos 0,5% dos concursos).
+  const common = (rows: { label: string; value: number }[], total: number) => rows.filter((r) => r.value / total >= 0.005);
 
   async function generate() {
     setBusy(true);
     setError(null);
     try {
-      const res = await api<{ game: number[] }>("/api/history", { method: "POST", body: { action: "generate", modalityId: modality.id, window: win, filters } });
+      const res = await api<{ game: number[] }>("/api/history", { method: "POST", body: { action: "generate", modalityId: modality.id, window: win, filters: sent } });
       setGame(res.game);
       haptic(haptics, [12, 50, 18]);
       requestAnimationFrame(() => gameRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
@@ -123,7 +137,7 @@ export function Stats({ modality, windows, oneIn, haptics }: Props) {
               className={`min-h-11 underline-offset-8 ${view === k ? "text-ivory underline decoration-gold" : "text-mute hover:text-ivory"}`}>{label}</button>
           ))}
         </div>
-        <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-10" data-mapa>
+        <ol className={`grid gap-1.5 ${size <= 25 ? "grid-cols-5" : size > 60 ? "grid-cols-8 sm:grid-cols-10" : "grid-cols-6 sm:grid-cols-10"}`} data-mapa>
           {s.numbers.map((x, i) => {
             const t = hi === lo ? 0 : (values[i] - lo) / (hi - lo);
             return (
@@ -148,23 +162,27 @@ export function Stats({ modality, windows, oneIn, haptics }: Props) {
         <h2 className="text-lg">Como os sorteios se distribuem</h2>
         <div>
           <h3 className="mb-1 text-sm text-mute">Pares e ímpares</h3>
-          <Bars total={s.draws} rows={s.evens.map((v, ev) => ({ label: `${ev} par${ev === 1 ? "" : "es"} · ${s.evens.length - 1 - ev}`, value: v }))} />
+          <Bars total={s.draws} rows={common(s.evens.map((v, ev) => ({ label: `${ev} par${ev === 1 ? "" : "es"} · ${s.evens.length - 1 - ev}`, value: v })), s.draws)} />
         </div>
         {repeatsTotal > 0 && (
           <div>
             <h3 className="mb-1 text-sm text-mute">Dezenas repetidas do concurso anterior</h3>
-            <Bars total={repeatsTotal} rows={s.repeats.slice(0, 4).map((v, k) => ({ label: k === 0 ? "Nenhuma" : `${k}`, value: v }))} />
+            <Bars total={repeatsTotal} rows={common(s.repeats.map((v, k) => ({ label: k === 0 ? "Nenhuma" : `${k}`, value: v })), repeatsTotal)} />
           </div>
         )}
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-[0.95rem]">
-          <dt className="text-mute">Soma das seis dezenas, em metade dos concursos</dt>
+          <dt className="text-mute">Soma das {main.drawn} dezenas, em metade dos concursos</dt>
           <dd className="num text-right">{s.sum.q1} a {s.sum.q3}</dd>
           <dt className="text-mute">Menor e maior soma</dt>
           <dd className="num text-right">{s.sum.min} e {s.sum.max}</dd>
-          <dt className="text-mute">Todas as dezenas até 31</dt>
-          <dd className="num text-right">{share(s.allUpTo31, s.draws)}</dd>
-          <dt className="text-mute">Com dezenas vizinhas</dt>
-          <dd className="num text-right">{share(s.withNeighbors, s.draws)}</dd>
+          {main.max > 31 && (<>
+            <dt className="text-mute">Todas as dezenas até 31</dt>
+            <dd className="num text-right">{share(s.allUpTo31, s.draws)}</dd>
+          </>)}
+          {possible.noNeighbors && (<>
+            <dt className="text-mute">Com dezenas vizinhas</dt>
+            <dd className="num text-right">{share(s.withNeighbors, s.draws)}</dd>
+          </>)}
         </dl>
       </section>
 
@@ -177,7 +195,7 @@ export function Stats({ modality, windows, oneIn, haptics }: Props) {
           </select>
         </div>
         <ul>
-          {TOGGLES.map((t) => (
+          {toggles.map((t) => (
             <li key={t.key}>
               <label className="flex min-h-11 cursor-pointer items-center gap-3">
                 <input type="checkbox" className="h-5 w-5 accent-[#d9bc75]" checked={filters[t.key]} onChange={(e) => setFilters({ ...filters, [t.key]: e.target.checked })} />
@@ -192,11 +210,11 @@ export function Stats({ modality, windows, oneIn, haptics }: Props) {
           <div ref={gameRef} className="rise-in space-y-4" data-jogo aria-live="polite">
             <Dezenas key={game.join("-")} modality={modality} game={[game]} animate />
             <p className="text-center text-sm text-mute">
-              Chance de acertar as seis: <span className="num text-ivory">1 em {oneIn}</span>, a mesma de qualquer jogo.
+              Chance de acertar as {main.drawn}: <span className="num text-ivory">1 em {oneIn}</span>, a mesma de qualquer jogo.
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
-              <Link href={`/e-se?n=${game.join("-")}&reais=1`} transitionTypes={["nav-forward"]} className="btn btn-secondary">Testar nos concursos reais</Link>
-              <Link href={`/jogos?n=${game.join("-")}`} transitionTypes={["nav-forward"]} className="btn btn-secondary">Fiz este jogo</Link>
+              <Link href={`/e-se?m=${modality.id}&n=${game.join("-")}&reais=1`} transitionTypes={["nav-forward"]} className="btn btn-secondary">Testar nos concursos reais</Link>
+              <Link href={`/jogos?m=${modality.id}&n=${game.join("-")}`} transitionTypes={["nav-forward"]} className="btn btn-secondary">Fiz este jogo</Link>
             </div>
           </div>
         )}

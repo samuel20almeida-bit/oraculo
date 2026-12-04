@@ -8,21 +8,22 @@ import { money } from "@/lib/format";
 import { requireUser } from "@/server/auth";
 import { listBets } from "@/server/bets";
 import { getDb } from "@/server/db";
-import { historyRange } from "@/server/draws";
+import { hasHistory, historyRange } from "@/server/draws";
 import { getSimulation } from "@/server/services";
 
 export const metadata = { title: "Meus jogos" };
 
-export default async function JogosPage({ searchParams }: { searchParams: Promise<{ de?: string; n?: string }> }) {
+export default async function JogosPage({ searchParams }: { searchParams: Promise<{ de?: string; n?: string; m?: string }> }) {
   const user = await requireUser();
   const db = await getDb();
   const today = todayIn();
   const sp = await searchParams;
   const from = sp.de;
-  const typed = parseGameParam(sp.n, historyRange("mega-sena"));
+  const typedId = hasHistory(sp.m ?? "") ? (sp.m as string) : "mega-sena";
+  const typed = hasHistory(typedId) ? parseGameParam(sp.n, historyRange(typedId)) : null;
   const source = from ? await getSimulation(db, user.id, from) : null;
   const preset = source && hasModality(source.modality_id) ? { modalityId: source.modality_id, game: source.combination }
-    : typed ? { modalityId: "mega-sena", game: [typed] } : null;
+    : typed ? { modalityId: typedId, game: [typed] } : null;
   const bets = await listBets(db, user.id, { today });
   const month = today.slice(0, 7);
   const sum = (list: typeof bets) => list.reduce((n, b) => n + (b.costCents ?? 0), 0);

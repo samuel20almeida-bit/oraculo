@@ -49,7 +49,7 @@ interface Props {
   modalities: Modality[];
   preset: { modalityId: string; game: Game; code: string } | null;
   /** Modalidades com histórico de concursos reais e quantos concursos há. */
-  real?: { modalityIds: string[]; contests: number; start: boolean };
+  real?: { contests: Record<string, number>; start: boolean };
   haptics: boolean;
 }
 
@@ -60,10 +60,10 @@ export function WhatIf({ modalities, preset, real, haptics }: Props) {
   const [modalityId, setModalityId] = useState(preset?.modalityId ?? modalities[0].id);
   const m = modalities.find((x) => x.id === modalityId)!;
   const [game, setGame] = useState<Game>(() => preset?.game ?? m.pools.map(() => []));
-  const [trials, setTrials] = useState(real?.start && real.modalityIds.includes(modalityId) ? REAL : 10_000);
+  const [trials, setTrials] = useState(real?.start && real.contests[modalityId] ? REAL : 10_000);
   const [report, setReport] = useState<WhatIfReport | null>(null);
   const [past, setPast] = useState<Backtest | null>(null);
-  const hasReal = Boolean(real?.modalityIds.includes(modalityId));
+  const hasReal = Boolean(real?.contests[modalityId]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const resultRef = useRef<HTMLElement>(null);
@@ -75,7 +75,7 @@ export function WhatIf({ modalities, preset, real, haptics }: Props) {
     const next = modalities.find((x) => x.id === id)!;
     setModalityId(id);
     setGame(next.pools.map(() => []));
-    if (trials === REAL && !real?.modalityIds.includes(id)) setTrials(10_000);
+    if (trials === REAL && !real?.contests[id]) setTrials(10_000);
     setReport(null);
     setPast(null);
     setError(null);
@@ -174,7 +174,7 @@ export function WhatIf({ modalities, preset, real, haptics }: Props) {
           {hasReal && (
             <button type="button" role="radio" aria-checked={trials === REAL} onClick={() => { setTrials(REAL); setReport(null); setPast(null); }}
               className={`flex min-h-11 w-full items-center justify-center rounded-xl border transition-colors ${trials === REAL ? "border-gold text-ivory" : "border-line text-mute"}`}>
-              Os <span className="num mx-1.5">{int(real!.contests)}</span> concursos reais
+              Os <span className="num mx-1.5">{int(real!.contests[modalityId])}</span> concursos reais
             </button>
           )}
         </div>
@@ -221,7 +221,7 @@ export function WhatIf({ modalities, preset, real, haptics }: Props) {
                 <tr><th className="w-20 py-1 font-normal">Acertos</th><th className="font-normal">Concursos</th><th className="text-right font-normal">Real</th><th className="text-right font-normal">Teoria</th></tr>
               </thead>
               <tbody className="num">
-                {past.rows.map((r) => (
+                {past.rows.filter((r) => r.observed > 0 || r.theoreticalShare > 0).map((r) => (
                   <tr key={r.hits} className="border-t border-line">
                     <td className="py-2">{r.hits}</td>
                     <td data-count>{int(r.observed)}</td>

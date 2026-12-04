@@ -2,24 +2,35 @@ import "server-only";
 import { minPrizeHits } from "@/core/bets";
 import { drawProblem, type Draw, type Range } from "@/core/history";
 import { getModality } from "@/core/modalities";
-import bundled from "@/data/mega-sena.json";
+import lotofacil from "@/data/lotofacil.json";
+import megaSena from "@/data/mega-sena.json";
+import quina from "@/data/quina.json";
 import { checkBets } from "./bets";
 import type { Db } from "./db";
 import { ServiceError } from "./services";
 
 /**
- * Histórico de concursos reais. A base (1996 em diante) acompanha o
- * aplicativo em `src/data`; o que veio depois fica na tabela `draws`,
+ * Histórico de concursos reais. A base (desde o primeiro concurso de cada
+ * modalidade) acompanha o aplicativo em `src/data`; o que veio depois fica na tabela `draws`,
  * trazido da fonte pública ou digitado por quem administra o site.
  */
-export const HISTORY_MODALITIES = ["mega-sena"] as const;
+export const HISTORY_MODALITIES = ["mega-sena", "lotofacil", "quina"] as const;
 export type HistoryModality = (typeof HISTORY_MODALITIES)[number];
 export const hasHistory = (id: string): id is HistoryModality => (HISTORY_MODALITIES as readonly string[]).includes(id);
 
-const BUNDLED: Draw[] = (bundled as [number, string, number[]][]).map(([contest, date, numbers]) => ({ contest, date, numbers }));
+const unpack = (rows: unknown): Draw[] => (rows as [number, string, number[]][]).map(([contest, date, numbers]) => ({ contest, date, numbers }));
+const BUNDLED: Record<HistoryModality, Draw[]> = { "mega-sena": unpack(megaSena), lotofacil: unpack(lotofacil), quina: unpack(quina) };
 
-/** Lista pública com todos os concursos: `[concurso, "AAAA-MM-DD", [dezenas]]`. */
-const sourceUrl = () => process.env.ORACULO_DRAWS_URL || "https://resultadomega.com.br/api/concursos.json";
+/**
+ * Listas públicas com todos os concursos. Dois formatos são aceitos:
+ * `[concurso, "AAAA-MM-DD", [dezenas]]` e `{ concurso, data: "DD/MM/AAAA", resultado: [...] }`.
+ */
+const SOURCES: Record<HistoryModality, string> = {
+  "mega-sena": "https://resultadomega.com.br/api/concursos.json",
+  lotofacil: "https://raw.githubusercontent.com/eitchtee/loterias.json/main/data/lotofacil.json",
+  quina: "https://raw.githubusercontent.com/eitchtee/loterias.json/main/data/quina.json",
+};
+const sourceUrl = (id: HistoryModality) => (id === "mega-sena" && process.env.ORACULO_DRAWS_URL) || SOURCES[id];
 
 export function historyRange(id: HistoryModality): Range & { minPrizeHits: number; priceCents: number } {
   const m = getModality(id);
@@ -27,21 +38,23 @@ export function historyRange(id: HistoryModality): Range & { minPrizeHits: numbe
   return { min: p.min, max: p.max, drawn: p.drawn, minPrizeHits: minPrizeHits(id) ?? p.drawn, priceCents: m.priceCents };
 }
 
-let cache: { at: number; draws: Draw[] } | null = null;
+const cache = new Map<HistoryModality, { at: number; draws: Draw[] }>();
 
 /** Todos os concursos conhecidos, do primeiro ao último. */
 export async function loadDraws(db: Db, id: HistoryModality = "mega-sena", fresh = false): Promise<Draw[]> {
-  if (!fresh && cache && Date.now() - cache.at < 60_000) return cache.draws;
-  const lastBundled = BUNDLED[BUNDLED.length - 1].contest;
+  const hit = cache.get(id);
+  if (!fresh && hit && Date.now() - hit.at < 60_000) return hit.draws;
+  const base = BUNDLED[id];
+  const lastBundled = base[base.length - 1].contest;
   const extra = (await db.query<{ contest: number; draw_date: string; numbers: number[] }>(
     `select contest, draw_date, numbers from draws where modality_id = $1 and contest > $2 order by contest`, [id, lastBundled])).rows;
-  const draws = [...BUNDLED];
+  const draws = [...base];
   // Só entra o que continua a sequência: um buraco no meio distorceria os atrasos.
   for (const r of extra) {
     if (r.contest !== draws[draws.length - 1].contest + 1) break;
     draws.push({ contest: r.contest, date: r.draw_date, numbers: r.numbers });
   }
-  cache = { at: Date.now(), draws };
+  cache.set(id, { at: Date.now(), draws });
   return draws;
 }
 
@@ -71,9 +84,9 @@ export async function addDraw(db: Db, id: HistoryModality, raw: Draw): Promise<S
   const draws = await loadDraws(db, id, true);
   const last = draws[draws.length - 1];
   if (d.contest !== last.contest + 1) throw new ServiceError(`O próximo concurso a registrar é o ${last.contest + 1}.`, 400, "sequencia");
-  if (d.date <= last.date) throw new ServiceError("A data precisa ser posterior à do último concurso.", 400, "data");
+  if (d.date < last.date) throw new ServiceError("A data não pode ser anterior à do último concurso.", 400, "data");
   await insert(db, id, d, "manual");
-  cache = null;
+  cache.delete(id);
   return { added: 1, last: d.contest, checkedBets: await conferBets(db, id, [d]) };
 }
 
@@ -86,7 +99,7 @@ export async function syncDraws(db: Db, id: HistoryModality = "mega-sena"): Prom
   if (process.env.ORACULO_OFFLINE === "1") throw new ServiceError("Busca de resultados desligada neste ambiente.", 503, "offline");
   let rows: unknown;
   try {
-    const res = await fetch(sourceUrl(), { signal: AbortSignal.timeout(15_000), headers: { accept: "application/json" }, cache: "no-store" });
+    const res = await fetch(sourceUrl(id), { signal: AbortSignal.timeout(15_000), headers: { accept: "application/json" }, cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     rows = await res.json();
   } catch {
@@ -95,15 +108,25 @@ export async function syncDraws(db: Db, id: HistoryModality = "mega-sena"): Prom
   return applyRemote(db, id, rows);
 }
 
+function parseRow(r: unknown): Draw | null {
+  if (Array.isArray(r)) {
+    return Array.isArray(r[2]) ? { contest: Number(r[0]), date: String(r[1]), numbers: r[2].map(Number).sort((a, b) => a - b) } : null;
+  }
+  const o = r as { concurso?: unknown; data?: unknown; resultado?: unknown } | null;
+  const br = typeof o?.data === "string" ? o.data.match(/^(\d{2})\/(\d{2})\/(\d{4})$/) : null;
+  if (!o || !br || !Array.isArray(o.resultado)) return null;
+  return { contest: Number(o.concurso), date: `${br[3]}-${br[2]}-${br[1]}`, numbers: o.resultado.map(Number).sort((a, b) => a - b) };
+}
+
 /** Valida e grava a lista vinda da fonte (separado da rede para poder ser testado). */
 export async function applyRemote(db: Db, id: HistoryModality, rows: unknown): Promise<SyncResult> {
   const range = historyRange(id);
   const invalid = new ServiceError("A fonte dos resultados devolveu dados fora do formato esperado. Nada foi gravado.", 502, "fonte");
-  if (!Array.isArray(rows) || rows.length > 20_000) throw invalid;
+  if (!Array.isArray(rows) || rows.length > 50_000) throw invalid;
   const remote = new Map<number, Draw>();
   for (const r of rows) {
-    if (!Array.isArray(r) || !Array.isArray(r[2])) throw invalid;
-    const d: Draw = { contest: Number(r[0]), date: String(r[1]), numbers: r[2].map(Number).sort((a, b) => a - b) };
+    const d = parseRow(r);
+    if (!d) throw invalid;
     if (drawProblem(d, range)) throw invalid;
     remote.set(d.contest, d);
   }
@@ -118,11 +141,18 @@ export async function applyRemote(db: Db, id: HistoryModality, rows: unknown): P
   let last = draws[draws.length - 1];
   for (;;) {
     const next = remote.get(last.contest + 1);
-    if (!next || next.date <= last.date) break;
+    if (!next || next.date < last.date) break;
     await insert(db, id, next, "fonte");
     added.push(next);
     last = next;
   }
-  cache = null;
+  cache.delete(id);
   return { added: added.length, last: last.contest, checkedBets: await conferBets(db, id, added) };
+}
+
+/** Busca os concursos novos de todas as modalidades com histórico; a falha de uma não impede as outras. */
+export async function syncAll(db: Db): Promise<Record<string, SyncResult | { error: string }>> {
+  const out: Record<string, SyncResult | { error: string }> = {};
+  for (const id of HISTORY_MODALITIES) out[id] = await syncDraws(db, id).catch((e: Error) => ({ error: e.message }));
+  return out;
 }
