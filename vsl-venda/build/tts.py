@@ -5,7 +5,8 @@ from roteiro import ATOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(ROOT, "assets", "voice"); os.makedirs(V, exist_ok=True)
 CLI = os.environ.get("HF_CLI", "/home/user/heygen-com/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs")
-VOICE, SPEED, LEAD = "pf_dora", "1.0", 0.35
+QWEN = os.environ.get("QWEN") == "1"
+VOICE, SPEED, LEAD = ("qwen3-design-0" if QWEN else "pf_dora"), "1.0", 0.35
 LEADS = {"a1": 1.7}
 cache_p = os.path.join(V, "cache.json")
 cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
@@ -20,7 +21,10 @@ for aid, title, lines in ATOS:
         p = os.path.join(V, f"{lid}.wav"); h = hashlib.md5((text + VOICE + SPEED).encode()).hexdigest()
         if cache.get(lid) != h or not os.path.exists(p):
             raw = p + ".raw.wav"
-            subprocess.run(["node", CLI, "tts", text, "-v", VOICE, "-l", "pt-br", "-s", SPEED, "-o", raw, "--json"], check=True, stdout=subprocess.DEVNULL)
+            if QWEN:
+                import shutil; shutil.copy(os.path.join(V, "qwen", f"{lid}.wav"), raw)
+            else:
+                subprocess.run(["node", CLI, "tts", text, "-v", VOICE, "-l", "pt-br", "-s", SPEED, "-o", raw, "--json"], check=True, stdout=subprocess.DEVNULL)
             # tira o silêncio das pontas e padroniza em 48 kHz mono
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
                 "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse",
