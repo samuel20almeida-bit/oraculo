@@ -5,9 +5,12 @@ import { Landing } from "@/components/landing/Landing";
 import { formatBig } from "@/core/math/combinatorics";
 import { formatNumber, listModalities } from "@/core/modalities";
 import { modalityMath } from "@/core/simulation";
+import { redirect } from "next/navigation";
 import { currentUser } from "@/server/auth";
+import { billingEnabled } from "@/server/billing";
 import { openBets } from "@/server/bets";
 import { ASSET_DEFAULTS, assetUrls } from "@/server/assets";
+import { withRealSale } from "@/content/pagina";
 import { getPageContent } from "@/server/content";
 import { getDb } from "@/server/db";
 import { isAdmin } from "@/server/tracking";
@@ -28,7 +31,9 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
     const db = await getDb();
     const stored = await getPageContent(db);
     // O endereço do vídeo vem do editor; a variável de ambiente serve de reserva.
-    const content = stored.vslUrl ? stored : { ...stored, vslUrl: process.env.NEXT_PUBLIC_VSL_URL ?? "" };
+    const base = stored.vslUrl ? stored : { ...stored, vslUrl: process.env.NEXT_PUBLIC_VSL_URL ?? "" };
+    // Com a venda ligada, o que a página diz sobre preço e cobrança precisa ser o que acontece de fato.
+    const content = billingEnabled() && sp.gravacao !== "1" ? withRealSale(base) : base;
     const urls = await assetUrls(db);
     const images = {
       capaVsl: urls["capa-vsl"], projeto: urls.projeto,
@@ -36,7 +41,8 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
     };
     const admin = user ? await isAdmin(db, user) : false;
     const recording = sp.gravacao === "1";
-    const props = { recording, scene: sp.cena, act: Number.isInteger(act) && act >= 1 && act <= 7 ? act : undefined, feature: sp.recurso, images };
+    const paid = billingEnabled() && !recording;
+    const props = { paid, recording, scene: sp.cena, act: Number.isInteger(act) && act >= 1 && act <= 7 ? act : undefined, feature: sp.recurso, images };
     // Edição direto na página: só para quem administra o site.
     if (admin && sp.editar === "1") {
       return <EditProvider initial={stored}><Landing {...props} recording={false} editing content={stored} /></EditProvider>;
@@ -48,6 +54,7 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
       </>
     );
   }
+  if (user.access_status === "expirado") redirect("/acesso?encerrado=1");
   const modalities: ModalityCard[] = listModalities().map((m) => ({
     id: m.id,
     name: m.name,

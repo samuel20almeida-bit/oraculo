@@ -4,9 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/format";
 
-export function EntrarForm() {
+/** `paid`: a venda está ligada; criar conta exige uma compra paga com o mesmo e-mail. */
+export function EntrarForm({ paid = false }: { paid?: boolean }) {
   const router = useRouter();
-  const [mode, setMode] = useState<"login" | "register">("register");
+  const [mode, setMode] = useState<"login" | "register">(paid ? "login" : "register");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -49,8 +50,10 @@ export function EntrarForm() {
       <button className="btn btn-primary w-full" disabled={busy}>{mode === "register" ? "Criar conta" : "Entrar"}</button>
       <button type="button" className="w-full py-2 text-mute underline-offset-4 hover:text-ivory hover:underline"
         onClick={() => { setMode(mode === "register" ? "login" : "register"); setError(null); }}>
-        {mode === "register" ? "Já tenho conta" : "Criar uma conta"}
+        {mode === "register" ? "Já tenho conta" : paid ? "Já comprei e ainda não criei a conta" : "Criar uma conta"}
       </button>
+      {paid && mode === "register" && <p className="text-center text-sm text-mute">Use o mesmo e-mail informado no pagamento.</p>}
+      {paid && <Link href="/acesso" className="flex min-h-11 items-center justify-center text-mute underline-offset-4 hover:text-ivory hover:underline">Ainda não tenho acesso</Link>}
     </form>
   );
 }

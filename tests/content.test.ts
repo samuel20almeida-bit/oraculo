@@ -32,7 +32,7 @@ describe("conteúdo editável da página", () => {
     expect(await pageContentInfo(db)).toMatchObject({ edited: true, versions: 2 });
 
     expect((await undoPageContent(db, userId))!.hero.subtitle).toBe("Primeira versão.");
-    expect((await getPageContent(db)).acesso.price).toBe("R$ 97,00");
+    expect((await getPageContent(db)).acesso.price).toBe("R$ 47,00");
 
     await resetPageContent(db);
     expect(await getPageContent(db)).toEqual(DEFAULT_PAGE_CONTENT);

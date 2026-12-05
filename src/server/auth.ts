@@ -117,6 +117,8 @@ export async function currentUser(): Promise<User | null> {
 export async function requireUser(): Promise<User> {
   const user = await currentUser();
   if (!user) redirect("/entrar");
+  // Compra reembolsada ou contestada: a conta existe, mas o aplicativo fica fechado.
+  if (user.access_status === "expirado") redirect("/acesso?encerrado=1");
   return user;
 }
 

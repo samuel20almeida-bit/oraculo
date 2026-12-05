@@ -11,6 +11,8 @@ import { Tracker } from "./Tracker";
 import { VslPlayer } from "./VslPlayer";
 
 export interface LandingProps {
+  /** A venda está ligada: o preço é cobrado de verdade na página de pagamento. */
+  paid?: boolean;
   /** Modo de gravação: oculta as marcações de produção e habilita o painel do diretor. */
   recording: boolean;
   /** Modo de edição (só para quem administra): os textos são editáveis no lugar. */
@@ -40,7 +42,7 @@ function FictionMark({ recording, className = "" }: { recording: boolean; classN
   return <span className={`text-[0.7rem] tracking-[0.32em] text-mute ${className}`}>CONCEITO FICCIONAL</span>;
 }
 
-export function Landing({ recording, editing = false, scene, act, feature, content: c, images }: LandingProps) {
+export function Landing({ paid = false, recording, editing = false, scene, act, feature, content: c, images }: LandingProps) {
   const q = recording ? "?gravacao=1" : "";
   return (
     <div className={`bg-obsidian ${editing ? "pb-24" : ""}`}>
@@ -194,7 +196,9 @@ export function Landing({ recording, editing = false, scene, act, feature, conte
               </ul>
               <p className="mt-7 border-t border-line pt-5 text-sm leading-snug text-mute">
                 <E k="detalhes.notaAcesso" v={c.detalhes.notaAcesso} />
-                {!recording && " O valor pertence à história do filme: nenhuma cobrança é feita e nenhum dado de pagamento é pedido."}
+                {!recording && (paid
+                  ? " Pagamento único de R$ 47,00, feito na página da Stripe. O aplicativo não prevê sorteios nem aumenta a chance de ganhar."
+                  : " O valor pertence à história do filme: nenhuma cobrança é feita e nenhum dado de pagamento é pedido.")}
               </p>
             </div>
           </div>

@@ -25,6 +25,22 @@ export default function PrivacidadePage() {
             pixels de redes sociais nem ferramentas de publicidade. Nenhum dado é vendido ou compartilhado.
           </p>
         </section>
+        <section id="compra" className="scroll-mt-8">
+          <h2 className="mb-2 text-xl text-ivory">Compra e reembolso</h2>
+          <p>
+            Quando a venda está aberta, o acesso ao aplicativo custa R$ 47,00, em pagamento único. O pagamento é feito na
+            página da Stripe: os dados do cartão ou do boleto ficam com ela e não chegam a este site. Recebemos apenas a
+            confirmação, o valor e o e-mail informado, que usamos para liberar a criação da conta.
+          </p>
+          <p className="mt-3">
+            Você pode desistir em até 7 dias depois da compra e receber o valor integral de volta, como prevê o Código de
+            Defesa do Consumidor para compras feitas pela internet. {process.env.ORACULO_SUPPORT_EMAIL ? `Para pedir, escreva para ${process.env.ORACULO_SUPPORT_EMAIL}.` : "Para pedir, use o contato indicado no comprovante do pagamento."}
+            Feito o reembolso, o acesso da conta é encerrado.
+          </p>
+          <p className="mt-3">
+            O ORÁCULO não prevê sorteios nem aumenta a chance de ganhar. Loterias são jogos de azar: jogue só o que pode perder.
+          </p>
+        </section>
         <section>
           <h2 className="mb-2 text-xl text-ivory">Como funciona</h2>
           <p>

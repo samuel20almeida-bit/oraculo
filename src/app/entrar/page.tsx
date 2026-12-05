@@ -3,6 +3,7 @@ import { Wordmark } from "@/components/OracleMark";
 import { Nucleus } from "@/components/Nucleus";
 import { SharedNucleus } from "@/components/Screen";
 import { currentUser } from "@/server/auth";
+import { billingEnabled } from "@/server/billing";
 import { EntrarForm } from "./EntrarForm";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export default async function EntrarPage() {
       <p className="mt-4 max-w-sm text-mute">
         Simule, compare e entenda a matemática por trás do acaso.
       </p>
-      <EntrarForm />
+      <EntrarForm paid={billingEnabled()} />
     </main>
   );
 }

@@ -177,3 +177,11 @@ configuração em `src/core/modalities/registry.ts`.
 - Concursos novos entram na tabela `draws`: a rota diária `/api/cron/lembretes` busca a lista pública (`ORACULO_DRAWS_URL`), compara com o que já existe e só grava o que continua a sequência. Em `/painel/sorteios` dá para buscar na hora ou registrar um concurso à mão.
 - `/estatisticas` mostra frequência, atraso e distribuição, e gera jogos com filtros. Os filtros descrevem o passado e não mudam a chance do jogo, que aparece junto de cada jogo gerado.
 - Em `/e-se`, "concursos reais" confere uma combinação contra todos os concursos.
+
+## Venda do acesso (Stripe)
+
+- Sem chave secreta no servidor: a pessoa paga na página da Stripe (link de pagamento) e a Stripe avisa `/api/stripe/webhook` com assinatura (`STRIPE_WEBHOOK_SECRET`).
+- Com `STRIPE_PAYMENT_LINK_URL`, `STRIPE_PAYMENT_LINK_ID` e `STRIPE_WEBHOOK_SECRET` definidos, `/acesso` vira a tela de compra, o cadastro passa a exigir uma compra paga (pelo retorno da Stripe, pelo navegador que comprou ou pelo e-mail do pagamento) e a página de vendas troca os textos de "nenhuma cobrança". Sem elas, tudo segue como adereço de cena.
+- Só contam sessões criadas pelo link do ORÁCULO; vendas de outros produtos da mesma conta são ignoradas.
+- Reembolso total ou contestação marca a compra como reembolsada, encerra as sessões e fecha o aplicativo para aquela conta. Contas criadas antes da venda continuam com acesso.
+- O modo de gravação (`?gravacao=1`) mantém a tela cenográfica.

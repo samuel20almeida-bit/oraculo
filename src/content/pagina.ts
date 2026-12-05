@@ -101,7 +101,7 @@ export const DEFAULT_PAGE_CONTENT: PageContent = {
     title: "Durante décadas, isso ficou trancado em laboratório.",
     lead: "No universo Laplace, o acesso custa um único valor.",
     cardLabel: "Acesso à experiência ORÁCULO",
-    price: "R$ 97,00",
+    price: "R$ 47,00",
     items: [
       "A Sequência Laplace, do primeiro estágio à revelação",
       "Simulações em nove modalidades",
@@ -127,7 +127,7 @@ export const DEFAULT_PAGE_CONTENT: PageContent = {
       { q: "O que é o Projeto Laplace?", a: "É a origem ficcional da tecnologia: uma pesquisa imaginária que teria descoberto a Reconstrução Causal. Os sete núcleos (Laplace, Chronos, Athena, Quantum, Horizon, Veritas e Evolution) são papéis do roteiro e da interface, não sistemas reais." },
       { q: "O que o aplicativo calcula de verdade?", a: "A matemática é real: a quantidade de combinações possíveis, C(n, k), a probabilidade teórica de cada resultado e a posição da combinação gerada entre todas as possíveis. O laboratório repete milhares de simulações para mostrar como a distribuição observada se aproxima da teórica." },
       { q: "Quais são os limites das simulações?", a: "Uma simulação descreve o acaso; não o reduz. Conhecer a probabilidade de um resultado não aumenta a chance de ele acontecer, e resultados passados não trazem informação sobre os próximos." },
-      { q: "O que acontece se eu escolher Explorar?", a: "Nada é cobrado. O valor de R$ 97,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
+      { q: "O que acontece se eu escolher Explorar?", a: "Nada é cobrado. O valor de R$ 47,00 existe apenas na história. A tela de confirmação é um adereço de cena, usa dados de um personagem e não pede cartão, documento ou dados bancários." },
     ],
   },
   detalhes: {
@@ -189,4 +189,23 @@ export function setPath(content: PageContent, path: string, value: string): Page
   for (const part of parts.slice(0, -1)) cur = cur[part] as Record<string, unknown>;
   cur[parts[parts.length - 1]] = value;
   return out as unknown as PageContent;
+}
+
+const SALE_QUESTION = "O que acontece se eu escolher Explorar?";
+
+/** Versão da página para quando a venda está ligada: preço real e respostas sobre a compra. */
+export function withRealSale(c: PageContent): PageContent {
+  const items = c.faq.items.filter((x) => x.q !== SALE_QUESTION);
+  return {
+    ...c,
+    acesso: { ...c.acesso, price: "R$ 47,00" },
+    faq: {
+      ...c.faq,
+      items: [
+        ...items,
+        { q: SALE_QUESTION, a: "Você vai para a tela de compra e, de lá, para a página de pagamento da Stripe. O valor é R$ 47,00, pago uma única vez, com cartão ou boleto. Com o pagamento confirmado, você cria sua conta e entra no aplicativo." },
+        { q: "Posso pedir o dinheiro de volta?", a: "Sim. Em até 7 dias depois da compra você pode desistir e receber o valor integral. O acesso da conta é encerrado quando o reembolso é feito." },
+      ],
+    },
+  };
 }
