@@ -31,7 +31,7 @@
 
   #root{background:transparent}</style>
   <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
-    <div id="hud-all" class="clip blk" data-start="21.14" data-duration="401.82" data-track-index="1" data-layout-ignore><div class="w" id="hud-w">
+    <div id="hud-all" class="clip blk" data-start="19.99" data-duration="412.76" data-track-index="1" data-layout-ignore><div class="w" id="hud-w">
       <img src="assets/logos/oraculo-horizontal-escuro.svg" alt="" style="position:absolute;left:96px;top:54px;height:40px;width:auto">
       <div style="position:absolute;left:96px;right:96px;top:996px;display:flex;gap:18px"><div style="flex:1"><div style="height:2px;background:#282828;position:relative"><div id="hud-f0" style="position:absolute;inset:0;background:#D9BC75"></div></div><div id="hud-l0" class="mono" style="font-size:18px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#A1A1A1">01 · A história</div></div><div style="flex:1"><div style="height:2px;background:#282828;position:relative"><div id="hud-f1" style="position:absolute;inset:0;background:#D9BC75"></div></div><div id="hud-l1" class="mono" style="font-size:18px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#A1A1A1">02 · A regra</div></div><div style="flex:1"><div style="height:2px;background:#282828;position:relative"><div id="hud-f2" style="position:absolute;inset:0;background:#D9BC75"></div></div><div id="hud-l2" class="mono" style="font-size:18px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#A1A1A1">03 · O bolão</div></div><div style="flex:1"><div style="height:2px;background:#282828;position:relative"><div id="hud-f3" style="position:absolute;inset:0;background:#D9BC75"></div></div><div id="hud-l3" class="mono" style="font-size:18px;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:#A1A1A1">04 · A escolha</div></div></div>
     </div></div>
@@ -40,20 +40,20 @@
   <script>
     (function(){
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#hud-w",{opacity:0},{opacity:1,duration:0.6},21.14);
-        tl.fromTo("#hud-f0",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:107.14,ease:"none"},21.14);
-    tl.fromTo("#hud-l0",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},21.14);
-    tl.to("#hud-l0",{color:"#A1A1A1",duration:0.4},128.28);
-    tl.fromTo("#hud-f1",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:31.33,ease:"none"},128.28);
-    tl.fromTo("#hud-l1",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},128.28);
-    tl.to("#hud-l1",{color:"#A1A1A1",duration:0.4},159.61);
-    tl.fromTo("#hud-f2",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:144.07,ease:"none"},159.61);
-    tl.fromTo("#hud-l2",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},159.61);
-    tl.to("#hud-l2",{color:"#A1A1A1",duration:0.4},303.68);
-    tl.fromTo("#hud-f3",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:119.28,ease:"none"},303.68);
-    tl.fromTo("#hud-l3",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},303.68);
-    tl.to("#hud-w",{opacity:0,duration:0.4},422.51);
-    tl.set({}, {}, 430.93);
+    tl.fromTo("#hud-w",{opacity:0},{opacity:1,duration:0.6},19.99);
+        tl.fromTo("#hud-f0",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:104.64,ease:"none"},19.99);
+    tl.fromTo("#hud-l0",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},19.99);
+    tl.to("#hud-l0",{color:"#A1A1A1",duration:0.4},124.63);
+    tl.fromTo("#hud-f1",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:33.43,ease:"none"},124.63);
+    tl.fromTo("#hud-l1",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},124.63);
+    tl.to("#hud-l1",{color:"#A1A1A1",duration:0.4},158.06);
+    tl.fromTo("#hud-f2",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:152.27,ease:"none"},158.06);
+    tl.fromTo("#hud-l2",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},158.06);
+    tl.to("#hud-l2",{color:"#A1A1A1",duration:0.4},310.33);
+    tl.fromTo("#hud-f3",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:122.42,ease:"none"},310.33);
+    tl.fromTo("#hud-l3",{color:"#A1A1A1"},{color:"#D9BC75",duration:0.4},310.33);
+    tl.to("#hud-w",{opacity:0,duration:0.4},432.30);
+    tl.set({}, {}, 440.28);
     window.__timelines["hud"] = tl;
     })();
   </script>
