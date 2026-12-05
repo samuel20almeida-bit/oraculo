@@ -1,6 +1,6 @@
 # ORÁCULO · VSL de venda (HyperFrames)
 
-Vídeo montado a partir de `../vsl/VSL-UNIFICADA.md`, com narração feminina sintética (voz Thalita, Microsoft, via `build/gen_edge.py`; rode `EDGE=1 python3 build/tts.py`).
+Vídeo montado a partir de `../vsl/VSL-UNIFICADA.md`, com narração feminina sintética (voz Amanda Kelly, ElevenLabs, áudios em `assets/voice/el/`, fora do git; rode `EL=1 python3 build/tts.py`. A versão com a voz Thalita está em `renders/oraculo-vsl-venda-thalita.mp4`).
 
 ## Como refazer
 
