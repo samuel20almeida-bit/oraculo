@@ -1,6 +1,6 @@
 # ORÁCULO · VSL de venda · transcrição completa
 
-Duração: 7:20,30 · narração feminina sintética (voz Amanda Kelly, ElevenLabs).
+Duração: 7:20,40 · narração feminina sintética (voz Amanda Kelly, ElevenLabs).
 
 Os tempos indicam o início de cada fala no vídeo. O texto está na grafia normal; na narração, alguns nomes e números foram escritos como se pronunciam.
 
@@ -156,32 +156,32 @@ Os tempos indicam o início de cada fala no vídeo. O texto está na grafia norm
 
 **6:08,74** Quarenta e sete reais. Uma vez. Sem assinatura.
 
-**6:12,66** Dividido no bolão, sai mais barato que uma aposta.
+**6:12,74** Dividido no bolão, sai mais barato que uma aposta.
 
-**6:16,11** O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.
+**6:16,19** O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.
 
-## Mega da Virada · 6:23,13
+## Mega da Virada · 6:23,22
 
-**6:23,48** E tem um motivo pra montar o seu bolão agora, e não depois.
+**6:23,57** E tem um motivo pra montar o seu bolão agora, e não depois.
 
-**6:27,22** A Mega da Virada é no dia trinta e um de dezembro. É o maior prêmio do ano, e é a época em que todo mundo monta bolão: no trabalho, na família, entre amigos.
+**6:27,31** A Mega da Virada é no dia trinta e um de dezembro. É o maior prêmio do ano, e é a época em que todo mundo monta bolão: no trabalho, na família, entre amigos.
 
-**6:38,40** Juntar o grupo, recolher as cotas e registrar tudo leva dias.
+**6:38,49** Juntar o grupo, recolher as cotas e registrar tudo leva dias.
 
-**6:42,89** Quem deixa pra última semana monta bolão na pressa, do jeito do caderninho, com jogo repetido e sem saber quem pagou.
+**6:42,98** Quem deixa pra última semana monta bolão na pressa, do jeito do caderninho, com jogo repetido e sem saber quem pagou.
 
-## Fechamento · 6:50,47
+## Fechamento · 6:50,56
 
-**6:50,82** Então você tem duas escolhas.
+**6:50,91** Então você tem duas escolhas.
 
-**6:52,94** Continuar pagando quem promete adivinhar, jogando com uma chance por vez.
+**6:53,02** Continuar pagando quem promete adivinhar, jogando com uma chance por vez.
 
-**6:58,06** Ou entrar na Mega da Virada com dez vezes mais.
+**6:58,15** Ou entrar na Mega da Virada com dez vezes mais.
 
-**7:01,93** Cada sorteio que você joga sozinho é um sorteio com uma chance só.
+**7:02,02** Cada sorteio que você joga sozinho é um sorteio com uma chance só.
 
-**7:06,34** O botão está aqui embaixo. Monta o seu bolão hoje, e chega na Mega da Virada com mais caixas abertas.
+**7:06,43** O botão está aqui embaixo. Monta o seu bolão hoje, e chega na Mega da Virada com mais caixas abertas.
 
-**7:13,35** ORÁCULO.
+**7:13,44** ORÁCULO.
 
-**7:14,53** Mais jogos. Mais chances. Nenhum repetido.
+**7:14,62** Mais jogos. Mais chances. Nenhum repetido.
