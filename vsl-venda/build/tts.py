@@ -23,7 +23,8 @@ for aid, title, lines in ATOS:
         p = os.path.join(V, f"{lid}.wav"); h = hashlib.md5((text + VOICE + SPEED).encode()).hexdigest()
         if cache.get(lid) != h or not os.path.exists(p):
             raw = p + ".raw.wav"
-            if EL: shutil.copy(os.path.join(V, "el", f"{lid}.wav"), raw)
+            if EL:
+                import shutil; shutil.copy(os.path.join(V, "el", f"{lid}.wav"), raw)
             elif EDGE:
                 import shutil; shutil.copy(os.path.join(V, "edge", f"{lid}.mp3"), raw)
             elif QWEN:
