@@ -7,7 +7,8 @@ V = os.path.join(ROOT, "assets", "voice"); os.makedirs(V, exist_ok=True)
 CLI = os.environ.get("HF_CLI", "/home/user/heygen-com/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs")
 QWEN = os.environ.get("QWEN") == "1"
 EDGE = os.environ.get("EDGE") == "1"
-VOICE, SPEED, LEAD = ("thalita-edge" if EDGE else "qwen3-design-0" if QWEN else "pf_dora"), "1.0", 0.35
+EL = os.environ.get("EL") == "1"
+VOICE, SPEED, LEAD = ("amanda-kelly-el" if EL else "thalita-edge" if EDGE else "qwen3-design-0" if QWEN else "pf_dora"), "1.0", 0.35
 LEADS = {"a1": 1.7}
 cache_p = os.path.join(V, "cache.json")
 cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
@@ -22,7 +23,8 @@ for aid, title, lines in ATOS:
         p = os.path.join(V, f"{lid}.wav"); h = hashlib.md5((text + VOICE + SPEED).encode()).hexdigest()
         if cache.get(lid) != h or not os.path.exists(p):
             raw = p + ".raw.wav"
-            if EDGE:
+            if EL: shutil.copy(os.path.join(V, "el", f"{lid}.wav"), raw)
+            elif EDGE:
                 import shutil; shutil.copy(os.path.join(V, "edge", f"{lid}.mp3"), raw)
             elif QWEN:
                 import shutil; shutil.copy(os.path.join(V, "qwen", f"{lid}.wav"), raw)
