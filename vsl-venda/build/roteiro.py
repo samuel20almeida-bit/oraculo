@@ -93,7 +93,7 @@ ATOS = [
   ("f4", "Não custa milhões.", 0.3),
   ("f5", "Não custa milhares.", 0.3),
   ("f6", "Nem centenas.", 0.7),
-  ("f7", "Vinte e nove e noventa. Uma vez. Sem assinatura.", 0.3),
+  ("f7", "Quarenta e sete reais. Uma vez. Sem assinatura.", 0.3),
   ("f8", "Dividido no bolão, sai mais barato que uma aposta.", 0.5),
   ("f9", "O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.", 0.9),
  ]),

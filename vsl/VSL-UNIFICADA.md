@@ -124,7 +124,7 @@ Use só se tudo for verdade, com print real.
 | [REUSO] 2016 · 2022 · 2023 · 2024, rápido | > Aquelas inteligências artificiais do começo do vídeo custaram milhões pra ser feitas. |
 | [ROSTO] | > Pra colocar mais chances do seu lado, você não precisa de nada disso. |
 | [REUSO, texto ajustado] "Milhões", "Milhares", "Centenas" sendo riscados | > Não custa milhões. Não custa milhares. Nem centenas. |
-| [REUSO, preço trocado] "R$ 29,90" | > Vinte e nove e noventa. Uma vez. Sem assinatura. Dividido no bolão, sai mais barato que uma aposta. |
+| [REUSO, preço trocado] "R$ 47,00" | > Quarenta e sete reais. Uma vez. Sem assinatura. Dividido no bolão, sai mais barato que uma aposta. |
 | [REUSO] selo "7 dias" | > O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo. |
 
 ## 13. Por que agora: a Mega da Virada (8:05–8:30)
@@ -133,7 +133,7 @@ Use só se tudo for verdade, com print real.
 |---|---|
 | [NOVA] calendário de dezembro com o dia 31 marcado em dourado | > E tem um motivo pra montar o seu bolão agora, e não depois. A Mega da Virada é no dia 31 de dezembro. É o maior prêmio do ano, e é a época em que todo mundo monta bolão: no trabalho, na família, entre amigos. |
 | [NOVA] contagem de dias até o encerramento das apostas | > As apostas fecham [DADO REAL: dia e hora do encerramento das apostas da Mega da Virada]. E juntar o grupo, recolher as cotas e registrar tudo leva dias. Quem deixa pra última semana monta bolão na pressa, do jeito do caderninho, com jogo repetido e sem saber quem pagou. |
-| [NOVA, só se for verdade] texto com o preço e a data | > [DADO REAL, use só se for verdade: O preço de vinte e nove e noventa vale até ___. Depois disso, o acesso passa a custar ___.] |
+| [NOVA, só se for verdade] texto com o preço e a data | > [DADO REAL, use só se for verdade: O preço de quarenta e sete reais vale até ___. Depois disso, o acesso passa a custar ___.] |
 
 ## 14. Fechamento (8:30–8:50)
 
@@ -143,7 +143,7 @@ Use só se tudo for verdade, com print real.
 | [ROSTO] | > Cada sorteio que você joga sozinho é um sorteio com uma chance só. O botão está aqui embaixo. Monta o seu bolão hoje, e chega na Mega da Virada com mais caixas abertas. |
 | [REUSO] logo, com tagline nova | > Oráculo. Mais jogos. Mais chances. Nenhum repetido. |
 
-Botão: **Quero mais chances no meu bolão · R$ 29,90**. Microcopy: "Pagamento único. Nunca pedimos Pix por WhatsApp."
+Botão: **Quero mais chances no meu bolão · R$ 47,00**. Microcopy: "Pagamento único. Nunca pedimos Pix por WhatsApp."
 
 Se esta versão for usada dentro do filme, mantenha a marca fixa "Material de cena · filme A Revolução Laplace" no canto superior direito.
 
@@ -166,7 +166,7 @@ Abre pela história. Só pode ser usado se o acerto for real.
 ## Dados a preencher ou confirmar
 
 - **Encerramento das apostas da Mega da Virada:** dia e hora oficiais, na página da Caixa.
-- **Prazo do preço (bloco 13):** só entra se o preço de R$ 29,90 realmente mudar numa data definida. Se não mudar, a linha sai, e a urgência fica só com a Mega da Virada.
+- **Prazo do preço (bloco 13):** só entra se o preço de R$ 47,00 realmente mudar numa data definida. Se não mudar, a linha sai, e a urgência fica só com a Mega da Virada.
 - **Depois de 31 de dezembro:** o bloco 13 perde o sentido. Troque por outro motivo real para agir agora, ou deixe só a frase "cada sorteio que você joga sozinho é um sorteio com uma chance só".
 
 - **História do narrador:** anos jogando, o método que comprou e quanto pagou.
@@ -181,7 +181,7 @@ Abre pela história. Só pode ser usado se o acerto for real.
 
 1. **Os três ganchos do bloco 1:** a métrica é a retenção em 30 segundos.
 2. **Com o gancho vencedor, o tamanho do bloco 4 (IA):** quatro exemplos contra dois. A métrica é a retenção no minuto 3.
-3. **O texto do botão:** "Quero mais chances no meu bolão" contra "Montar meu bolão por R$ 29,90". A métrica é a taxa de clique no botão.
+3. **O texto do botão:** "Quero mais chances no meu bolão" contra "Montar meu bolão por R$ 47,00". A métrica é a taxa de clique no botão.
 
 ## Fontes dos casos citados
 

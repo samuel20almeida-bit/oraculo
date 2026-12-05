@@ -88,7 +88,7 @@ f3	Pra colocar mais chances do seu lado, você não precisa de nada disso.
 f4	Não custa milhões.
 f5	Não custa milhares.
 f6	Nem centenas.
-f7	Vinte e nove e noventa. Uma vez. Sem assinatura.
+f7	Quarenta e sete reais. Uma vez. Sem assinatura.
 f8	Dividido no bolão, sai mais barato que uma aposta.
 f9	O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.
 

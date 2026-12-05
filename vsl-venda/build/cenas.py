@@ -267,7 +267,7 @@ def a11():
         s.to(f"#{w}", S(k) + 0.8, {"opacity": 0.3}, 0.3)
     s.fx(f"#{pr}", S("f7") - 0.05, {"opacity": 0, "scale": 0.8, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.6, "power3.out")
     s.clip("price", t0, S("f9") - 0.15, f'<div class="glow" style="top:300px"></div><div class="ctr" style="gap:34px"><div style="display:flex;gap:70px">{anc}</div>'
-           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 29<span style="font-size:120px">,90</span></div>'
+           f'<div id="{pr}" class="o0" style="font-size:230px;line-height:1;letter-spacing:-0.03em;white-space:nowrap">R$ 47<span style="font-size:120px">,00</span></div>'
            f'{s.show("Uma vez · sem assinatura", S("f7") + 1.2, "src")}{s.line("f8", "Dividido no bolão, *sai mais barato que uma aposta.*", "t-md")}</div>')
     t0 = S("f9") - 0.12; ring = s.uid("rg")
     s.fx(f"#{ring}", t0 + 0.1, {"opacity": 0, "scale": 0.7, "rotation": -30}, {"opacity": 1, "scale": 1, "rotation": 0}, 0.8, "back.out(1.6)")
@@ -319,7 +319,7 @@ def a13():
     t0 = S("z4") - 0.2; bt = s.uid("bt")
     s.fx(f"#{bt}", S("z5") + 0.3, {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, 0.5, "power3.out")
     s.clip("cta", t0, S("z6") - 0.3, f'<div class="ctr" style="gap:40px">{s.line("z4", "Cada sorteio que você joga sozinho *é um sorteio com uma chance só.*", "t-md")}'
-           f'<div id="{bt}" class="o0" style="padding:32px 60px;border-radius:14px;background:#F4F2EA;color:#111;font-size:44px;font-weight:600">Quero mais chances no meu bolão · R$ 29,90</div>'
+           f'<div id="{bt}" class="o0" style="padding:32px 60px;border-radius:14px;background:#F4F2EA;color:#111;font-size:44px;font-weight:600">Quero mais chances no meu bolão · R$ 47,00</div>'
            f'{s.line("z5", "Monte o seu bolão hoje.", "t-sm")}{s.show("Pagamento único · Nunca pedimos Pix por WhatsApp", S("z5") + 1.0, "src")}</div>')
     t0 = S("z6") - 0.25; lg = s.uid("lg")
     s.fx(f"#{lg}", t0 + 0.1, {"opacity": 0, "scale": 0.9, "filter": "blur(12px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.9, "power3.out")

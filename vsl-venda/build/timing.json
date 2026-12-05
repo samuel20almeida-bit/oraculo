@@ -432,7 +432,7 @@
    "id": "a11",
    "title": "Oferta",
    "start": 339.89,
-   "dur": 43.24,
+   "dur": 43.33,
    "lines": [
     {
      "id": "f1",
@@ -472,28 +472,28 @@
     },
     {
      "id": "f7",
-     "text": "Vinte e nove e noventa. Uma vez. Sem assinatura.",
+     "text": "Quarenta e sete reais. Uma vez. Sem assinatura.",
      "s": 28.848,
-     "e": 32.468
+     "e": 32.551
     },
     {
      "id": "f8",
      "text": "Dividido no bolão, sai mais barato que uma aposta.",
-     "s": 32.768,
-     "e": 35.715
+     "s": 32.851,
+     "e": 35.798
     },
     {
      "id": "f9",
      "text": "O acesso chega na hora. E você tem sete dias pra testar. Se não fizer sentido, eu devolvo tudo.",
-     "s": 36.215,
-     "e": 42.342
+     "s": 36.298,
+     "e": 42.425
     }
    ]
   },
   {
    "id": "a12",
    "title": "Mega da Virada",
-   "start": 383.13,
+   "start": 383.22,
    "dur": 27.34,
    "lines": [
     {
@@ -525,7 +525,7 @@
   {
    "id": "a13",
    "title": "Fechamento",
-   "start": 410.47,
+   "start": 410.56,
    "dur": 29.81,
    "lines": [
     {
@@ -573,5 +573,5 @@
    ]
   }
  ],
- "total": 440.28
+ "total": 440.37
 }

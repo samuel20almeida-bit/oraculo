@@ -154,7 +154,7 @@ Os tempos indicam o início de cada fala no vídeo. O texto está na grafia norm
 
 **6:06,91** Nem centenas.
 
-**6:08,74** Vinte e nove e noventa. Uma vez. Sem assinatura.
+**6:08,74** Quarenta e sete reais. Uma vez. Sem assinatura.
 
 **6:12,66** Dividido no bolão, sai mais barato que uma aposta.
 
