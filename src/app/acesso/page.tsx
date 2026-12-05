@@ -1,4 +1,4 @@
-import { assistantOnSale, billingEnabled } from "@/server/billing";
+import { assistantOnSale, billingEnabled, protocoloBumpOnSale } from "@/server/billing";
 import { getPageContent } from "@/server/content";
 import { getDb } from "@/server/db";
 import { Checkout, type CheckoutState } from "./Checkout";
@@ -23,7 +23,7 @@ export default async function AcessoPage({ searchParams }: { searchParams: Promi
   const content = await getPageContent(await getDb());
   // Com a venda ligada, a tela é a compra de verdade. O modo de gravação mantém o adereço de cena.
   if (billingEnabled() && !recording) {
-    return <Compra price="R$ 47,00" label="Acesso ao aplicativo ORÁCULO" items={INCLUDED} assistant={assistantOnSale()} ended={sp.encerrado === "1"} canceled={sp.cancelado === "1"} />;
+    return <Compra price="R$ 47,00" label="Acesso ao aplicativo ORÁCULO" items={INCLUDED} assistant={assistantOnSale()} protocolo={protocoloBumpOnSale()} ended={sp.encerrado === "1"} canceled={sp.cancelado === "1"} />;
   }
   const initial = recording && STATES.includes(sp.estado as CheckoutState) ? (sp.estado as CheckoutState) : "resumo";
   return <Checkout recording={recording} initial={initial} character={content.personagem} price={content.acesso.price} cardLabel={content.acesso.cardLabel} text={content.telaAcesso} />;

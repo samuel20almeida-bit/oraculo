@@ -22,12 +22,14 @@ export interface User {
   budget_block: boolean;
   /** Comprou o Assistente (junto com o acesso ou depois). */
   assistant: boolean;
+  protocolo: boolean;
+  sala: "nenhuma" | "virada" | "todas";
   /** Etapas dos primeiros passos já vistas (ver `server/tour`). */
   tour: string[];
   created_at: Date;
 }
 
-const USER_COLUMNS = `id, email, name, access_status, default_environment, play_sequence, reduce_motion, sound, haptics, remind_email, monthly_budget_cents, budget_block, tour, assistant, created_at`;
+const USER_COLUMNS = `id, email, name, access_status, default_environment, play_sequence, reduce_motion, sound, haptics, remind_email, monthly_budget_cents, budget_block, tour, assistant, protocolo, sala, created_at`;
 
 function scrypt(password: string, salt: Buffer): Promise<Buffer> {
   return new Promise((resolve, reject) =>

@@ -35,7 +35,7 @@ export default function PrivacidadePage() {
           <p className="mt-3">
             Você pode desistir em até 7 dias depois da compra e receber o valor integral de volta, como prevê o Código de
             Defesa do Consumidor para compras feitas pela internet. {process.env.ORACULO_SUPPORT_EMAIL ? `Para pedir, escreva para ${process.env.ORACULO_SUPPORT_EMAIL}.` : "Para pedir, use o contato indicado no comprovante do pagamento."}
-            Feito o reembolso, o acesso da conta é encerrado.
+            Feito o reembolso, o acesso da conta é encerrado. Itens comprados à parte (Assistente, Protocolo do Ganhador e Noite do Sorteio) têm o mesmo prazo; o reembolso de um deles retira só aquele item.
           </p>
           <p className="mt-3">
             O ORÁCULO não prevê sorteios nem aumenta a chance de ganhar. Loterias são jogos de azar: jogue só o que pode perder.

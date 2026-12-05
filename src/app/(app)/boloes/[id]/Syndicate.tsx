@@ -1,6 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const noSubscribe = () => () => undefined;
 import { BetForm } from "@/components/bets/BetForm";
 import { splitByQuotas } from "@/core/bets";
 import type { Modality } from "@/core/modalities";
@@ -173,5 +175,26 @@ export function DeleteSyndicate({ id, name }: { id: string; name: string }) {
       }}>
       Apagar bolão
     </button>
+  );
+}
+
+/** Atalhos da Noite do Sorteio: abrir a sala, chamar o grupo e ensaiar com o último concurso. */
+export function NightLinks({ token, name, drawDate }: { token: string; name: string; drawDate: string }) {
+  const path = `/bolao/${token}/noite`;
+  const origin = useSyncExternalStore(noSubscribe, () => window.location.origin, () => null);
+  const url = origin ? `${origin}${path}` : null;
+  return (
+    <div className="space-y-2">
+      {url && (
+        <a className="btn btn-primary w-full" target="_blank" rel="noopener noreferrer" data-noite-chamar
+          href={`https://wa.me/?text=${encodeURIComponent(`Pessoal, no sorteio de ${drawDate} vamos acompanhar juntos os jogos do bolão “${name}”. É só abrir este link depois do sorteio:\n${url}`)}`}>
+          Mandar a sala no grupo
+        </a>
+      )}
+      <div className="flex flex-wrap gap-x-5">
+        <a className={link + " inline-flex items-center"} href={path} data-noite-abrir>Abrir a sala</a>
+        <a className={link + " inline-flex items-center"} href={`${path}?ensaio=1`} data-noite-ensaiar>Ensaiar com o último concurso</a>
+      </div>
+    </div>
   );
 }

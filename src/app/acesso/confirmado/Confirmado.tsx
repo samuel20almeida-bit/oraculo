@@ -10,7 +10,9 @@ type Status = "desconhecida" | "pendente" | "pago" | "usada" | "reembolsado";
 /** Enquanto o aviso da Stripe não chega, consulta a situação a cada 3 segundos (por até 2 minutos). */
 const POLL_MS = 3000, POLL_MAX = 40;
 
-export function Confirmado({ sessionId, initial, email: initialEmail }: { sessionId: string | null; initial: Status; email: string }) {
+const EXTRA_NAMES: Record<string, string> = { protocolo: "Protocolo do Ganhador", sala: "Noite do Sorteio", virada: "Noite do Sorteio, só a Virada" };
+
+export function Confirmado({ sessionId, initial, email: initialEmail, extras = [] }: { sessionId: string | null; initial: Status; email: string; extras?: string[] }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>(initial);
   const [tries, setTries] = useState(0);
@@ -27,11 +29,13 @@ export function Confirmado({ sessionId, initial, email: initialEmail }: { sessio
         const res = await api<{ status: Status; email: string }>(`/api/checkout/status${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ""}`);
         if (res.email) setEmail(res.email);
         setStatus(res.status);
+        // Pagamento confirmado durante a espera: a página decide de novo o que mostrar.
+        if (res.status === "pago") router.refresh();
       } catch { /* tenta de novo na próxima volta */ }
       setTries((n) => n + 1);
     }, POLL_MS);
     return () => clearTimeout(t);
-  }, [status, tries, sessionId]);
+  }, [status, tries, sessionId, router]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,6 +57,7 @@ export function Confirmado({ sessionId, initial, email: initialEmail }: { sessio
         <p className="confirm">Pagamento confirmado</p>
         <h1 className="mt-5 text-3xl font-light">Crie sua conta</h1>
         <p className="mt-2 text-mute">É com ela que você entra no aplicativo.</p>
+        {extras.length > 0 && <p className="mt-2 text-mute" data-extras>Incluído na sua compra: {extras.map((e) => EXTRA_NAMES[e] ?? e).join(", ")}.</p>}
         <form onSubmit={submit} className="mt-7 space-y-4" aria-label="Criar conta">
           <div>
             <label className="label" htmlFor="name">Nome</label>

@@ -48,7 +48,9 @@ export default async function ContaPage() {
         </div>
       </section>
 
-      <div className="flex gap-6">
+      <div className="flex flex-wrap gap-x-6">
+        <Link href="/protocolo" className="inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Protocolo do Ganhador</Link>
+        <Link href="/noite" className="inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Noite do Sorteio</Link>
         <Link href="/?tutorial=1" className="inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Rever a apresentação</Link>
         <Link href="/sobre" className="inline-flex min-h-11 items-center text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Sobre</Link>
       </div>

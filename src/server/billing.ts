@@ -37,13 +37,60 @@ export function assistantLinks(): AssistantSale | null {
 /** O Assistente só é oferecido quando também está funcionando (chave da API presente): ninguém paga por algo desligado. */
 export const assistantOnSale = () => Boolean(process.env.ANTHROPIC_API_KEY) && assistantLinks() !== null;
 
+/**
+ * Extras vendidos à parte, cada um com o seu link de pagamento:
+ *  · Protocolo do Ganhador: item opcional na compra do acesso (`protocoloBump`) ou avulso (`protocolo`);
+ *  · Noite do Sorteio: todos os sorteios (`sala`) ou só a Mega da Virada (`virada`).
+ * Vêm de `STRIPE_EXTRA_LINKS`, um JSON `{ "sala": { "url": "…", "id": "plink_…" }, … }`.
+ */
+export const EXTRA_KINDS = ["protocolo", "sala", "virada"] as const;
+export type ExtraKind = (typeof EXTRA_KINDS)[number];
+export const EXTRA_PRICE_CENTS: Record<ExtraKind, number> = { protocolo: 990, sala: 3700, virada: 1490 };
+/** A Mega da Virada é sorteada sempre em 31 de dezembro. */
+export const VIRADA_DATE = "2026-12-31";
+
+interface LinkRef { url: string; id: string }
+type ExtraLinks = Partial<Record<ExtraKind | "protocoloBump", LinkRef>>;
+
+export function extraLinks(): ExtraLinks {
+  if (!billingEnabled()) return {};
+  let raw: unknown;
+  try { raw = JSON.parse(process.env.STRIPE_EXTRA_LINKS || "{}"); } catch { return {}; }
+  const out: ExtraLinks = {};
+  for (const k of [...EXTRA_KINDS, "protocoloBump"] as const) {
+    const v = (raw as Record<string, { url?: unknown; id?: unknown } | undefined> | null)?.[k];
+    if (v && typeof v.url === "string" && /^https:\/\//.test(v.url) && typeof v.id === "string" && v.id) out[k] = { url: v.url, id: v.id };
+  }
+  return out;
+}
+
+/** O extra está à venda agora? O passe da Virada deixa de ser vendido depois do sorteio. */
+export function extraOnSale(kind: ExtraKind, today: string): boolean {
+  return Boolean(extraLinks()[kind]) && (kind !== "virada" || today <= VIRADA_DATE);
+}
+export const protocoloBumpOnSale = () => Boolean(extraLinks().protocoloBump);
+
+/** Página de pagamento de um extra. A referência é a conta (`u-…`) ou, antes do cadastro, a da compra do acesso. */
+export function extraCheckoutUrl(kind: ExtraKind, reference: string): string | null {
+  const link = extraLinks()[kind];
+  if (!link) return null;
+  const url = new URL(link.url);
+  url.searchParams.set("client_reference_id", reference);
+  url.searchParams.set("locale", "pt-BR");
+  return url.toString();
+}
+export const userReference = (userId: string) => `u-${userId}`;
+
 /** Links cujas sessões o webhook aceita. */
-export interface Links { access: string[]; assistant: string | null }
+export interface Links { access: string[]; assistant: string | null; protocoloBump?: string | null; extras?: Record<string, ExtraKind> }
 export function acceptedLinks(): Links | null {
   const cfg = billingConfig();
   if (!cfg) return null;
-  const a = assistantLinks();
-  return { access: a ? [cfg.linkId, a.bumpId] : [cfg.linkId], assistant: a?.addonId ?? null };
+  const a = assistantLinks(), x = extraLinks();
+  const access = [cfg.linkId, ...(a ? [a.bumpId] : []), ...(x.protocoloBump ? [x.protocoloBump.id] : [])];
+  const extras: Record<string, ExtraKind> = {};
+  for (const k of EXTRA_KINDS) if (x[k]) extras[x[k].id] = k;
+  return { access, assistant: a?.addonId ?? null, protocoloBump: x.protocoloBump?.id ?? null, extras };
 }
 
 /** Página de pagamento do Assistente para quem já tem conta; a referência leva o id da conta. */
@@ -64,7 +111,8 @@ const validRef = (ref: string | undefined | null): ref is string => typeof ref =
 export function checkoutUrl(ref: string): string | null {
   const cfg = billingConfig();
   if (!cfg) return null;
-  const url = new URL(assistantOnSale() ? assistantLinks()!.bumpUrl : cfg.linkUrl);
+  // Um item opcional por vez na página de pagamento: o Protocolo tem a vez; o Assistente fica para dentro da conta.
+  const url = new URL(extraLinks().protocoloBump?.url ?? (assistantOnSale() ? assistantLinks()!.bumpUrl : cfg.linkUrl));
   url.searchParams.set("client_reference_id", ref);
   url.searchParams.set("locale", "pt-BR");
   return url.toString();
@@ -103,8 +151,9 @@ export async function handleStripeEvent(db: Db, event: StripeEvent, link: string
   const o = event.data?.object ?? {};
 
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    const addon = links.assistant !== null && o.payment_link === links.assistant;
-    if ((!addon && !links.access.includes(o.payment_link as string)) || o.mode !== "payment") return "ignorado";
+    const link = str(o.payment_link) ?? "";
+    const addon: "assistente" | ExtraKind | null = links.assistant !== null && link === links.assistant ? "assistente" : links.extras?.[link] ?? null;
+    if ((!addon && !links.access.includes(link)) || o.mode !== "payment") return "ignorado";
     const sessionId = str(o.id);
     const amount = Number(o.amount_total), currency = str(o.currency);
     if (!sessionId || !Number.isInteger(amount) || amount < 0 || currency !== "brl") return "ignorado";
@@ -113,36 +162,46 @@ export async function handleStripeEvent(db: Db, event: StripeEvent, link: string
     const details = (o.customer_details ?? {}) as { email?: unknown };
     const email = (str(details.email) ?? str(o.customer_email))?.trim().toLowerCase() ?? null;
 
-    // Assistente comprado de dentro da conta: a referência traz o id da conta; sem ela, vale o e-mail.
+    // Extra comprado à parte. A referência traz a conta (compra de dentro do aplicativo) ou a compra do
+    // acesso (oferta antes do cadastro); sem nenhuma das duas, vale o e-mail.
     if (addon) {
       const uid = /^u-([0-9a-f-]{36})$/i.exec(ref ?? "")?.[1] ?? null;
+      const refHash = validRef(ref) ? hashRef(ref) : null;
       const user = (await db.query<{ id: string }>(
-        `select id from users where id::text = $1 or ($1 is null and email = $2) limit 1`, [uid, email])).rows[0];
+        `select id from users where id::text = $1
+            or ($1 is null and $3::text is not null and id = (select user_id from purchases where kind = 'acesso' and ref_hash = $3 and user_id is not null limit 1))
+            or ($1 is null and $3::text is null and email = $2) limit 1`, [uid, email, refHash])).rows[0];
       await db.query(
-        `insert into purchases (stripe_session_id, payment_intent, email, amount_cents, currency, status, paid_at, user_id, kind, assistant)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, 'assistente', true)
+        `insert into purchases (stripe_session_id, payment_intent, ref_hash, email, amount_cents, currency, status, paid_at, user_id, kind, assistant)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
          on conflict (stripe_session_id) do update set
            payment_intent = coalesce(excluded.payment_intent, purchases.payment_intent),
+           user_id = coalesce(purchases.user_id, excluded.user_id),
            status = case when purchases.status = 'reembolsado' then purchases.status when excluded.status = 'pago' then 'pago' else purchases.status end,
            paid_at = coalesce(purchases.paid_at, excluded.paid_at)`,
-        [sessionId, str(o.payment_intent), email, amount, currency, paid ? "pago" : "pendente", paid ? now.toISOString() : null, user?.id ?? null]);
-      if (paid && user) await db.query(`update users set assistant = true where id = $1`, [user.id]);
+        [sessionId, str(o.payment_intent), refHash, email, amount, currency, paid ? "pago" : "pendente", paid ? now.toISOString() : null, user?.id ?? null, addon, addon === "assistente"]);
+      if (paid && user) {
+        if (addon === "assistente") await db.query(`update users set assistant = true where id = $1`, [user.id]);
+        else await syncExtras(db, user.id);
+      }
       return paid ? "pago" : "pendente";
     }
 
     // O item opcional não vem no aviso; o subtotal (antes de cupom) mostra se ele foi incluído.
     const subtotal = Number(o.amount_subtotal ?? o.amount_total);
-    const withAssistant = Number.isFinite(subtotal) && subtotal >= PRICE_CENTS + ASSISTANT_PRICE_CENTS;
+    const withProtocolo = Boolean(links.protocoloBump) && link === links.protocoloBump && Number.isFinite(subtotal) && subtotal >= PRICE_CENTS + EXTRA_PRICE_CENTS.protocolo;
+    const withAssistant = !withProtocolo && link !== links.protocoloBump && Number.isFinite(subtotal) && subtotal >= PRICE_CENTS + ASSISTANT_PRICE_CENTS;
     await db.query(
-      `insert into purchases (stripe_session_id, payment_intent, ref_hash, email, amount_cents, currency, status, paid_at, assistant)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      `insert into purchases (stripe_session_id, payment_intent, ref_hash, email, amount_cents, currency, status, paid_at, assistant, protocolo)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        on conflict (stripe_session_id) do update set
          assistant = purchases.assistant or excluded.assistant,
+         protocolo = purchases.protocolo or excluded.protocolo,
          payment_intent = coalesce(excluded.payment_intent, purchases.payment_intent),
          email = coalesce(excluded.email, purchases.email),
          status = case when purchases.status = 'reembolsado' then purchases.status when excluded.status = 'pago' then 'pago' else purchases.status end,
          paid_at = coalesce(purchases.paid_at, excluded.paid_at)`,
-      [sessionId, str(o.payment_intent), validRef(ref) ? hashRef(ref) : null, email, amount, currency, paid ? "pago" : "pendente", paid ? now.toISOString() : null, withAssistant]);
+      [sessionId, str(o.payment_intent), validRef(ref) ? hashRef(ref) : null, email, amount, currency, paid ? "pago" : "pendente", paid ? now.toISOString() : null, withAssistant, withProtocolo]);
     return paid ? "pago" : "pendente";
   }
 
@@ -157,6 +216,8 @@ export async function handleStripeEvent(db: Db, event: StripeEvent, link: string
       if (!r.user_id) continue;
       // Reembolso só do Assistente: a conta continua, sem ele.
       if (r.kind === "assistente") { await db.query(`update users set assistant = false where id = $1`, [r.user_id]); continue; }
+      // Reembolso de um extra: a conta continua, só com o que ainda está pago.
+      if (r.kind !== "acesso") { await syncExtras(db, r.user_id); continue; }
       await db.query(`update users set access_status = 'expirado' where id = $1`, [r.user_id]);
       await db.query(`delete from sessions where user_id = $1`, [r.user_id]);
     }
@@ -188,7 +249,35 @@ export async function purchaseForSignup(db: Db, by: { sessionId?: string | null;
 
 /** Liga a compra à conta. Falso se outra conta chegou antes. */
 export async function claimPurchase(db: Db, purchaseId: string, userId: string): Promise<boolean> {
-  const row = (await db.query<{ assistant: boolean }>(`update purchases set user_id = $2 where id = $1 and user_id is null and status = 'pago' returning assistant`, [purchaseId, userId])).rows[0];
-  if (row) await db.query(`update users set access_status = 'ativo', assistant = assistant or $2 where id = $1`, [userId, row.assistant]);
-  return Boolean(row);
+  const row = (await db.query<{ assistant: boolean; ref_hash: string | null; email: string | null }>(
+    `update purchases set user_id = $2 where id = $1 and user_id is null and status = 'pago' returning assistant, ref_hash, email`, [purchaseId, userId])).rows[0];
+  if (!row) return false;
+  // Extras comprados na oferta antes do cadastro (mesma referência ou mesmo e-mail) vêm junto.
+  const extras = (await db.query<{ kind: string }>(
+    `update purchases set user_id = $1 where kind <> 'acesso' and user_id is null and (ref_hash = $2 or email = $3) returning kind`, [userId, row.ref_hash, row.email])).rows;
+  await db.query(`update users set access_status = 'ativo', assistant = assistant or $2 where id = $1`,
+    [userId, row.assistant || extras.some((e) => e.kind === "assistente")]);
+  await syncExtras(db, userId);
+  return true;
 }
+
+/** Acerta os extras da conta pelo que ela tem pago: vale tanto para liberar quanto para retirar. */
+export async function syncExtras(db: Db, userId: string): Promise<void> {
+  await db.query(
+    `update users u set
+       protocolo = exists (select 1 from purchases p where p.user_id = u.id and p.status = 'pago' and (p.kind = 'protocolo' or (p.kind = 'acesso' and p.protocolo))),
+       sala = case when exists (select 1 from purchases p where p.user_id = u.id and p.status = 'pago' and p.kind = 'sala') then 'todas'
+                   when exists (select 1 from purchases p where p.user_id = u.id and p.status = 'pago' and p.kind = 'virada') then 'virada'
+                   else 'nenhuma' end
+     where u.id = $1`, [userId]);
+}
+
+/** Extras já comprados (pagos ou aguardando) na oferta que antecede o cadastro, pela referência do navegador. */
+export async function extrasForRef(db: Db, ref: string | null | undefined): Promise<ExtraKind[]> {
+  if (!validRef(ref)) return [];
+  const rows = (await db.query<{ kind: ExtraKind }>(
+    `select kind from purchases where ref_hash = $1 and kind in ('protocolo', 'sala', 'virada') and status <> 'reembolsado'`, [hashRef(ref)])).rows;
+  return rows.map((r) => r.kind);
+}
+
+export const isRef = validRef;

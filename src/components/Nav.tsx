@@ -10,9 +10,9 @@ const ICONS: Record<string, React.ReactNode> = {
 
 /** Três áreas. Laboratório e ajustes técnicos ficam dentro de Minha conta. */
 const NAV = [
-  { href: "/", key: "inicio", label: "Início", match: ["/simulacao", "/e-se", "/assistente", "/jogos", "/boloes", "/estatisticas"] },
+  { href: "/", key: "inicio", label: "Início", match: ["/simulacao", "/e-se", "/assistente", "/jogos", "/boloes", "/estatisticas", "/noite"] },
   { href: "/historico", key: "historico", label: "Histórico", match: ["/comparar"] },
-  { href: "/conta", key: "conta", label: "Minha conta", match: ["/laboratorio", "/sobre", "/painel"] },
+  { href: "/conta", key: "conta", label: "Minha conta", match: ["/laboratorio", "/sobre", "/painel", "/protocolo"] },
 ];
 
 function Icon({ name }: { name: string }) {

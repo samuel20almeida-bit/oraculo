@@ -10,6 +10,8 @@ import { POST as registerRoute } from "@/app/api/auth/register/route";
 import { POST as webhookRoute } from "@/app/api/stripe/webhook/route";
 import { requireUser } from "@/server/auth";
 import { assistantAllowed } from "@/server/assistant";
+import { extraCheckoutUrl, extraOnSale, extrasForRef, protocoloBumpOnSale, userReference, VIRADA_DATE } from "@/server/billing";
+import { salaAllowed } from "@/server/noite";
 import { acceptedLinks, assistantCheckoutUrl, assistantOnSale, billingEnabled, checkoutUrl, claimPurchase, findPurchase, handleStripeEvent, newRef, purchaseForSignup, REF_COOKIE, verifyStripeSignature } from "@/server/billing";
 import { createPgliteDb, migrate, type Db } from "@/server/db";
 
@@ -36,7 +38,7 @@ beforeAll(async () => {
   await migrate(db);
   (globalThis as unknown as { __oraculoDb: Promise<Db> }).__oraculoDb = Promise.resolve(db);
 });
-afterAll(() => { for (const k of ["STRIPE_PAYMENT_LINK_URL", "STRIPE_PAYMENT_LINK_ID", "STRIPE_WEBHOOK_SECRET", "STRIPE_BUMP_LINK_URL", "STRIPE_BUMP_LINK_ID", "STRIPE_ASSISTANT_LINK_URL", "STRIPE_ASSISTANT_LINK_ID", "ANTHROPIC_API_KEY"]) delete process.env[k]; });
+afterAll(() => { for (const k of ["STRIPE_PAYMENT_LINK_URL", "STRIPE_PAYMENT_LINK_ID", "STRIPE_WEBHOOK_SECRET", "STRIPE_BUMP_LINK_URL", "STRIPE_BUMP_LINK_ID", "STRIPE_ASSISTANT_LINK_URL", "STRIPE_ASSISTANT_LINK_ID", "ANTHROPIC_API_KEY", "STRIPE_EXTRA_LINKS"]) delete process.env[k]; });
 
 describe("assinatura do webhook", () => {
   it("aceita só o corpo exato, com o segredo certo e dentro de 5 minutos", () => {
@@ -170,7 +172,7 @@ describe("venda ligada", () => {
     expect(assistantOnSale()).toBe(true);
     expect(checkoutUrl(newRef())).toContain("buy.stripe.com/bump");
     const links = acceptedLinks()!;
-    expect(links).toEqual({ access: [LINK, "plink_bump"], assistant: "plink_assistente" });
+    expect(links).toEqual({ access: [LINK, "plink_bump"], assistant: "plink_assistente", protocoloBump: null, extras: {} });
 
     // Sem o item opcional: conta sem Assistente.
     await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_bump", amount_subtotal: 4700, customer_details: { email: "sem@teste.dev" } })), links);
@@ -194,5 +196,58 @@ describe("venda ligada", () => {
     await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_bump", amount_total: 0, amount_subtotal: 6690, payment_status: "no_payment_required", payment_intent: null, customer_details: { email: "com@teste.dev" } })), links);
     expect((await signup({ email: "com@teste.dev" })).status).toBe(200);
     expect((await requireUser()).assistant).toBe(true);
+  });
+
+  it("Extras: Protocolo marcado na compra, sala comprada antes do cadastro, passe da Virada de dentro da conta e reembolso de cada um", async () => {
+    jar.clear();
+    expect([protocoloBumpOnSale(), extraOnSale("sala", "2026-12-05")]).toEqual([false, false]);
+    process.env.STRIPE_EXTRA_LINKS = JSON.stringify({
+      protocoloBump: { url: "https://buy.stripe.com/pbump", id: "plink_pbump" }, protocolo: { url: "https://buy.stripe.com/protocolo", id: "plink_protocolo" },
+      sala: { url: "https://buy.stripe.com/sala", id: "plink_sala" }, virada: { url: "https://buy.stripe.com/virada", id: "plink_virada" },
+    });
+    const links = acceptedLinks()!;
+    expect(links.access).toContain("plink_pbump");
+    expect(links.extras).toEqual({ plink_protocolo: "protocolo", plink_sala: "sala", plink_virada: "virada" });
+    // O Protocolo tem a vez na página de pagamento; o passe da Virada sai de venda depois do sorteio.
+    const ref = newRef();
+    expect(checkoutUrl(ref)).toContain("buy.stripe.com/pbump");
+    expect([extraOnSale("virada", VIRADA_DATE), extraOnSale("virada", "2027-01-01"), extraOnSale("sala", "2027-01-01")]).toEqual([true, false, true]);
+
+    // Acesso com o Protocolo marcado; na oferta seguinte, a sala, com a mesma referência do navegador.
+    jar.set(REF_COOKIE, ref);
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_pbump", amount_total: 5690, amount_subtotal: 5690, client_reference_id: ref, customer_details: { email: "kit@teste.dev" } })), links);
+    expect(extraCheckoutUrl("sala", ref)).toBe(`https://buy.stripe.com/sala?client_reference_id=${ref}&locale=pt-BR`);
+    expect(await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_sala", amount_total: 3700, payment_intent: "pi_sala", client_reference_id: ref, customer_details: { email: "cartao-de-outro@teste.dev" } })), links)).toBe("pago");
+    expect(await extrasForRef(db, ref)).toEqual(["sala"]);
+    // A sala sozinha não abre conta.
+    expect(await purchaseForSignup(db, { email: "cartao-de-outro@teste.dev" })).toBeNull();
+    expect((await signup({ email: "kit@teste.dev" })).status).toBe(200);
+    const kit = await requireUser();
+    expect([kit.protocolo, kit.sala, kit.assistant]).toEqual([true, "todas", false]);
+    expect(await salaAllowed(db, kit, { modalityId: "quina", drawDate: "2027-02-01" })).toBe(true);
+    // Reembolso só da sala: o resto continua.
+    expect(await handleStripeEvent(db, event("charge.refunded", { id: "ch_sala", payment_intent: "pi_sala", refunded: true }), links)).toBe("reembolsado");
+    const semSala = await requireUser();
+    expect([semSala.protocolo, semSala.sala, semSala.access_status]).toEqual([true, "nenhuma", "ativo"]);
+    expect(await salaAllowed(db, semSala, { modalityId: "mega-sena", drawDate: VIRADA_DATE })).toBe(false);
+
+    // Passe da Virada comprado de dentro da conta: vale só para a Mega-Sena de 31/12.
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_virada", amount_total: 1490, payment_intent: "pi_virada", client_reference_id: userReference(kit.id), customer_details: { email: "x@teste.dev" } })), links);
+    const virada = await requireUser();
+    expect(virada.sala).toBe("virada");
+    expect([await salaAllowed(db, virada, { modalityId: "mega-sena", drawDate: VIRADA_DATE }), await salaAllowed(db, virada, { modalityId: "mega-sena", drawDate: "2027-01-02" }), await salaAllowed(db, virada, { modalityId: "quina", drawDate: VIRADA_DATE })]).toEqual([true, false, false]);
+
+    // Sem o item opcional, a conta nasce sem o Protocolo; o avulso libera depois, e a sala paga depois do cadastro chega pela referência.
+    jar.clear();
+    const ref2 = newRef();
+    jar.set(REF_COOKIE, ref2);
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_pbump", amount_subtotal: 4700, client_reference_id: ref2, customer_details: { email: "simples@teste.dev" } })), links);
+    expect((await signup({ email: "simples@teste.dev" })).status).toBe(200);
+    const simples = await requireUser();
+    expect([simples.protocolo, simples.sala]).toEqual([false, "nenhuma"]);
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_protocolo", amount_total: 990, client_reference_id: userReference(simples.id) })), links);
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_sala", amount_total: 3700, client_reference_id: ref2, customer_details: { email: "z@teste.dev" } })), links);
+    const depois = await requireUser();
+    expect([depois.protocolo, depois.sala]).toEqual([true, "todas"]);
   });
 });

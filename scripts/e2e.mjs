@@ -475,6 +475,26 @@ try {
   assert.match(sheet, /Carlos pagou 2 cota\(s\)\./);
   assert.equal(await g.locator("button").count(), 0, "a consulta não tem nenhum botão");
   await shot(g, "19-bolao-consulta");
+  // Noite do Sorteio: a sala espera o resultado; no ensaio, as dezenas entram e os jogos do grupo acendem.
+  const sala = decodeURIComponent(await page.locator("[data-noite-chamar]").getAttribute("href"));
+  assert.ok(sala.includes(`${shareUrl}/noite`), "a mensagem leva o endereço da sala");
+  await g.click("[data-noite-link]");
+  await g.waitForSelector("[data-noite='espera']");
+  assert.match(await g.locator("main").innerText(), /(O sorteio é em \d{2}\/\d{2}\/\d{4}|Aguardando o resultado)[\s\S]*50 jogos do grupo/);
+  await g.goto(`${shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl}/noite?ensaio=1&ritmo=1`);
+  await g.waitForSelector("[data-noite-ensaio]");
+  assert.equal(await g.locator("[data-noite-bola]").count(), 6);
+  await shot(g, "19a-noite-pronta");
+  await g.click("[data-noite-comecar]");
+  await g.waitForSelector("[data-noite='fim'] [data-noite-fim]");
+  const bolas = await g.$$eval("[data-noite-bola]", (els) => els.map((e) => e.textContent.trim()));
+  assert.ok(bolas.every((b) => /^\d{2}$/.test(b)) && new Set(bolas).size === 6, "seis dezenas diferentes reveladas");
+  const acertos = await g.$$eval("[data-noite-jogo]", (els) => els.map((e) => Number(e.dataset.acertos)));
+  assert.equal(acertos.length, 50);
+  assert.deepEqual(acertos, [...acertos].sort((a, b) => b - a), "os jogos ficam ordenados por acertos");
+  const acesos = await g.$$eval("[data-noite-jogo]", (els) => els.map((e) => [Number(e.dataset.acertos), e.querySelectorAll(".dezena-hit").length]));
+  assert.ok(acesos.every(([a, b]) => a === b), "cada jogo acende exatamente os acertos");
+  await shot(g, "19b-noite-fim");
   await page.click("button:has-text('Desativar link')");
   await page.waitForSelector("button:has-text('Criar link de consulta')");
   assert.equal((await g.goto(shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl)).status(), 404);
@@ -486,7 +506,21 @@ try {
   await page.waitForSelector("text=0 de 3");
   assert.equal(await page.locator("section[aria-labelledby=participantes] li").count(), 2);
   assert.equal(await page.locator("button:has-text('Repetir com o mesmo grupo')").count(), 0);
-  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, 50 jogos distintos calculados e registrados, consulta sem conta, mensagens de WhatsApp, link desativado e repetição com o mesmo grupo");
+  // Protocolo do Ganhador: envelope lacrado, lista dos sete dias e passos marcados que ficam guardados.
+  await page.goto(`${BASE}/protocolo`);
+  await page.waitForSelector("[data-envelope='lacrado']");
+  await shot(page, "19c-protocolo-lacrado");
+  await page.click("button:has-text('Romper o lacre')");
+  await page.waitForSelector("[data-envelope='aberto']");
+  assert.match(await page.locator("[data-envelope]").innerText(), /0 de 16 passos feitos[\s\S]*90 dias/);
+  await page.click("text=Identifique o bilhete");
+  await page.waitForSelector("text=1 de 16 passos feitos");
+  await page.reload();
+  await page.waitForSelector("text=1 de 16 passos feitos");
+  await shot(page, "19d-protocolo");
+  await page.goto(`${BASE}/noite`);
+  await page.waitForSelector("[data-noite-ativa]");
+  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, 50 jogos distintos calculados e registrados, consulta sem conta, mensagens de WhatsApp, link desativado, repetição com o mesmo grupo, Noite do Sorteio em ensaio e Protocolo do Ganhador");
 
   // ── Estatísticas: histórico real, gerador com filtros e conferência contra todos os concursos ──
   await page.goto(BASE + "/");

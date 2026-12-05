@@ -4,7 +4,7 @@ import { Sphere } from "@/components/Sphere";
 import { Tracker } from "@/components/landing/Tracker";
 
 /** Compra de verdade: resumo do que é vendido e saída para a página de pagamento da Stripe. */
-export function Compra({ price, label, items, assistant, ended, canceled }: { price: string; label: string; items: string[]; assistant: boolean; ended: boolean; canceled: boolean }) {
+export function Compra({ price, label, items, assistant, protocolo, ended, canceled }: { price: string; label: string; items: string[]; assistant: boolean; protocolo: boolean; ended: boolean; canceled: boolean }) {
   return (
     <div className="flex min-h-dvh flex-col bg-obsidian">
       <Tracker recording={false} view="checkout_view" />
@@ -27,7 +27,13 @@ export function Compra({ price, label, items, assistant, ended, canceled }: { pr
             ))}
           </ul>
         </div>
-        {assistant && (
+        {protocolo && (
+          <div className="mt-4 rounded-2xl border border-dashed border-line p-5" data-bump="protocolo">
+            <p className="flex items-baseline justify-between gap-3"><span className="text-lg">Protocolo do Ganhador</span><span className="num whitespace-nowrap text-gold">+ R$ 9,90</span></p>
+            <p className="mt-1 text-sm text-mute">Opcional, pagamento único. Um envelope lacrado na sua conta com o passo a passo dos primeiros 7 dias se o bolão ganhar: onde retirar, o prazo de 90 dias, como registrar a divisão e os golpes mais comuns. Você marca na página de pagamento.</p>
+          </div>
+        )}
+        {assistant && !protocolo && (
           <div className="mt-4 rounded-2xl border border-dashed border-line p-5" data-bump>
             <p className="flex items-baseline justify-between gap-3"><span className="text-lg">Assistente</span><span className="num whitespace-nowrap text-gold">+ R$ 19,90</span></p>
             <p className="mt-1 text-sm text-mute">Opcional, pagamento único. Tire dúvidas sobre probabilidade, seus jogos e as estatísticas, em até 15 perguntas por dia. Você marca na página de pagamento, ou compra depois, de dentro do aplicativo.</p>
