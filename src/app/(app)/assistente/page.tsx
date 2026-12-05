@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getModality, hasModality } from "@/core/modalities";
-import { assistantConfigured, DAILY_LIMIT, usageToday } from "@/server/assistant";
+import { assistantAllowed, assistantConfigured, DAILY_LIMIT, usageToday } from "@/server/assistant";
+import { assistantOnSale } from "@/server/billing";
+import { Offer } from "./Offer";
 import { requireUser } from "@/server/auth";
 import { getDb } from "@/server/db";
 import { getSimulation } from "@/server/services";
@@ -8,9 +10,10 @@ import { Chat } from "./Chat";
 
 export const metadata = { title: "Assistente" };
 
-export default async function AssistentePage({ searchParams }: { searchParams: Promise<{ sobre?: string }> }) {
+export default async function AssistentePage({ searchParams }: { searchParams: Promise<{ sobre?: string; comprado?: string }> }) {
   const user = await requireUser();
-  const about = (await searchParams).sobre;
+  const sp = await searchParams;
+  const about = sp.sobre;
   const db = await getDb();
   const simulation = about ? await getSimulation(db, user.id, about) : null;
   const subject = simulation && hasModality(simulation.modality_id)
@@ -28,7 +31,9 @@ export default async function AssistentePage({ searchParams }: { searchParams: P
           {subject ? `Pergunte sobre a combinação de ${subject.modality} ou sobre qualquer número do ORÁCULO.` : "Pergunte sobre qualquer número que você viu no ORÁCULO."}
         </p>
       </header>
-      <Chat available={assistantConfigured()} subject={subject} remaining={remaining} firstName={user.name.split(" ")[0]} />
+      {!(await assistantAllowed(db, user))
+        ? <Offer onSale={assistantOnSale()} limit={DAILY_LIMIT} returning={sp.comprado === "1"} />
+        : <Chat available={assistantConfigured()} subject={subject} remaining={remaining} firstName={user.name.split(" ")[0]} />}
     </div>
   );
 }

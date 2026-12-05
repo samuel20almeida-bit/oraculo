@@ -3,7 +3,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { formatBig } from "@/core/math/combinatorics";
 import { formatGame, formatNumber, getModality, hasModality, listModalities, poolSize } from "@/core/modalities";
 import { hitsDistribution, modalityMath } from "@/core/simulation";
+import type { User } from "./auth";
+import { billingEnabled } from "./billing";
 import type { Db } from "./db";
+import { isAdmin } from "./tracking";
 import type { SimulationRow } from "./services";
 
 /**
@@ -14,11 +17,16 @@ import type { SimulationRow } from "./services";
  * Não guarda o texto das conversas; só conta as perguntas por conta.
  */
 export const ASSISTANT_MODEL = "claude-opus-5-5";
-export const DAILY_LIMIT = 40;
+export const DAILY_LIMIT = 15;
 export const MAX_TURNS = 24;
 export const MAX_CHARS = 2000;
 
 export const assistantConfigured = () => Boolean(process.env.ANTHROPIC_API_KEY);
+
+/** Com a venda ligada, o Assistente é de quem o comprou (e de quem administra o site). Sem venda, fica aberto como antes. */
+export async function assistantAllowed(db: Db, user: Pick<User, "id" | "email" | "assistant">): Promise<boolean> {
+  return !billingEnabled() || user.assistant || await isAdmin(db, user);
+}
 
 let client: Anthropic | null = null;
 const anthropic = () => (client ??= new Anthropic());
@@ -45,6 +53,7 @@ Seu papel é fazer essa pessoa entender o que está vendo. Explique como alguém
 
 O que o aplicativo faz, para você explicar com precisão:
 A simulação percorre quatro estágios. LAPLACE confere as regras da modalidade. CHRONOS calcula o espaço de possibilidades, C(n, k), o número de combinações distintas de k números entre n. HORIZON sorteia a combinação com um gerador criptográfico, de modo que todas as combinações têm exatamente a mesma chance; a entropia em bits é log2 do número de combinações, a quantidade de informação necessária para apontar uma delas. VERITAS confere o resultado: números dentro do intervalo, sem repetição, e a posição da combinação na ordem lexicográfica (seu "endereço" entre todas as possíveis). Cada registro recebe um identificador e um sha256 encadeado ao registro anterior, o que permite detectar alteração posterior.
+Os bolões calculam quantos jogos o dinheiro do grupo paga e geram jogos todos diferentes entre si; jogos diferentes somam chances (N jogos distintos valem N vezes a chance de um), enquanto um jogo repetido não acrescenta nada. A opção de fugir das datas não muda a chance de acerto: só evita combinações que muita gente marca, o que tende a reduzir a divisão do prêmio. As Estatísticas mostram a contagem de cada dezena em todos os concursos reais da Mega-Sena, da Lotofácil e da Quina; são um retrato do passado e não indicam o próximo resultado.
 O Comparador mostra quantos números duas combinações têm em comum e qual é a chance disso ao acaso (distribuição hipergeométrica). "E se eu tivesse jogado?" fixa os números da pessoa e simula milhares de sorteios uniformes para mostrar com que frequência cada quantidade de acertos aparece. O Laboratório traz experimentos de Monte Carlo.
 
 A honestidade matemática é o centro do produto, e é o que torna você útil. Sorteios de loteria são independentes e uniformes: nenhuma combinação é mais provável que outra, resultados passados não mudam os próximos, e não existe método, padrão, número "quente" ou "atrasado" que aumente a chance de acerto. Quando alguém pedir palpite, números da sorte ou a previsão do próximo sorteio, diga isso com naturalidade e mostre o porquê com as contas; se a pessoa quiser uma combinação, ela pode gerar uma no próprio aplicativo, que vale tanto quanto qualquer outra. Jogar mais apostas aumenta a chance na proporção exata do número de apostas distintas, e o custo cresce junto. Se alguém demonstrar que está apostando mais do que pode ou perdendo o controle, responda com cuidado e sem sermão, e lembre que existe ajuda gratuita (no Brasil, o CVV atende pelo 188 e os Jogadores Anônimos têm grupos em várias cidades).

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { assistantConfigured, DAILY_LIMIT, MAX_CHARS, MAX_TURNS, recordUsage, simulationContext, streamAnswer, usageToday } from "@/server/assistant";
+import { assistantAllowed, assistantConfigured, DAILY_LIMIT, MAX_CHARS, MAX_TURNS, recordUsage, simulationContext, streamAnswer, usageToday } from "@/server/assistant";
 import { fail, handler, rateLimited } from "@/server/http";
 import { getSimulation } from "@/server/services";
 
@@ -17,6 +17,7 @@ const schema = z.object({
 /** Resposta em fluxo: uma linha JSON por evento ({t} trecho · {error} · {done}). */
 export const POST = handler({ schema }, async ({ req, db, user, body }) => {
   if (!assistantConfigured()) return fail("O assistente ainda não foi ativado.", 503, "indisponivel");
+  if (!(await assistantAllowed(db, user))) return fail("O Assistente não faz parte desta conta.", 402, "assistente");
   if (rateLimited(req, "assistant", 12)) return fail("Muitas perguntas em sequência. Aguarde um minuto.", 429, "limite");
   const last = body.messages[body.messages.length - 1];
   if (last.role !== "user" || body.messages[0].role !== "user") return fail("A conversa precisa terminar com uma pergunta.", 400, "conversa");

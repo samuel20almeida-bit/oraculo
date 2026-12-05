@@ -158,7 +158,7 @@ configuração em `src/core/modalities/registry.ts`.
 
 ## Assistente, "E se eu tivesse jogado?", senha por e-mail e 3D
 
-- **Assistente** (`/assistente`): conversa em fluxo sobre a matemática do aplicativo, pela API da Anthropic (`ANTHROPIC_API_KEY`). Limite de 40 perguntas por conta por dia; o texto das conversas não é guardado. Sem a chave, a tela informa que ele não foi ativado.
+- **Assistente** (`/assistente`): conversa em fluxo sobre a matemática do aplicativo, pela API da Anthropic (`ANTHROPIC_API_KEY`). Limite de 15 perguntas por conta por dia; o texto das conversas não é guardado. Sem a chave, a tela informa que ele não foi ativado. Com a venda ligada, é um item à parte (R$ 19,90): opcional na página de pagamento do acesso (`STRIPE_BUMP_LINK_*`) ou comprado depois, de dentro da conta (`STRIPE_ASSISTANT_LINK_*`); só é oferecido quando a chave da API está presente.
 - **E se eu tivesse jogado?** (`/e-se`): fixa os números da pessoa e simula até 100.000 sorteios uniformes (`src/core/whatif`), comparando com a distribuição teórica.
 - **Esqueci a senha**: link de uso único, válido por 30 minutos, enviado pelo Resend (`RESEND_API_KEY`, `ORACULO_EMAIL_FROM`, `ORACULO_PUBLIC_URL`). Em desenvolvimento, `ORACULO_EMAIL_OUTBOX` grava o e-mail em arquivo.
 - **Núcleo em 3D** (`src/components/Nucleus.tsx`): Three.js carregado sob demanda; arrasto, cursor e giroscópio. Com movimento reduzido, economia de dados, aparelho modesto ou sem WebGL, fica a esfera em imagem.

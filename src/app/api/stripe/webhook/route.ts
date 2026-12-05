@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { billingConfig, handleStripeEvent, verifyStripeSignature } from "@/server/billing";
+import { acceptedLinks, billingConfig, handleStripeEvent, verifyStripeSignature } from "@/server/billing";
 import { getDb } from "@/server/db";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +15,6 @@ export async function POST(req: NextRequest) {
   let event;
   try { event = JSON.parse(payload); } catch { return NextResponse.json({ error: { message: "Corpo inválido.", code: "corpo" } }, { status: 400 }); }
   // Um erro aqui devolve 500 e a Stripe tenta de novo; o registro do evento impede o tratamento em dobro.
-  const outcome = await handleStripeEvent(await getDb(), event, cfg.linkId);
+  const outcome = await handleStripeEvent(await getDb(), event, acceptedLinks()!);
   return NextResponse.json({ received: true, outcome });
 }

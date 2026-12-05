@@ -9,7 +9,8 @@ import { NextRequest } from "next/server";
 import { POST as registerRoute } from "@/app/api/auth/register/route";
 import { POST as webhookRoute } from "@/app/api/stripe/webhook/route";
 import { requireUser } from "@/server/auth";
-import { billingEnabled, checkoutUrl, claimPurchase, findPurchase, handleStripeEvent, newRef, purchaseForSignup, REF_COOKIE, verifyStripeSignature } from "@/server/billing";
+import { assistantAllowed } from "@/server/assistant";
+import { acceptedLinks, assistantCheckoutUrl, assistantOnSale, billingEnabled, checkoutUrl, claimPurchase, findPurchase, handleStripeEvent, newRef, purchaseForSignup, REF_COOKIE, verifyStripeSignature } from "@/server/billing";
 import { createPgliteDb, migrate, type Db } from "@/server/db";
 
 const LINK = "plink_teste";
@@ -35,7 +36,7 @@ beforeAll(async () => {
   await migrate(db);
   (globalThis as unknown as { __oraculoDb: Promise<Db> }).__oraculoDb = Promise.resolve(db);
 });
-afterAll(() => { for (const k of ["STRIPE_PAYMENT_LINK_URL", "STRIPE_PAYMENT_LINK_ID", "STRIPE_WEBHOOK_SECRET"]) delete process.env[k]; });
+afterAll(() => { for (const k of ["STRIPE_PAYMENT_LINK_URL", "STRIPE_PAYMENT_LINK_ID", "STRIPE_WEBHOOK_SECRET", "STRIPE_BUMP_LINK_URL", "STRIPE_BUMP_LINK_ID", "STRIPE_ASSISTANT_LINK_URL", "STRIPE_ASSISTANT_LINK_ID", "ANTHROPIC_API_KEY"]) delete process.env[k]; });
 
 describe("assinatura do webhook", () => {
   it("aceita só o corpo exato, com o segredo certo e dentro de 5 minutos", () => {
@@ -158,5 +159,40 @@ describe("venda ligada", () => {
     await handleStripeEvent(db, event("checkout.session.async_payment_succeeded", s), LINK);
     expect((await findPurchase(db, { sessionId: s.id as string }))?.status).toBe("reembolsado");
     expect(await handleStripeEvent(db, event("charge.dispute.created", { id: "dp_1", payment_intent: "pi_de_outro_produto" }), LINK)).toBe("ignorado");
+  });
+
+  it("Assistente: só é oferecido com a chave da API; marcado na compra libera junto; avulso libera a conta; reembolso avulso tira só ele", async () => {
+    jar.clear();
+    Object.assign(process.env, { STRIPE_BUMP_LINK_URL: "https://buy.stripe.com/bump", STRIPE_BUMP_LINK_ID: "plink_bump", STRIPE_ASSISTANT_LINK_URL: "https://buy.stripe.com/assistente", STRIPE_ASSISTANT_LINK_ID: "plink_assistente" });
+    expect(assistantOnSale()).toBe(false);
+    expect(checkoutUrl(newRef())).toContain("buy.stripe.com/teste");
+    process.env.ANTHROPIC_API_KEY = "chave-de-teste";
+    expect(assistantOnSale()).toBe(true);
+    expect(checkoutUrl(newRef())).toContain("buy.stripe.com/bump");
+    const links = acceptedLinks()!;
+    expect(links).toEqual({ access: [LINK, "plink_bump"], assistant: "plink_assistente" });
+
+    // Sem o item opcional: conta sem Assistente.
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_bump", amount_subtotal: 4700, customer_details: { email: "sem@teste.dev" } })), links);
+    expect((await signup({ email: "sem@teste.dev" })).status).toBe(200);
+    const sem = await requireUser();
+    expect([sem.assistant, await assistantAllowed(db, sem)]).toEqual([false, false]);
+
+    // Compra avulsa de dentro da conta: a referência leva o id.
+    expect(assistantCheckoutUrl(sem.id)).toBe(`https://buy.stripe.com/assistente?client_reference_id=u-${sem.id}&locale=pt-BR`);
+    const avulso = session({ payment_link: "plink_assistente", amount_total: 1990, amount_subtotal: 1990, payment_intent: "pi_avulso", client_reference_id: `u-${sem.id}`, customer_details: { email: "outro@teste.dev" } });
+    expect(await handleStripeEvent(db, event("checkout.session.completed", avulso), links)).toBe("pago");
+    expect(await assistantAllowed(db, await requireUser())).toBe(true);
+    // A compra avulsa não serve de entrada para abrir outra conta.
+    expect(await purchaseForSignup(db, { email: "outro@teste.dev" })).toBeNull();
+    expect(await handleStripeEvent(db, event("charge.refunded", { id: "ch_a", payment_intent: "pi_avulso", refunded: true }), links)).toBe("reembolsado");
+    const depois = await requireUser();
+    expect([depois.assistant, depois.access_status]).toEqual([false, "ativo"]);
+
+    // Com o item opcional (mesmo com cupom de 100%, o subtotal mostra os dois itens): conta já nasce com o Assistente.
+    jar.clear();
+    await handleStripeEvent(db, event("checkout.session.completed", session({ payment_link: "plink_bump", amount_total: 0, amount_subtotal: 6690, payment_status: "no_payment_required", payment_intent: null, customer_details: { email: "com@teste.dev" } })), links);
+    expect((await signup({ email: "com@teste.dev" })).status).toBe(200);
+    expect((await requireUser()).assistant).toBe(true);
   });
 });
