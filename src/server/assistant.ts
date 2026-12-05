@@ -16,7 +16,7 @@ import type { SimulationRow } from "./services";
  * pessoa vê nas telas. Usa a API da Anthropic (ANTHROPIC_API_KEY).
  * Não guarda o texto das conversas; só conta as perguntas por conta.
  */
-export const ASSISTANT_MODEL = "claude-opus-5-5";
+export const ASSISTANT_MODEL = "claude-haiku-5-5";
 export const DAILY_LIMIT = 15;
 export const MAX_TURNS = 24;
 export const MAX_CHARS = 2000;
@@ -97,16 +97,14 @@ export type AssistantEvent = { t: string } | { error: string } | { done: true };
  * O prompt de sistema fica antes do ponto de cache; o registro aberto vem depois.
  */
 export async function* streamAnswer(turns: ChatTurn[], context: string | null, signal?: AbortSignal): AsyncGenerator<AssistantEvent> {
-  const system: Anthropic.Beta.BetaTextBlockParam[] = [{ type: "text", text: systemPrompt(), cache_control: { type: "ephemeral" } }];
+  const system: Anthropic.TextBlockParam[] = [{ type: "text", text: systemPrompt(), cache_control: { type: "ephemeral" } }];
   if (context) system.push({ type: "text", text: context });
   try {
-    const stream = anthropic().beta.messages.stream({
+    const stream = anthropic().messages.stream({
       model: ASSISTANT_MODEL,
       max_tokens: 4000,
-      output_config: { effort: "low" },
-      // Se o modelo recusar por política, a API tenta o modelo substituto padrão no mesmo pedido.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      // Contas de probabilidade pedem um pouco de raciocínio; "medium" é o padrão deste modelo.
+      output_config: { effort: "medium" },
       system,
       messages: turns.map((t) => ({ role: t.role, content: t.content })),
     }, { signal });
