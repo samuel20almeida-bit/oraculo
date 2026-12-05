@@ -118,9 +118,9 @@ try {
   await page.waitForURL(BASE + "/");
   // Primeira visita: quatro telas curtas, uma única vez por aparelho.
   await page.waitForSelector("[role=dialog] >> text=Boas-vindas, Ada.");
-  await page.waitForSelector("[role=dialog] >> text=Simule");
+  await page.waitForSelector("[role=dialog] >> text=Monte o bolão");
   await shot(page, "01b-boas-vindas", false);
-  for (const title of ["Anote seus jogos", "Consulte os concursos", "Organize o bolão"]) {
+  for (const title of ["Mande o link no grupo", "Consulte os concursos", "Simule"]) {
     await page.click("[role=dialog] >> text=Continuar");
     await page.waitForSelector(`[role=dialog] >> text=${title}`);
   }
@@ -438,6 +438,20 @@ try {
   await page.fill("#bolao-premio", "900,00");
   await page.click("button:has-text('Calcular divisão')");
   await page.waitForFunction(() => /R\$\s600,00/.test(document.body.innerText) && /R\$\s300,00/.test(document.body.innerText));
+  // Jogos do grupo: 10 pessoas × R$ 30 = 50 jogos de Mega-Sena, nenhum repetido, registrados de uma vez.
+  await page.fill("#plano-pessoas", "10");
+  await page.fill("#plano-valor", "30,00");
+  await page.click("button:has-text('Calcular jogos')");
+  await page.waitForSelector("[data-plano]");
+  assert.equal((await page.locator("[data-plano-jogos]").innerText()).trim(), "50");
+  const planned = await page.$$eval("[data-plano-jogo] span:last-child", (els) => els.map((e) => e.textContent.trim()));
+  assert.equal(planned.length, 50);
+  assert.equal(new Set(planned).size, 50, "nenhum jogo repetido");
+  assert.ok(planned.every((g) => g.split(" ").filter((n) => Number(n) > 31).length >= 2), "todo jogo passa das datas");
+  assert.match(await page.locator("[data-plano]").innerText(), /50 em 50\.063\.860/);
+  await shot(page, "18a-bolao-jogos");
+  await page.click("button:has-text('Registrar os 50 jogos no bolão')");
+  await page.waitForSelector("text=50 jogos registrados no bolão.");
   await page.click("button:has-text('Criar link de consulta')");
   const shareUrl = (await page.locator("[data-share-url]").innerText()).trim();
   assert.match(shareUrl, /\/bolao\/[\w-]{20,}$/);
@@ -457,7 +471,7 @@ try {
   await page.waitForSelector("button:has-text('Criar link de consulta')");
   assert.equal((await g.goto(shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl)).status(), 404);
   await guest.close();
-  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, consulta sem conta e link desativado");
+  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, 50 jogos distintos calculados e registrados, consulta sem conta e link desativado");
 
   // ── Estatísticas: histórico real, gerador com filtros e conferência contra todos os concursos ──
   await page.goto(BASE + "/");

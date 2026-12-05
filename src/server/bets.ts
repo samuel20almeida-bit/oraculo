@@ -4,6 +4,8 @@ import {
   betStatus, claimDeadline, countHits, daysLeft, dueReminder, isDay, isOpen, prizeByRule, todayIn, validateDrawn,
   type BetStatus,
 } from "@/core/bets";
+import { budget, canPlan, distinctGames, gameId, MAX_PLAN_GAMES, type Budget } from "@/core/bolao";
+import { systemRng } from "@/core/math/rng";
 import { getModality, hasModality, validateGame, type Game } from "@/core/modalities";
 import type { Db } from "./db";
 import { reminderEmail, sendEmail, type ReminderItem } from "./email";
@@ -77,7 +79,11 @@ export async function createBet(db: Db, userId: string, b: NewBet): Promise<BetR
   const errors = validateGame(m, game);
   if (errors.length) throw new ServiceError(errors.join(". ") + ".", 400, "combinacao");
   if (!isDay(b.drawDate)) throw new ServiceError("Data do sorteio inválida.", 400, "data");
-  if (b.syndicateId) await requireSyndicate(db, userId, b.syndicateId);
+  if (b.syndicateId) {
+    await requireSyndicate(db, userId, b.syndicateId);
+    if ((await syndicateGameKeys(db, b.syndicateId, m.id, b.drawDate)).has(JSON.stringify(game)))
+      throw new ServiceError("Este jogo já está no bolão para esse sorteio.", 400, "repetido");
+  }
   const count = (await db.query<{ n: number }>(`select count(*)::int as n from bets where user_id = $1`, [userId])).rows[0].n;
   if (count >= MAX_BETS) throw new ServiceError("Limite de jogos registrados atingido. Apague jogos antigos.", 400, "limite");
   const row = (await db.query<BetRow>(
@@ -165,6 +171,60 @@ async function requireSyndicate(db: Db, userId: string, id: string): Promise<Syn
   const row = UUID.test(id) ? (await db.query<SyndicateRow>(`select * from syndicates where id = $1 and user_id = $2`, [id, userId])).rows[0] : undefined;
   if (!row) throw notFound("Bolão");
   return row;
+}
+
+/** Jogos que o bolão já tem numa modalidade e data, como texto, para barrar repetição. */
+async function syndicateGameKeys(db: Db, syndicateId: string, modalityId: string, drawDate: string): Promise<Set<string>> {
+  const rows = (await db.query<{ game: Game }>(
+    `select game from bets where syndicate_id = $1 and modality_id = $2 and draw_date = $3`, [syndicateId, modalityId, drawDate])).rows;
+  return new Set(rows.map((r) => JSON.stringify(r.game)));
+}
+
+function plannable(modalityId: string) {
+  if (!hasModality(modalityId) || !canPlan(getModality(modalityId))) throw new ServiceError("O cálculo de jogos não está disponível para essa modalidade.", 400, "modalidade");
+  return getModality(modalityId);
+}
+
+export interface GamePlan { budget: Budget; games: number[][] }
+
+/** Calcula os jogos que o dinheiro do grupo paga, todos diferentes entre si e dos que o bolão já tem. Não grava nada. */
+export async function planSyndicateGames(db: Db, userId: string, p: { id: string; modalityId: string; people: number; perPersonCents: number; drawDate: string; avoidDates: boolean }): Promise<GamePlan> {
+  await requireSyndicate(db, userId, p.id);
+  const m = plannable(p.modalityId);
+  if (!isDay(p.drawDate)) throw new ServiceError("Data do sorteio inválida.", 400, "data");
+  const b = budget(p.people, p.perPersonCents, m.priceCents);
+  if (b.games < 1) throw new ServiceError("O valor do grupo não paga um jogo.", 400, "valor");
+  if (b.games > MAX_PLAN_GAMES) throw new ServiceError(`O cálculo vai até ${MAX_PLAN_GAMES} jogos por vez. Reduza o valor e calcule em partes.`, 400, "limite");
+  const taken = [...await syndicateGameKeys(db, p.id, m.id, p.drawDate)].map((k) => gameId((JSON.parse(k) as Game)[0]));
+  const games = distinctGames(m, b.games, { avoidDates: p.avoidDates, taken, rng: systemRng });
+  if (!games) throw new ServiceError("Não foi possível montar tantos jogos diferentes.", 400, "combinacao");
+  return { budget: b, games };
+}
+
+/** Registra de uma vez os jogos calculados. Recusa a lista inteira se algum jogo se repetir. */
+export async function addSyndicateGames(db: Db, userId: string, p: { id: string; modalityId: string; drawDate: string; games: number[][] }): Promise<number> {
+  await requireSyndicate(db, userId, p.id);
+  const m = plannable(p.modalityId);
+  if (!isDay(p.drawDate)) throw new ServiceError("Data do sorteio inválida.", 400, "data");
+  const seen = await syndicateGameKeys(db, p.id, m.id, p.drawDate);
+  const games: Game[] = [];
+  for (const g of p.games) {
+    const game: Game = [[...g].sort((x, y) => x - y)];
+    const errors = validateGame(m, game);
+    if (errors.length) throw new ServiceError(errors.join(". ") + ".", 400, "combinacao");
+    const k = JSON.stringify(game);
+    if (seen.has(k)) throw new ServiceError("Há jogo repetido na lista. Calcule de novo.", 400, "repetido");
+    seen.add(k);
+    games.push(game);
+  }
+  const count = (await db.query<{ n: number }>(`select count(*)::int as n from bets where user_id = $1`, [userId])).rows[0].n;
+  if (count + games.length > MAX_BETS) throw new ServiceError("Limite de jogos registrados atingido. Apague jogos antigos.", 400, "limite");
+  await db.query(
+    `insert into bets (user_id, syndicate_id, modality_id, game, draw_date, cost_cents)
+     select $1, $2, $3, g, $5, $6 from jsonb_array_elements($4::jsonb) as g`,
+    [userId, p.id, m.id, JSON.stringify(games), p.drawDate, m.priceCents]);
+  await logEvent(db, p.id, `${games.length} jogo(s) de ${m.name} registrado(s) para o sorteio de ${brDay(p.drawDate)}, todos diferentes.`);
+  return games.length;
 }
 
 export async function createSyndicate(db: Db, userId: string, name: string, quotaCents: number | null): Promise<SyndicateRow> {

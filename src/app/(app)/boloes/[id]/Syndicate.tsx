@@ -6,6 +6,7 @@ import { splitByQuotas } from "@/core/bets";
 import type { Modality } from "@/core/modalities";
 import { api, dateTime, money, parseMoney } from "@/lib/format";
 import type { SyndicateDetail } from "@/server/bets";
+import { Planner } from "./Planner";
 
 const pct = (f: number) => `${(f * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
 const link = "min-h-11 text-sm text-mute underline-offset-4 hover:text-ivory hover:underline";
@@ -81,6 +82,8 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
         </form>
       </section>
 
+      <Planner id={s.id} modalities={modalities} today={today} members={s.members.length} quotaCents={s.quotaCents} />
+
       <section aria-labelledby="premio" className="panel space-y-3">
         <h2 id="premio" className="text-lg">Divisão do prêmio</h2>
         <p className="text-sm text-mute">Informe o valor recebido. A parte de cada um aparece ao lado do nome, proporcional às cotas.</p>
@@ -114,8 +117,8 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
         )}
       </section>
 
-      <details className="panel" open={s.bets.length === 0}>
-        <summary className="flex min-h-11 cursor-pointer items-center text-lg">Registrar jogo do bolão</summary>
+      <details className="panel">
+        <summary className="flex min-h-11 cursor-pointer items-center text-lg">Registrar um jogo à mão</summary>
         <div className="mt-4"><BetForm modalities={modalities} today={today} syndicateId={s.id} haptics={haptics} /></div>
       </details>
     </div>

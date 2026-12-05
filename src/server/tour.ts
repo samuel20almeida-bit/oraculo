@@ -2,7 +2,7 @@ import "server-only";
 import type { User } from "./auth";
 import type { Db } from "./db";
 
-/** Marcas guardadas em `users.tour`. As duas primeiras etapas vêm dos próprios registros. */
+/** Marcas guardadas em `users.tour`. As etapas do bolão vêm dos próprios registros. */
 export const TOUR_MARKS = ["estatisticas", "reais", "fechado"] as const;
 export type TourMark = (typeof TOUR_MARKS)[number];
 
@@ -17,12 +17,14 @@ export interface TourStep { key: string; title: string; text: string; href: stri
 /** Os quatro primeiros passos e o que já foi feito; `null` quando o roteiro foi concluído ou dispensado. */
 export async function tourSteps(db: Db, user: Pick<User, "id" | "tour">): Promise<TourStep[] | null> {
   if (user.tour.includes("fechado")) return null;
-  const { rows } = await db.query<{ sims: boolean; bets: boolean }>(
-    `select exists(select 1 from simulations where user_id = $1) as sims, exists(select 1 from bets where user_id = $1) as bets`, [user.id]);
+  const { rows } = await db.query<{ made: boolean; games: boolean; shared: boolean }>(
+    `select exists(select 1 from syndicates where user_id = $1) as made,
+            exists(select 1 from bets where user_id = $1 and syndicate_id is not null) as games,
+            exists(select 1 from syndicates where user_id = $1 and share_token is not null) as shared`, [user.id]);
   const steps: TourStep[] = [
-    { key: "simular", title: "Faça sua primeira simulação", text: "Escolha a modalidade e acompanhe a Sequência Laplace", href: "#inicio", done: rows[0].sims },
-    { key: "registrar", title: "Anote um jogo que você fez", text: "Ele é conferido e o prazo de resgate passa a ser contado", href: "/jogos", done: rows[0].bets },
-    { key: "estatisticas", title: "Abra as estatísticas", text: "Todos os concursos da Mega-Sena, da Lotofácil e da Quina", href: "/estatisticas", done: user.tour.includes("estatisticas") },
+    { key: "bolao", title: "Crie o seu bolão", text: "Dê um nome e inclua quem vai participar", href: "/boloes", done: rows[0].made },
+    { key: "jogos", title: "Calcule os jogos do grupo", text: "Pessoas e valor por pessoa viram jogos diferentes, nenhum repetido", href: "/boloes", done: rows[0].games },
+    { key: "link", title: "Mande o link no grupo", text: "Todos acompanham cotas, pagamentos e jogos sem precisar de conta", href: "/boloes", done: rows[0].shared },
     { key: "reais", title: "Teste seus números nos concursos reais", text: "Veja o que eles teriam acertado em cada sorteio", href: "/e-se?reais=1", done: user.tour.includes("reais") },
   ];
   return steps.every((s) => s.done) ? null : steps;

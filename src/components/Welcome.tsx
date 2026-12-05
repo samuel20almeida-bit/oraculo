@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 const KEY = "oraculo:boas-vindas";
 const STEPS = [
+  { icon: "comparador", title: "Monte o bolão", text: "Diga quantas pessoas e quanto cada uma põe. O ORÁCULO calcula os jogos que esse valor paga, nenhum repetido, e guarda cotas e pagamentos." },
+  { icon: "controle-orcamento", title: "Mande o link no grupo", text: "Todo mundo vê a mesma tela: quem entrou, quem pagou e quais jogos foram feitos. Depois do sorteio, tudo é conferido e o prazo de resgate é lembrado." },
+  { icon: "historico", title: "Consulte os concursos", text: "Estatísticas de todos os sorteios da Mega-Sena, da Lotofácil e da Quina, e os seus números contra os resultados reais." },
   { icon: "simulacoes", title: "Simule", text: "Escolha a modalidade e inicie a Sequência Laplace. Cada combinação vem com a probabilidade exata e fica guardada no Histórico." },
-  { icon: "controle-orcamento", title: "Anote seus jogos", text: "Registre o que você jogou. O ORÁCULO confere todos de uma vez e avisa antes de o prazo de resgate do prêmio acabar." },
-  { icon: "historico", title: "Consulte os concursos", text: "Estatísticas de todos os sorteios da Mega-Sena, da Lotofácil e da Quina, jogos com filtros e os seus números contra os resultados reais." },
-  { icon: "comparador", title: "Organize o bolão", text: "Cotas, quem já pagou e a divisão do prêmio, com um link para o grupo acompanhar sem precisar de conta." },
 ];
 
 const subscribe = () => () => undefined;

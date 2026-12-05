@@ -9,10 +9,12 @@ vi.mock("next/navigation", () => ({ redirect: () => { throw new Error("redirect"
 import {
   addDays, betStatus, claimDeadline, countHits, daysLeft, dueReminder, isDay, nextDrawDate, prizeByRule, splitByQuotas, todayIn, validateDrawn,
 } from "@/core/bets";
+import { budget, canAvoidDates, canPlan, distinctGames, gameId } from "@/core/bolao";
+import { seededRng } from "@/core/math/rng";
 import { getModality } from "@/core/modalities";
 import { register } from "@/server/auth";
 import {
-  addMember, checkBets, createBet, createSyndicate, deleteBet, getSharedSyndicate, getSyndicate, listBets, listSyndicates, openBets,
+  addMember, addSyndicateGames, checkBets, createBet, createSyndicate, deleteBet, getSharedSyndicate, getSyndicate, listBets, listSyndicates, openBets, planSyndicateGames,
   removeMember, runReminders, setClaimed, setPrize, setSharing, updateMember, updateSyndicate,
 } from "@/server/bets";
 import { createPgliteDb, migrate, type Db } from "@/server/db";
@@ -179,12 +181,25 @@ describe("jogos, bolões e lembretes no banco", () => {
     await expect(updateMember(db, bia, d.members[1].id, { paid: true })).rejects.toBeInstanceOf(ServiceError);
     await createBet(db, ana, { modalityId: "mega-sena", game: [[7, 8, 9, 10, 11, 12]], drawDate: "2026-02-03", syndicateId: s.id });
     await expect(createBet(db, bia, { modalityId: "mega-sena", game: [[7, 8, 9, 10, 11, 12]], drawDate: "2026-02-03", syndicateId: s.id })).rejects.toBeInstanceOf(ServiceError);
+    // O mesmo jogo não entra duas vezes no bolão para o mesmo sorteio.
+    await expect(createBet(db, ana, { modalityId: "mega-sena", game: [[12, 11, 10, 9, 8, 7]], drawDate: "2026-02-03", syndicateId: s.id })).rejects.toMatchObject({ code: "repetido" });
     await updateSyndicate(db, ana, s.id, { prizeCents: 90_000 });
+
+    // Jogos do grupo: 3 pessoas × R$ 10 pagam 5 jogos, diferentes entre si e do que o bolão já tem.
+    const args = { id: s.id, modalityId: "mega-sena", drawDate: "2026-02-05" };
+    const plan = await planSyndicateGames(db, ana, { ...args, people: 3, perPersonCents: 1000, avoidDates: true });
+    expect(plan.budget).toMatchObject({ games: 5, leftoverCents: 0 });
+    await expect(planSyndicateGames(db, bia, { ...args, people: 3, perPersonCents: 1000, avoidDates: true })).rejects.toBeInstanceOf(ServiceError);
+    await expect(planSyndicateGames(db, ana, { ...args, people: 1, perPersonCents: 100, avoidDates: false })).rejects.toMatchObject({ code: "valor" });
+    expect(await addSyndicateGames(db, ana, { ...args, games: plan.games })).toBe(5);
+    await expect(addSyndicateGames(db, ana, { ...args, games: [plan.games[0]] })).rejects.toMatchObject({ code: "repetido" });
+    await expect(addSyndicateGames(db, ana, { ...args, games: [[1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1]] })).rejects.toMatchObject({ code: "repetido" });
+    expect((await getSyndicate(db, ana, s.id))!.bets.filter((b) => b.drawDate === "2026-02-05")).toHaveLength(5);
 
     d = (await getSyndicate(db, ana, s.id))!;
     expect(d.members.map((m) => [m.name, m.quotas, m.paid])).toEqual([["Carlos", 2, true], ["Dora", 1, false]]);
     expect(d.prizeCents).toBe(90_000);
-    expect(d.bets).toHaveLength(1);
+    expect(d.bets).toHaveLength(6);
     expect(splitByQuotas(d.members.map((m) => m.quotas), d.prizeCents!).map((x) => x.cents)).toEqual([60_000, 30_000]);
     const log = d.events.map((e) => e.text).reverse();
     expect(log[0]).toContain("Bolão criado");
@@ -204,5 +219,26 @@ describe("jogos, bolões e lembretes no banco", () => {
     d = (await getSyndicate(db, ana, s.id))!;
     expect(d.members).toHaveLength(1);
     expect(d.events[0].text).toContain("apagado");
+  });
+});
+
+describe("jogos do grupo", () => {
+  it("orçamento: quantos jogos o valor paga e o que sobra", () => {
+    expect(budget(10, 3000, 600)).toEqual({ totalCents: 30_000, games: 50, costCents: 30_000, leftoverCents: 0 });
+    expect(budget(3, 1000, 600)).toMatchObject({ games: 5, leftoverCents: 0 });
+    expect(budget(1, 500, 600)).toMatchObject({ games: 0, leftoverCents: 500 });
+  });
+
+  it("jogos todos diferentes, fora dos já feitos e passando das datas", () => {
+    const mega = getModality("mega-sena");
+    const first = distinctGames(mega, 120, { avoidDates: true, rng: seededRng("a") })!;
+    expect(new Set(first.map(gameId)).size).toBe(120);
+    expect(first.every((g) => g.length === 6 && g.filter((n) => n > 31).length >= 2)).toBe(true);
+    const more = distinctGames(mega, 120, { taken: first.map(gameId), rng: seededRng("a") })!;
+    expect(more.some((g) => first.map(gameId).includes(gameId(g)))).toBe(false);
+    // Lotofácil só vai até 25: fugir das datas não se aplica, e o cálculo segue funcionando.
+    expect(canAvoidDates(getModality("lotofacil"))).toBe(false);
+    expect(distinctGames(getModality("lotofacil"), 10, { avoidDates: true, rng: seededRng("b") })).toHaveLength(10);
+    expect(canPlan(getModality("dupla-sena"))).toBe(false);
   });
 });
