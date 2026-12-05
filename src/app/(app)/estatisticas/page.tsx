@@ -8,6 +8,7 @@ import { brDay } from "@/lib/format";
 import { requireUser } from "@/server/auth";
 import { getDb } from "@/server/db";
 import { hasHistory, HISTORY_MODALITIES, historyRange, loadDraws } from "@/server/draws";
+import { markTour } from "@/server/tour";
 import { Stats } from "./Stats";
 
 export const metadata = { title: "Estatísticas" };
@@ -17,7 +18,9 @@ export default async function EstatisticasPage({ searchParams }: { searchParams:
   const user = await requireUser();
   const asked = (await searchParams).m ?? "";
   const id = hasHistory(asked) ? asked : "mega-sena";
-  const draws = await loadDraws(await getDb(), id);
+  const db = await getDb();
+  await markTour(db, user, "estatisticas");
+  const draws = await loadDraws(db, id);
   const m = getModality(id);
   const range = historyRange(id);
   const windows = [0, 500, 100].map((w) => ({ window: w, stats: historyStats(draws, range, w || undefined) }));

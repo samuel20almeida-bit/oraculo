@@ -4,6 +4,7 @@ import { backtest, BASES, generateFiltered, historyStats } from "@/core/history"
 import { systemRng } from "@/core/math/rng";
 import { addDraw, hasHistory, historyRange, loadDraws, syncDraws } from "@/server/draws";
 import { fail, handler, rateLimited } from "@/server/http";
+import { markTour } from "@/server/tour";
 import { isAdmin } from "@/server/tracking";
 
 const WINDOWS = [0, 100, 500] as const;
@@ -37,7 +38,9 @@ export const POST = handler({ schema }, async ({ req, db, user, body }) => {
     }
     case "backtest": {
       try {
-        return { report: backtest(await loadDraws(db, id), range, [...body.game].sort((a, b) => a - b), range) };
+        const report = backtest(await loadDraws(db, id), range, [...body.game].sort((a, b) => a - b), range);
+        await markTour(db, user, "reais");
+        return { report };
       } catch (e) {
         if (e instanceof RangeError) return fail(e.message, 400, "combinacao");
         throw e;

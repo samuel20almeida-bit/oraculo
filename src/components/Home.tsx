@@ -23,7 +23,18 @@ const subscribe = () => () => undefined;
 /** Jogos com algo a fazer antes do prazo de resgate. */
 export interface HomeAlert { claim: number; check: number; daysLeft: number | null }
 
-export function Home({ firstName, modalities, cinematic, alert }: { firstName: string; modalities: ModalityCard[]; cinematic: boolean; alert?: HomeAlert | null }) {
+/** Etapa dos primeiros passos (ver `server/tour`). */
+export interface HomeStep { key: string; title: string; text: string; href: string; done: boolean }
+
+interface HomeProps {
+  firstName: string; modalities: ModalityCard[]; cinematic: boolean; alert?: HomeAlert | null;
+  /** Primeiros passos ainda em aberto; `null` quando concluídos ou dispensados. */
+  steps?: HomeStep[] | null;
+  /** Reabre a apresentação inicial (vindo de Minha conta). */
+  replayWelcome?: boolean;
+}
+
+export function Home({ firstName, modalities, cinematic, alert, steps, replayWelcome = false }: HomeProps) {
   const router = useRouter();
   // Lembra a última modalidade neste aparelho (conveniência; funciona sem isso).
   const remembered = useSyncExternalStore(subscribe, () => { try { return localStorage.getItem(KEY); } catch { return null; } }, () => null);
@@ -31,6 +42,12 @@ export function Home({ firstName, modalities, cinematic, alert }: { firstName: s
   const selected = modalities.find((m) => m.id === (chosen ?? remembered)) ?? modalities[0];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [hideSteps, setHideSteps] = useState(false);
+
+  async function closeSteps() {
+    setHideSteps(true);
+    try { await api("/api/account", { method: "PUT", body: { closeTour: true } }); } catch { /* volta a aparecer na próxima visita */ }
+  }
 
   function choose(id: string) {
     setChosen(id);
@@ -51,7 +68,7 @@ export function Home({ firstName, modalities, cinematic, alert }: { firstName: s
 
   return (
     <div className="space-y-8">
-      <Welcome />
+      <Welcome firstName={firstName} force={replayWelcome} />
       {alert && (
         <Link href="/jogos" transitionTypes={["nav-forward"]} data-alerta className={`panel block transition-colors hover:border-gold ${alert.daysLeft !== null && alert.daysLeft <= 7 ? "border-rubro" : "border-gold"}`}>
           <span className="block">
@@ -63,7 +80,7 @@ export function Home({ firstName, modalities, cinematic, alert }: { firstName: s
           <span className="block text-sm text-mute">Abrir meus jogos</span>
         </Link>
       )}
-      <section className="text-center">
+      <section id="inicio" className="scroll-mt-6 text-center">
         <p className="text-mute">Olá, {firstName}.</p>
         <h1 className="mt-1 text-[2.5rem] font-light leading-[1.15] tracking-tight sm:text-6xl">Além dos limites do acaso.</h1>
         <SharedNucleus><Nucleus className="mx-auto -my-6 w-[min(86vw,360px)]" /></SharedNucleus>
@@ -95,6 +112,38 @@ export function Home({ firstName, modalities, cinematic, alert }: { firstName: s
           })}
         </div>
       </section>
+
+      {steps && !hideSteps && (
+        <section className="panel" aria-labelledby="passos" data-passos>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="passos" className="text-lg">Primeiros passos</h2>
+            <span className="num text-sm text-mute">{steps.filter((s) => s.done).length} de {steps.length}</span>
+          </div>
+          <ol className="mt-3">
+            {steps.map((s) => {
+              const body = (
+                <>
+                  <span aria-hidden="true" className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-sm ${s.done ? "border-verde bg-verde text-obsidian" : "border-line text-mute"}`}>{s.done ? "✓" : ""}</span>
+                  <span>
+                    <span className={`block ${s.done ? "text-mute line-through decoration-line" : ""}`}>{s.title}{s.done && <span className="sr-only"> (feito)</span>}</span>
+                    {!s.done && <span className="block text-sm text-mute">{s.text}</span>}
+                  </span>
+                </>
+              );
+              return (
+                <li key={s.key} data-done={s.done} className="border-t border-line first:border-0">
+                  {s.done
+                    ? <span className="flex min-h-11 items-start gap-3 py-2.5">{body}</span>
+                    : s.href.startsWith("#")
+                      ? <a href={s.href} className="flex min-h-11 items-start gap-3 py-2.5 transition-colors hover:text-gold">{body}</a>
+                      : <Link href={s.href} transitionTypes={["nav-forward"]} className="flex min-h-11 items-start gap-3 py-2.5 transition-colors hover:text-gold">{body}</Link>}
+                </li>
+              );
+            })}
+          </ol>
+          <button type="button" onClick={closeSteps} className="mt-1 min-h-11 text-sm text-mute underline-offset-4 hover:text-ivory hover:underline">Ocultar</button>
+        </section>
+      )}
 
       <section aria-labelledby="explorar">
         <h2 id="explorar" className="mb-3 text-xl">Explorar</h2>

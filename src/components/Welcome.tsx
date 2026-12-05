@@ -1,24 +1,35 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const KEY = "oraculo:boas-vindas";
 const STEPS = [
-  { icon: "simulacoes", title: "Escolha e simule", text: "Selecione a modalidade e inicie. A Sequência Laplace valida as regras, calcula o espaço de possibilidades e gera a combinação." },
-  { icon: "analise-estatistica", title: "Veja a matemática", text: "Cada resultado traz a probabilidade exata e o passo a passo do cálculo. Tudo fica registrado no Histórico." },
-  { icon: "assistente", title: "Explore", text: "Compare combinações, teste seus números contra milhares de sorteios e pergunte ao assistente o que quiser entender." },
+  { icon: "simulacoes", title: "Simule", text: "Escolha a modalidade e inicie a Sequência Laplace. Cada combinação vem com a probabilidade exata e fica guardada no Histórico." },
+  { icon: "controle-orcamento", title: "Anote seus jogos", text: "Registre o que você jogou. O ORÁCULO confere todos de uma vez e avisa antes de o prazo de resgate do prêmio acabar." },
+  { icon: "historico", title: "Consulte os concursos", text: "Estatísticas de todos os sorteios da Mega-Sena, da Lotofácil e da Quina, jogos com filtros e os seus números contra os resultados reais." },
+  { icon: "comparador", title: "Organize o bolão", text: "Cotas, quem já pagou e a divisão do prêmio, com um link para o grupo acompanhar sem precisar de conta." },
 ];
 
 const subscribe = () => () => undefined;
 const seen = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return true; } };
 
-/** Primeira visita: três telas curtas. Aparece uma vez por aparelho e pode ser pulada. */
-export function Welcome() {
+/**
+ * Apresentação do aplicativo em quatro telas curtas. Aparece na primeira visita
+ * (uma vez por aparelho), pode ser pulada e pode ser revista por Minha conta (`force`).
+ */
+export function Welcome({ firstName, force = false }: { firstName?: string; force?: boolean }) {
   const already = useSyncExternalStore(subscribe, seen, () => true);
   const [closed, setClosed] = useState(false);
   const [step, setStep] = useState(0);
   const dialog = useRef<HTMLDivElement>(null);
-  const open = !already && !closed;
+  const open = (force || !already) && !closed;
+
+  const finish = useCallback(() => {
+    try { localStorage.setItem(KEY, "1"); } catch { /* armazenamento indisponível */ }
+    setClosed(true);
+    // Vindo de "Rever a apresentação": tira o parâmetro do endereço para ela não reabrir ao recarregar.
+    if (force) window.history.replaceState(null, "", "/");
+  }, [force]);
 
   useEffect(() => {
     if (!open) return;
@@ -26,12 +37,7 @@ export function Welcome() {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") finish(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, step]);
-
-  function finish() {
-    try { localStorage.setItem(KEY, "1"); } catch { /* armazenamento indisponível */ }
-    setClosed(true);
-  }
+  }, [open, step, finish]);
 
   if (!open) return null;
   const s = STEPS[step];
@@ -42,6 +48,7 @@ export function Welcome() {
         <div key={step} className="rise-in">
           <img src={`/brand/icones/${s.icon}.svg`} alt="" width={44} height={44} />
           <p className="num mt-5 text-xs tracking-[0.14em] text-gold">{step + 1} DE {STEPS.length}</p>
+          {step === 0 && firstName && <p className="mt-1 text-mute">Boas-vindas, {firstName}.</p>}
           <h2 id="bv-titulo" className="mt-1 text-2xl font-light">{s.title}</h2>
           <p className="mt-2 min-h-[6.5rem] text-mute">{s.text}</p>
         </div>

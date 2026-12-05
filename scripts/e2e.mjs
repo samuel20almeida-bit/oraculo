@@ -116,17 +116,23 @@ try {
   await page.fill("#password", "senha-de-teste-123");
   await page.click("text=Criar conta");
   await page.waitForURL(BASE + "/");
-  // Primeira visita: três telas curtas, uma única vez por aparelho.
-  await page.waitForSelector("[role=dialog] >> text=Escolha e simule");
+  // Primeira visita: quatro telas curtas, uma única vez por aparelho.
+  await page.waitForSelector("[role=dialog] >> text=Boas-vindas, Ada.");
+  await page.waitForSelector("[role=dialog] >> text=Simule");
   await shot(page, "01b-boas-vindas", false);
-  await page.click("[role=dialog] >> text=Continuar");
-  await page.waitForSelector("[role=dialog] >> text=Veja a matemática");
-  await page.click("[role=dialog] >> text=Continuar");
+  for (const title of ["Anote seus jogos", "Consulte os concursos", "Organize o bolão"]) {
+    await page.click("[role=dialog] >> text=Continuar");
+    await page.waitForSelector(`[role=dialog] >> text=${title}`);
+  }
   await page.click("[role=dialog] >> text=Começar");
   await page.waitForFunction(() => !document.querySelector("[role=dialog]"));
   await page.reload();
   await page.waitForSelector("text=Iniciar simulação");
   assert.equal(await page.locator("[role=dialog]").count(), 0, "as boas-vindas não voltam");
+  // Primeiros passos: quatro etapas, nenhuma feita ainda.
+  assert.equal(await page.locator("[data-passos] li").count(), 4);
+  assert.equal(await page.locator("[data-passos] li[data-done=true]").count(), 0);
+  await shot(page, "01c-primeiros-passos", false);
   // Três áreas de navegação visíveis (aguarda a página estabilizar após o cadastro).
   await page.waitForFunction(() => [...document.querySelectorAll("nav[aria-label='Principal'] a")].filter((a) => a.getBoundingClientRect().width > 0).length === 3);
   assert.equal(await page.locator("[role=radio]").count(), 9);

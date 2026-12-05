@@ -13,11 +13,12 @@ import { ASSET_DEFAULTS, assetUrls } from "@/server/assets";
 import { withRealSale } from "@/content/pagina";
 import { getPageContent } from "@/server/content";
 import { getDb } from "@/server/db";
+import { tourSteps } from "@/server/tour";
 import { isAdmin } from "@/server/tracking";
 
 export const dynamic = "force-dynamic";
 
-type Search = Promise<{ gravacao?: string; cena?: string; ato?: string; recurso?: string; pagina?: string; editar?: string }>;
+type Search = Promise<{ gravacao?: string; cena?: string; ato?: string; recurso?: string; pagina?: string; editar?: string; tutorial?: string }>;
 
 /**
  * Raiz do site. Visitante: a página da campanha (o caminho do personagem até
@@ -61,7 +62,9 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
     rule: m.pools.map((p, i) => `${p.pick} ${i === 0 ? "números" : p.label.toLowerCase()} de ${formatNumber(p, p.min)} a ${p.max}`).join(" + "),
     oneIn: formatBig(modalityMath(m).oneIn),
   }));
-  const open = await openBets(await getDb(), user.id);
+  const db = await getDb();
+  const open = await openBets(db, user.id);
+  const steps = await tourSteps(db, user);
   const claim = open.filter((b) => b.status === "resgatar");
   const alert: HomeAlert | null = open.length === 0 ? null : {
     claim: claim.length, check: open.length - claim.length,
@@ -69,7 +72,7 @@ export default async function RootPage({ searchParams }: { searchParams: Search 
   };
   return (
     <AppShell reduceMotion={user.reduce_motion}>
-      <Home firstName={user.name.split(" ")[0]} modalities={modalities} cinematic={user.play_sequence} alert={alert} />
+      <Home firstName={user.name.split(" ")[0]} modalities={modalities} cinematic={user.play_sequence} alert={alert} steps={steps} replayWelcome={sp.tutorial === "1"} />
     </AppShell>
   );
 }
