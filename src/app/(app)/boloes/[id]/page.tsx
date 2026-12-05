@@ -7,7 +7,7 @@ import { listModalities } from "@/core/modalities";
 import { requireUser } from "@/server/auth";
 import { getSyndicate } from "@/server/bets";
 import { getDb } from "@/server/db";
-import { DeleteSyndicate, Syndicate } from "./Syndicate";
+import { DeleteSyndicate, RepeatSyndicate, Syndicate } from "./Syndicate";
 
 export const metadata = { title: "Bolão" };
 
@@ -29,6 +29,7 @@ export default async function BolaoPage({ params }: { params: Promise<{ id: stri
         <summary className="flex min-h-11 cursor-pointer items-center text-lg">Registro de alterações <span className="num ml-2 text-base text-mute">{s.events.length}</span></summary>
         <div className="mt-3"><EventLog s={s} /></div>
       </details>
+      {s.members.length > 0 && s.bets.length > 0 && <RepeatSyndicate id={s.id} />}
       <DeleteSyndicate id={s.id} name={s.name} />
     </div>
   );

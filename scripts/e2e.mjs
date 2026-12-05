@@ -115,7 +115,8 @@ try {
   await page.fill("#email", email);
   await page.fill("#password", "senha-de-teste-123");
   await page.click("text=Criar conta");
-  await page.waitForURL(BASE + "/");
+  // Conta nova começa pelo bolão, com a apresentação por cima.
+  await page.waitForURL("**/boloes?inicio=1");
   // Primeira visita: quatro telas curtas, uma única vez por aparelho.
   await page.waitForSelector("[role=dialog] >> text=Boas-vindas, Ada.");
   await page.waitForSelector("[role=dialog] >> text=Monte o bolão");
@@ -126,7 +127,8 @@ try {
   }
   await page.click("[role=dialog] >> text=Começar");
   await page.waitForFunction(() => !document.querySelector("[role=dialog]"));
-  await page.reload();
+  await page.waitForSelector("text=Comece dando um nome ao bolão do seu grupo.");
+  await page.goto(BASE + "/");
   await page.waitForSelector("text=Iniciar simulação");
   assert.equal(await page.locator("[role=dialog]").count(), 0, "as boas-vindas não voltam");
   // Primeiros passos: quatro etapas, nenhuma feita ainda.
@@ -454,6 +456,12 @@ try {
   await page.waitForSelector("text=50 jogos registrados no bolão.");
   await page.click("button:has-text('Criar link de consulta')");
   const shareUrl = (await page.locator("[data-share-url]").innerText()).trim();
+  // Mensagens prontas: chamar o grupo e cobrar quem falta, com o link de consulta.
+  const chamar = decodeURIComponent(await page.locator("[data-chamar]").getAttribute("href"));
+  assert.ok(chamar.startsWith("https://wa.me/?text=") && chamar.includes(shareUrl) && chamar.includes("Bolão da firma"));
+  const cobrar = decodeURIComponent(await page.locator("[data-cobrar]").getAttribute("href"));
+  assert.match(cobrar, /falta pagar\n• Dora: 1 cota \(R\$\s10,00\)/);
+  assert.ok(!cobrar.includes("Carlos") && cobrar.includes(shareUrl));
   assert.match(shareUrl, /\/bolao\/[\w-]{20,}$/);
   await shot(page, "18-bolao");
   const guest = await browser.newContext({ ...devices["iPhone 13"], locale: "pt-BR" });
@@ -471,7 +479,14 @@ try {
   await page.waitForSelector("button:has-text('Criar link de consulta')");
   assert.equal((await g.goto(shareUrl.startsWith("http") ? shareUrl : BASE + shareUrl)).status(), 404);
   await guest.close();
-  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, 50 jogos distintos calculados e registrados, consulta sem conta e link desativado");
+  // Próximo sorteio: bolão novo com o mesmo grupo, ninguém pago, sem jogos.
+  const anterior = page.url();
+  await page.click("button:has-text('Repetir com o mesmo grupo')");
+  await page.waitForURL((u) => /\/boloes\/[\w-]+#calcular$/.test(u.href) && !anterior.startsWith(u.href.split("#")[0]));
+  await page.waitForSelector("text=0 de 3");
+  assert.equal(await page.locator("section[aria-labelledby=participantes] li").count(), 2);
+  assert.equal(await page.locator("button:has-text('Repetir com o mesmo grupo')").count(), 0);
+  step("bolão: 2 participantes, 2 de 3 cotas pagas, prêmio dividido, 50 jogos distintos calculados e registrados, consulta sem conta, mensagens de WhatsApp, link desativado e repetição com o mesmo grupo");
 
   // ── Estatísticas: histórico real, gerador com filtros e conferência contra todos os concursos ──
   await page.goto(BASE + "/");

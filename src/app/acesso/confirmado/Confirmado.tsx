@@ -39,7 +39,7 @@ export function Confirmado({ sessionId, initial, email: initialEmail }: { sessio
     setError(null);
     try {
       await api("/api/auth/register", { method: "POST", body: { ...Object.fromEntries(new FormData(e.currentTarget)), sessionId: sessionId ?? undefined } });
-      router.replace("/");
+      router.replace("/boloes?inicio=1");
       router.refresh();
     } catch (err) {
       setError((err as Error).message);

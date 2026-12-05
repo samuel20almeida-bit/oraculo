@@ -52,7 +52,7 @@ export function Planner({ id, modalities, today, members, quotaCents }: { id: st
 
   const pm = plan ? options.find((x) => x.id === plan.modalityId)! : m;
   return (
-    <section aria-labelledby="calcular" className="panel space-y-4" data-planejar>
+    <section aria-labelledby="calcular" className="panel scroll-mt-6 space-y-4" data-planejar>
       <div>
         <h2 id="calcular" className="text-lg">Jogos do grupo</h2>
         <p className="mt-1 text-sm text-mute">Diga quantas pessoas e quanto cada uma põe. O cálculo devolve os jogos que esse valor paga, nenhum repetido.</p>

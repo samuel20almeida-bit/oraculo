@@ -15,7 +15,7 @@ import { getModality } from "@/core/modalities";
 import { register } from "@/server/auth";
 import {
   addMember, addSyndicateGames, checkBets, createBet, createSyndicate, deleteBet, getSharedSyndicate, getSyndicate, listBets, listSyndicates, openBets, planSyndicateGames,
-  removeMember, runReminders, setClaimed, setPrize, setSharing, updateMember, updateSyndicate,
+  removeMember, repeatSyndicate, runReminders, setClaimed, setPrize, setSharing, updateMember, updateSyndicate,
 } from "@/server/bets";
 import { createPgliteDb, migrate, type Db } from "@/server/db";
 import { ServiceError } from "@/server/services";
@@ -207,6 +207,12 @@ describe("jogos, bolões e lembretes no banco", () => {
     expect(log.some((t) => t.startsWith("Prêmio informado"))).toBe(true);
     expect(await getSyndicate(db, bia, s.id)).toBeNull();
     expect((await listSyndicates(db, ana))[0]).toMatchObject({ members: 2, quotas: 3, paidQuotas: 2 });
+
+    // Próximo sorteio: mesmo grupo e cota, ninguém pago, sem jogos nem prêmio; só de quem é dono.
+    const next = (await getSyndicate(db, ana, (await repeatSyndicate(db, ana, s.id)).id))!;
+    expect(next.members.map((m) => [m.name, m.quotas, m.paid])).toEqual([["Carlos", 2, false], ["Dora", 1, false]]);
+    expect([next.name, next.quotaCents, next.prizeCents, next.bets.length]).toEqual(["Bolão da firma", 1000, null, 0]);
+    await expect(repeatSyndicate(db, bia, s.id)).rejects.toBeInstanceOf(ServiceError);
 
     const token = (await setSharing(db, ana, s.id, true))!;
     expect((await getSharedSyndicate(db, token))!.name).toBe("Bolão da firma");

@@ -21,6 +21,8 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const shares = splitByQuotas(s.members.map((m) => m.quotas), s.prizeCents ?? 0);
+  const unpaid = s.members.filter((m) => !m.paid);
+  const whats = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
   const shareUrl = s.shareToken && typeof window !== "undefined" ? `${window.location.origin}/bolao/${s.shareToken}` : null;
 
   async function act(body: Record<string, unknown>, after?: () => void) {
@@ -68,6 +70,12 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
             ))}
           </ul>
         )}
+        {unpaid.length > 0 && (
+          <a className="btn btn-secondary w-full" target="_blank" rel="noopener noreferrer" data-cobrar
+            href={whats(`Bolão ${s.name}: ${unpaid.length === 1 ? "falta pagar" : "faltam pagar"}\n${unpaid.map((m) => `• ${m.name}: ${m.quotas} ${m.quotas === 1 ? "cota" : "cotas"}${s.quotaCents !== null ? ` (${money(m.quotas * s.quotaCents)})` : ""}`).join("\n")}${shareUrl ? `\n\nAcompanhe aqui: ${shareUrl}` : ""}`)}>
+            Cobrar quem falta pelo WhatsApp
+          </a>
+        )}
         <form className="grid gap-3 sm:grid-cols-[1fr_7rem_auto] sm:items-end" aria-label="Adicionar participante"
           onSubmit={(e) => { e.preventDefault(); act({ action: "member-add", id: s.id, name, quotas: Number(quotas) }, () => { setName(""); setQuotas("1"); }); }}>
           <div>
@@ -102,6 +110,12 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
           <>
             <p className="text-sm text-mute">Quem tiver este endereço vê participantes, pagamentos, jogos e o registro de alterações. Ninguém altera nada por ele.</p>
             <p className="num break-all text-sm text-gold" data-share-url>{shareUrl ?? `/bolao/${s.shareToken}`}</p>
+            {shareUrl && (
+              <a className="btn btn-primary w-full" target="_blank" rel="noopener noreferrer" data-chamar
+                href={whats(`Pessoal, montei o nosso bolão “${s.name}” no ORÁCULO. Neste link todo mundo vê quem entrou, quem já pagou e os jogos feitos:\n${shareUrl}`)}>
+                Chamar o grupo no WhatsApp
+              </a>
+            )}
             <div className="flex flex-wrap gap-x-5">
               <button className={link} onClick={async () => { if (shareUrl) { await navigator.clipboard?.writeText(shareUrl).catch(() => undefined); setCopied(true); } }}>
                 {copied ? "Copiado" : "Copiar endereço"}
@@ -122,6 +136,28 @@ export function Syndicate({ s, modalities, today, haptics }: { s: SyndicateDetai
         <div className="mt-4"><BetForm modalities={modalities} today={today} syndicateId={s.id} haptics={haptics} /></div>
       </details>
     </div>
+  );
+}
+
+/** Abre o próximo bolão com o mesmo grupo e leva direto ao cálculo dos jogos. */
+export function RepeatSyndicate({ id }: { id: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  return (
+    <section className="panel space-y-3" aria-labelledby="repetir">
+      <h2 id="repetir" className="text-lg">Próximo sorteio</h2>
+      <p className="text-sm text-mute">Abre um bolão novo com os mesmos participantes e cotas, todos como não pagos. Este aqui fica guardado.</p>
+      <button className="btn btn-secondary" disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            const res = await api<{ id: string }>("/api/syndicates", { method: "POST", body: { action: "repeat", id } });
+            router.push(`/boloes/${res.id}#calcular`);
+          } catch { setBusy(false); }
+        }}>
+        Repetir com o mesmo grupo
+      </button>
+    </section>
   );
 }
 

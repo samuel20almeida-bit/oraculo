@@ -18,7 +18,8 @@ export function EntrarForm({ paid = false }: { paid?: boolean }) {
     setError(null);
     try {
       await api(`/api/auth/${mode}`, { method: "POST", body: Object.fromEntries(f) });
-      router.replace("/");
+      // Conta nova começa pelo bolão; quem já tem conta volta ao início.
+      router.replace(mode === "register" ? "/boloes?inicio=1" : "/");
       router.refresh();
     } catch (err) {
       setError((err as Error).message);

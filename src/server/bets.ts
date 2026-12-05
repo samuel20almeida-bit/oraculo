@@ -303,6 +303,22 @@ export async function updateSyndicate(db: Db, userId: string, id: string, patch:
   }
 }
 
+/**
+ * Abre um bolão novo com o mesmo nome, a mesma cota e os mesmos participantes,
+ * todos como "não pagou", para o próximo sorteio. Jogos e prêmio não são copiados.
+ */
+export async function repeatSyndicate(db: Db, userId: string, id: string): Promise<SyndicateRow> {
+  const s = await requireSyndicate(db, userId, id);
+  const row = await createSyndicate(db, userId, s.name, s.quota_cents);
+  const copied = (await db.query(
+    // Todos entram no mesmo instante; o deslocamento de microssegundos mantém a ordem do bolão anterior.
+    `insert into syndicate_members (syndicate_id, name, quotas, created_at)
+     select $2, name, quotas, now() + (row_number() over (order by created_at, id)) * interval '1 microsecond'
+       from syndicate_members where syndicate_id = $1 returning id`, [id, row.id])).rows.length;
+  if (copied > 0) await logEvent(db, row.id, `${copied} participante(s) trazido(s) do bolão anterior.`);
+  return row;
+}
+
 export async function deleteSyndicate(db: Db, userId: string, id: string): Promise<void> {
   await requireSyndicate(db, userId, id);
   await db.query(`delete from syndicates where id = $1`, [id]);
