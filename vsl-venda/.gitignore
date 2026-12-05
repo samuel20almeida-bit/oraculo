@@ -10,3 +10,4 @@ renders/.*
 renders/work-*/
 assets/voice/qwen/
 build/qwen.log
+assets/voice/edge/
